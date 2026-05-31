@@ -16,7 +16,8 @@
     "read-more": "阅读更多",
     "professional": "专业",
     "personal": "个人",
-    "download": "下载"
+    "download": "下载",
+    "app-store": "App Store"
   },
   "tech": {
     "frontend": "前端",
@@ -41,6 +42,7 @@
     "projects": "项目",
     "blogs": "博客",
     "cv": "简历",
+    "cv-last-updated": "简历最后更新：2025年12月",
     "help-translate": "帮助我翻译！",
     "inacurate": "翻译不准确"
   },
@@ -51,18 +53,18 @@
     "why": "为什么联系 Bruno？",
     "why-bio": "Bruno 强大的技术专长和协作领导力使他成为任何技术驱动项目的理想伙伴。他在管理产品全生命周期（从利益相关者参与、企业架构到开发、部署和 AI 创新）方面的实践经验，使他能够提供既高效又可扩展的有影响力的解决方案。他对指导和建立技术能力的承诺确保了团队和项目的长期成功。",
     "progressive": "进取思维",
-    "progressive-bio-1": "在当今迅速变化的技术领域中，Bruno 通过不断探索新兴工具和开发框架，展现了进取的思维。他致力于为每个独特项目寻找和采用最佳解决方案——无论是现代化传统系统还是集成尖端 CI/CD 实践。",
-    "progressive-bio-2": "Bruno 不断学习和适应，试验创新的库、新的开发范式以及最先进的方法论。这种奉献精神确保了他的工作始终处于网页开发的前沿，依托的不仅是当下的实践，更是面向未来的策略。",
-    "progressive-bio-3": "他对自我提升和新技术探索的热情，使他能够提供既稳健又高效、并针对不断变化的数字世界需求量身定制的解决方案。",
+    "progressive-bio-1": "Bruno 正在法律科技 AI 应用的前沿积极构建产品——不只是关注这一领域，而是身处其中。他与数据科学家及 LLM 工程师协作，将前沿模型能力转化为法律专业人士每天依赖的实用产品。",
+    "progressive-bio-2": "他对 AI 领域的演进保持真诚的好奇心——从智能体工作流和 RAG 流水线的进展到新兴模型能力——并将这种洞察融入架构决策与产品方向。",
+    "progressive-bio-3": "在主业之外，Bruno 独立开发：pubmates——他的全栈 iOS 应用与场地管理平台——正是他从零到一设计、上线、持续迭代真实产品的生动写照。",
     "frameworks": "我可以与 Bruno 一起使用哪些开发框架？",
-    "frameworks-list-title": "Bruno 的工具箱涵盖了广泛的 JavaScript 生态系统及其以外的领域。他的专长包括：",
+    "frameworks-list-title": "Bruno 的工具箱涵盖 JavaScript 生态系统、云基础设施与现代 AI 工具。他的专长包括：",
     "vue": "利用 TypeScript 和 Vite 进行快速、基于组件的开发。",
-    "react": "通过现代 React 实践构建动态用户界面。",
+    "react": "使用 React 和 TypeScript 为 AI 驱动的应用程序构建可扩展、可组合的前端。",
     "full-stack": "整合 RESTful API、Node + Express 以及 CI/CD 流水线，提供完整的端到端解决方案。",
     "legacy": "使用 LAMP、PHP 以及定制 MVC 框架，确保项目交付的多样性。",
-    "cloud": "使用 Microsoft Azure 和 Terraform 部署可扩展且安全的应用程序。",
+    "cloud": "在 Microsoft Azure 上部署可扩展且安全的应用程序，包括 AI 服务集成。",
     "test-docs": "利用 Vitest 与 Storybook/Chromatic 等工具，维持高质量代码和清晰的开发者指南。",
-    "frameworks-bio": "凭借如此多元的技能和积极进取的学习态度，Bruno 确保每个项目都能从最新的网页技术创新中受益。"
+    "frameworks-bio": "凭借在生产法律环境中交付 AI 产品的实战经验，Bruno 架起了前沿模型能力与使其真正可用的健壮、可扩展前端之间的桥梁。"
   },
   "contact": {
     "contact-title": "安装指南：联系 Bruno Silva",
@@ -173,6 +175,10 @@
     "heiko-education-desc-2": "此外，该网站还提供易于使用的联系选项，允许用户直接与 Heiko 联系以进行进一步的咨询。",
     "heiko-education-desc-3": "作为一个在线中心，该网站提供精选的博客、文章和资源，提供有关 CBD、健康和生活方式的深刻见解。",
     "heiko-education-desc-4": "此外，该网站还提供易于使用的联系选项，允许用户直接与 Heiko 联系以进行进一步的咨询。",
+    "pubmates-desc": "pubmates 是一款面向酒吧爱好者的社交应用——就像饮酒者的 Strava。作为个人全栈项目独立开发，包含一个 iOS 移动应用和一个场地管理网站。",
+    "pubmates-desc-2": "移动应用（React Native / Expo SDK 54、Supabase）让用户在交互地图上发现附近的酒吧、签到、查看当前在售啤酒和即将举行的活动、关注好友，并分享 24 小时照片故事。",
+    "pubmates-desc-3": "酒吧巡游是核心功能：用户可创建路线模板、按步行评分规划路线、启动实时会话并实时邀请好友。「What's On」动态显示附近的活动和正在进行的巡游。",
+    "pubmates-desc-4": "配套网站（Next.js、Tailwind CSS、Stripe）让酒吧老板认领场地、管理生啤、活动和体育信息、购买推广 Boost 并查看数据分析——与移动应用共享同一个 Supabase 后端。",
     "rain-or-shine-desc": "Rain Or Shine 是一款基于 Vue 3 和 Vite 构建的响应式天气预报应用。它与 Rain Or Shine 后端连接，提供详细的天气预报，包括今日天气概览和每小时数据。",
     "rain-or-shine-desc-2": "该应用程序采用 Vuetify UI 库来提供现代、直观的界面，可无缝适应桌面和移动屏幕。Rain Or Shine 后端提供详细的天气预报，包括今日天气概览和每小时数据。",
     "rain-or-shine-desc-3": "后端服务使用 Deno（一种安全且现代的 JavaScript 和 TypeScript 运行时）开发，并与 OpenWeatherMap API 集成，以通过 One Call API 获取精确的城市地理编码和天气详细信息。",

@@ -16,7 +16,8 @@
     "read-more": "Leggi di più",
     "professional": "Professionale",
     "personal": "Personale",
-    "download": "Scarica"
+    "download": "Scarica",
+    "app-store": "App Store"
   },
   "tech": {
     "frontend": "Frontend",
@@ -41,6 +42,7 @@
     "projects": "Progetti",
     "blogs": "Blog",
     "cv": "CV",
+    "cv-last-updated": "CV aggiornato l'ultima volta: dicembre 2025",
     "help-translate": "Aiutami a tradurre!",
     "inacurate": "Traduzione imprecisa"
   },
@@ -51,18 +53,18 @@
     "why": "Perché contattare Bruno?",
     "why-bio": "La profonda competenza tecnica di Bruno e la sua leadership collaborativa lo rendono il partner ideale per ogni progetto tecnologico. La sua esperienza pratica nella gestione dell'intero ciclo di vita di un prodotto — dall'impegno con gli stakeholder e dall'architettura aziendale fino allo sviluppo, al deployment e all'innovazione con l'IA — gli consente di offrire soluzioni efficaci, efficienti e scalabili. Il suo impegno nella formazione e nello sviluppo delle competenze tecniche garantisce il successo a lungo termine per i team e i progetti.",
     "progressive": "Mentalità Progressista",
-    "progressive-bio-1": "Nel panorama tecnologico in rapida evoluzione di oggi, Bruno adotta una mentalità progressista esplorando costantemente nuovi strumenti e framework emergenti. Si impegna a individuare e adottare le soluzioni migliori per ogni progetto unico, che si tratti di modernizzare sistemi legacy o di integrare pratiche CI/CD all'avanguardia.",
-    "progressive-bio-2": "Sempre in apprendimento e in costante adattamento, Bruno sperimenta con librerie innovative, nuovi paradigmi di sviluppo e metodologie d'avanguardia. Questa dedizione garantisce che il suo lavoro rimanga all'avanguardia dello sviluppo web, basato su pratiche non solo attuali ma anche orientate al futuro.",
-    "progressive-bio-3": "La sua passione per l'auto-miglioramento e l'esplorazione di nuove tecnologie gli permette di offrire soluzioni robuste, efficienti e personalizzate in base alle esigenze in continua evoluzione del mondo digitale.",
+    "progressive-bio-1": "Bruno lavora attivamente alla frontiera dell'adozione dell'IA nel settore legaltech — non come osservatore, ma come sviluppatore. Collabora con data scientist e ingegneri LLM per tradurre capacità di modelli all'avanguardia in prodotti pratici orientati all'utente, su cui i professionisti legali fanno affidamento ogni giorno.",
+    "progressive-bio-2": "Mantiene una genuina curiosità verso l'evoluzione del panorama IA — dagli avanzamenti nei workflow agentici e nelle pipeline RAG alle nuove capacità dei modelli — e porta questa consapevolezza nelle decisioni architetturali e nella direzione del prodotto.",
+    "progressive-bio-3": "Al di fuori del suo ruolo principale, Bruno sviluppa in modo indipendente: pubmates, la sua app iOS full-stack e piattaforma per locali, testimonia la sua spinta a progettare, lanciare e iterare prodotti reali dall'inizio alla fine.",
     "frameworks": "Quali framework posso utilizzare con Bruno?",
-    "frameworks-list-title": "La cassetta degli attrezzi di Bruno copre un ampio spettro dell'ecosistema JavaScript e oltre. La sua esperienza include:",
+    "frameworks-list-title": "La cassetta degli attrezzi di Bruno copre l'ecosistema JavaScript, l'infrastruttura cloud e gli strumenti IA moderni. La sua esperienza include:",
     "vue": "Utilizzo di TypeScript e Vite per uno sviluppo rapido e basato su componenti.",
-    "react": "Costruzione di interfacce utente dinamiche con le moderne pratiche di React.",
+    "react": "Sviluppo di frontend scalabili e componibili con React e TypeScript per applicazioni basate su IA.",
     "full-stack": "Integrazione di API RESTful, Node + Express e pipeline CI/CD per soluzioni complete end-to-end.",
     "legacy": "Lavorare con LAMP, PHP e framework MVC personalizzati per garantire una consegna versatile dei progetti.",
-    "cloud": "Distribuzione di applicazioni scalabili e sicure utilizzando Microsoft Azure e Terraform.",
+    "cloud": "Distribuzione di applicazioni scalabili e sicure su Microsoft Azure, incluse integrazioni di servizi IA.",
     "test-docs": "Utilizzo di strumenti come Vitest e Storybook/Chromatic per mantenere elevata qualità del codice e linee guida chiare per gli sviluppatori.",
-    "frameworks-bio": "Con un set di competenze così diversificato e un approccio proattivo all'apprendimento, Bruno si assicura che ogni progetto benefici delle ultime innovazioni nella tecnologia web."
+    "frameworks-bio": "Con esperienza pratica nella distribuzione di prodotti IA in ambienti legali di produzione, Bruno fa da ponte tra le capacità dei modelli più avanzati e i frontend robusti e scalabili che le rendono utilizzabili."
   },
   "contact": {
     "contact-title": "Guida all'Installazione: Contatta Bruno Silva",
@@ -173,6 +175,10 @@
     "heiko-education-desc-2": "Inoltre, il sito offre opzioni di contatto semplici da usare che consentono agli utenti di contattare Heiko direttamente per ulteriori informazioni.",
     "heiko-education-desc-3": "Questo sito, che funge da hub online, offre una raccolta curata di blog, articoli e risorse che forniscono informazioni approfondite su CBD, salute e stile di vita.",
     "heiko-education-desc-4": "Inoltre, il sito offre opzioni di contatto semplici da usare che consentono agli utenti di contattare Heiko direttamente per ulteriori informazioni.",
+    "pubmates-desc": "pubmates è un'app sociale per gli amanti dei pub — come Strava per chi ama bere. Sviluppata da solo come progetto full-stack, comprende un'app iOS e un sito di gestione per i proprietari di locali.",
+    "pubmates-desc-2": "L'app mobile (React Native / Expo SDK 54, Supabase) permette di scoprire pub vicini su una mappa interattiva, fare check-in, vedere cosa è in spillatura e i prossimi eventi, seguire amici e condividere storie fotografiche di 24 ore.",
+    "pubmates-desc-3": "I pub crawl sono una funzionalità principale: gli utenti possono creare percorsi, avviare sessioni live e invitare amici in tempo reale. Un feed 'What's On' mostra eventi, sport e crawl attivi nelle vicinanze.",
+    "pubmates-desc-4": "Il sito web complementare (Next.js, Tailwind CSS, Stripe) consente ai proprietari di pub di rivendicare il proprio locale, gestire spine, eventi e sport, acquistare boost promozionali e consultare le analytics, il tutto sullo stesso backend Supabase dell'app.",
     "rain-or-shine-desc": "Rain Or Shine è un'applicazione di previsioni meteo responsive sviluppata con Vue 3 e Vite. Si collega al backend di Rain Or Shine per fornire previsioni meteo dettagliate, tra cui una panoramica del meteo odierno e dati orari.",
     "rain-or-shine-desc-2": "L'applicazione utilizza la libreria Vuetify UI per offrire un'interfaccia moderna e intuitiva che si adatta perfettamente sia agli schermi desktop che a quelli mobili.",
     "rain-or-shine-desc-3": "Il servizio backend è sviluppato utilizzando Deno, un runtime sicuro e moderno per JavaScript e TypeScript, e si integra con l'API OpenWeatherMap per recuperare la geocodifica precisa della città e i dettagli meteorologici tramite l'API One Call.",

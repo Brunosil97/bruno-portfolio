@@ -16,7 +16,8 @@
     "read-more": "Mehr lesen",
     "professional": "Professionell",
     "personal": "Persönlich",
-    "download": "Herunterladen"
+    "download": "Herunterladen",
+    "app-store": "App Store"
   },
   "tech": {
     "frontend": "Frontend",
@@ -41,6 +42,7 @@
     "projects": "Projekte",
     "blogs": "Tagebuch",
     "cv": "Lebenslauf",
+    "cv-last-updated": "Lebenslauf zuletzt aktualisiert: Dezember 2025",
     "help-translate": "Hilf mir beim Übersetzen!",
     "inacurate": "Ungenaue Übersetzung"
   },
@@ -51,18 +53,18 @@
     "why": "Warum sollten Sie Bruno kontaktieren?",
     "why-bio": "Brunos fundiertes technisches Fachwissen und seine kooperative Führungsqualität machen ihn zum idealen Partner für jedes technologiegetriebene Projekt. Seine praktische Erfahrung im Management des gesamten Produktlebenszyklus – von der Einbindung der Stakeholder und der Enterprise-Architektur bis hin zur Entwicklung, Implementierung und KI-Innovation – ermöglicht es ihm, wirkungsvolle Lösungen zu liefern, die sowohl effizient als auch skalierbar sind. Sein Engagement für Mentoring und den Aufbau technischer Fähigkeiten gewährleistet langfristigen Erfolg für Teams und Projekte.",
     "progressive": "Progressive Denkweise",
-    "progressive-bio-1": "In der sich schnell entwickelnden Technologielandschaft von heute verfolgt Bruno eine progressive Denkweise, indem er kontinuierlich neue Tools und Frameworks erkundet. Er ist bestrebt, die besten Lösungen für jedes einzelne Projekt zu identifizieren und zu übernehmen – sei es durch die Modernisierung von Altsystemen oder die Integration modernster CI/CD-Praktiken.",
-    "progressive-bio-2": "Bruno lernt ständig dazu und passt sich an, experimentiert mit innovativen Bibliotheken, neuen Entwicklungskonzepten und hochmodernen Methodologien. Dieses Engagement stellt sicher, dass seine Arbeit an der Spitze der Webentwicklung bleibt – basierend auf Praktiken, die nicht nur aktuell, sondern auch zukunftssicher sind.",
-    "progressive-bio-3": "Seine Leidenschaft für Selbstverbesserung und die Erforschung neuer Technologien ermöglicht es ihm, Lösungen zu liefern, die robust, effizient und maßgeschneidert auf die sich wandelnden Bedürfnisse der digitalen Welt sind.",
+    "progressive-bio-1": "Bruno arbeitet aktiv an der Spitze der KI-Adoption in der Rechtstechnologie – nicht nur als Beobachter, sondern als Entwickler. Er arbeitet neben Data Scientists und LLM-Ingenieuren daran, modernste Modellfähigkeiten in praktische, nutzerorientierte Produkte zu übersetzen, auf die Juristen täglich angewiesen sind.",
+    "progressive-bio-2": "Er verfolgt das sich entwickelnde KI-Umfeld mit echter Neugier – von Fortschritten in agentischen Workflows und RAG-Pipelines bis hin zu neuen Modellfähigkeiten – und bringt dieses Wissen in Architekturentscheidungen und Produktrichtungen ein.",
+    "progressive-bio-3": "Neben seiner Hauptrolle entwickelt Bruno eigenständig: pubmates, seine Full-Stack-iOS-App und Venue-Plattform, zeigt seinen Antrieb, echte Produkte von Anfang bis Ende zu gestalten, zu launchen und zu iterieren.",
     "frameworks": "Welche Frameworks kann ich mit Bruno nutzen?",
-    "frameworks-list-title": "Brunos Werkzeugkiste deckt ein breites Spektrum des JavaScript-Ökosystems und darüber hinaus ab. Zu seinen Fachgebieten gehören:",
+    "frameworks-list-title": "Brunos Werkzeugkiste umfasst das JavaScript-Ökosystem, Cloud-Infrastruktur und moderne KI-Tooling. Seine Expertise beinhaltet:",
     "vue": "Nutzung von TypeScript und Vite für eine schnelle, komponentenbasierte Entwicklung.",
-    "react": "Erstellung dynamischer Benutzeroberflächen mit modernen React-Praktiken.",
+    "react": "Aufbau skalierbarer, modularer Frontends mit React und TypeScript für KI-gestützte Anwendungen.",
     "full-stack": "Integration von RESTful APIs, Node + Express und CI/CD-Pipelines für komplette End-to-End-Lösungen.",
     "legacy": "Arbeiten mit LAMP, PHP und maßgeschneiderten MVC-Frameworks, um eine vielseitige Projektausführung zu gewährleisten.",
-    "cloud": "Bereitstellung skalierbarer und sicherer Anwendungen mittels Microsoft Azure und Terraform.",
+    "cloud": "Bereitstellung skalierbarer und sicherer Anwendungen auf Microsoft Azure, einschließlich KI-Service-Integrationen.",
     "test-docs": "Einsatz von Tools wie Vitest und Storybook/Chromatic zur Sicherstellung hoher Codequalität und klarer Entwickler-Richtlinien.",
-    "frameworks-bio": "Mit einem so vielfältigen Kompetenzspektrum und einem proaktiven Ansatz in der Weiterbildung stellt Bruno sicher, dass jedes Projekt von den neuesten Innovationen in der Webtechnologie profitiert."
+    "frameworks-bio": "Mit praktischer Erfahrung in der Auslieferung von KI-Produkten in produktiven Rechtsumgebungen überbrückt Bruno die Lücke zwischen modernsten Modellfähigkeiten und den robusten, skalierbaren Frontends, die diese nutzbar machen."
   },
   "contact": {
     "contact-title": "Installationsanleitung: Kontaktieren Sie Bruno Silva",
@@ -166,6 +168,10 @@
     "versatile-bio": "Mit einem Kompetenzspektrum, das den gesamten Bereich der Webentwicklung abdeckt – von Frontend-Frameworks wie Vue und React bis hin zu Full-Stack-Lösungen und Cloud-Integrationen – erfüllt seine anpassungsfähige Herangehensweise die Anforderungen jedes Projekts."
   },
   "projects": {
+    "pubmates-desc": "pubmates ist eine soziale App für Kneipenbesucher – vergleichbar mit Strava für Trinker. Als Solo-Fullstack-Projekt entwickelt, umfasst es eine iOS-App und eine Verwaltungswebsite für Gastronomen.",
+    "pubmates-desc-2": "Die mobile App (React Native / Expo SDK 54, Supabase) ermöglicht es Nutzern, Kneipen auf einer interaktiven Karte zu entdecken, einzuchecken, zu sehen was gerade gezapft wird und welche Events anstehen, Freunden zu folgen und 24-Stunden-Fotostorys zu teilen.",
+    "pubmates-desc-3": "Kneipenbummel sind ein zentrales Feature: Nutzer können Routen planen, Live-Sessions starten und Freunde in Echtzeit einladen. Ein 'What's On'-Feed zeigt Events, Sport und aktive Bummel in der Nähe.",
+    "pubmates-desc-4": "Die begleitende Website (Next.js, Tailwind CSS, Stripe) ermöglicht Gastwirten, ihr Lokal zu beanspruchen, Zapfhähne, Events und Sportangebote zu verwalten, Werbe-Boosts zu kaufen und Analysen einzusehen – alles auf demselben Supabase-Backend wie die App.",
     "heiko-cbd-desc": "HeikoCBD ist eine E-Commerce-Website, die für einen Kunden entwickelt wurde, der sich auf CBD-Produkte spezialisiert hat.",
     "heiko-cbd-desc-2": "Die Website bietet eine benutzerfreundliche Oberfläche, die es den Nutzern ermöglicht, Produkte zu durchsuchen, zu vergleichen und zu kaufen.",
     "heiko-cbd-desc-3": "Die Website bietet eine benutzerfreundliche Oberfläche, die es den Nutzern ermöglicht, Produkte zu durchsuchen, zu vergleichen und zu kaufen.",

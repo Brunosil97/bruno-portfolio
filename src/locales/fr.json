@@ -16,7 +16,8 @@
     "read-more": "Lire la suite",
     "professional": "Professionnel",
     "personal": "Personnel",
-    "download": "Télécharger"
+    "download": "Télécharger",
+    "app-store": "App Store"
   },
   "tech": {
     "frontend": "Front-end",
@@ -41,6 +42,7 @@
     "projects": "Projets",
     "blogs": "Agenda",
     "cv": "CV",
+    "cv-last-updated": "CV mis à jour en : décembre 2025",
     "help-translate": "Aidez-moi à traduire!",
     "inacurate": "Traduction inexacte"
   },
@@ -51,18 +53,18 @@
     "why": "Pourquoi contacter Bruno ?",
     "why-bio": "La solide expertise technique de Bruno et son leadership collaboratif font de lui le partenaire idéal pour tout projet technologique. Son expérience pratique dans la gestion du cycle de vie complet d'un produit — de l'implication des parties prenantes et de l'architecture d'entreprise au développement, déploiement et innovation IA — lui permet de livrer des solutions percutantes, efficaces et évolutives. Son engagement envers le mentorat et le développement des compétences techniques garantit un succès à long terme pour les équipes et les projets.",
     "progressive": "Esprit Progressiste",
-    "progressive-bio-1": "Dans le paysage technologique en perpétuelle évolution d’aujourd’hui, Bruno adopte un esprit progressiste en explorant sans cesse de nouveaux outils et frameworks émergents. Il s’engage à identifier et à adopter les meilleures solutions pour chaque projet unique — que ce soit en modernisant des systèmes existants ou en intégrant des pratiques CI/CD de pointe.",
-    "progressive-bio-2": "Toujours en apprentissage et en adaptation, Bruno expérimente avec des bibliothèques innovantes, de nouveaux paradigmes de développement et des méthodologies de pointe. Cet engagement garantit que son travail reste à la pointe du développement web, fondé sur des pratiques non seulement actuelles, mais aussi tournées vers l’avenir.",
-    "progressive-bio-3": "Sa passion pour l’auto-amélioration et l’exploration de nouvelles technologies lui permet de fournir des solutions robustes, efficaces et adaptées aux besoins évolutifs du monde numérique.",
-    "frameworks": "Quels Cadres de Développement puis-je utiliser avec Bruno ?",
-    "frameworks-list-title": "La boîte à outils de Bruno couvre un large spectre de l’écosystème JavaScript et au-delà. Son expertise inclut :",
+    "progressive-bio-1": "Bruno travaille activement à la frontière de l’adoption de l’IA dans la legal tech — non pas en spectateur, mais en développeur. Il collabore avec des data scientists et des ingénieurs LLM pour transformer des capacités de modèles de pointe en produits pratiques et orientés utilisateurs, sur lesquels les professionnels du droit s’appuient au quotidien.",
+    "progressive-bio-2": "Il entretient une curiosité sincère pour l’évolution du paysage IA — des avancées en workflows agentiques et pipelines RAG aux nouvelles capacités des modèles — et intègre cette veille dans ses décisions architecturales et la direction produit.",
+    "progressive-bio-3": "En dehors de son rôle principal, Bruno développe en indépendant : pubmates, son app iOS full-stack et sa plateforme de gestion de lieux, témoigne de son goût pour concevoir, lancer et itérer sur de vrais produits de bout en bout.",
+    "frameworks": "Quels frameworks puis-je utiliser avec Bruno ?",
+    "frameworks-list-title": "La boîte à outils de Bruno couvre l’écosystème JavaScript, l’infrastructure cloud et les outils IA modernes. Son expertise inclut :",
     "vue": "Exploiter TypeScript et Vite pour un développement rapide et basé sur des composants.",
-    "react": "Créer des interfaces utilisateur dynamiques avec les pratiques modernes de React.",
+    "react": "Construire des frontends scalables et composables avec React et TypeScript pour des applications propulsées par l’IA.",
     "full-stack": "Intégrer des API RESTful, Node + Express et des pipelines CI/CD pour des solutions complètes de bout en bout.",
     "legacy": "Travailler avec LAMP, PHP et des frameworks MVC personnalisés pour assurer une exécution polyvalente des projets.",
-    "cloud": "Déployer des applications évolutives et sécurisées en utilisant Microsoft Azure et Terraform.",
+    "cloud": "Déployer des applications évolutives et sécurisées sur Microsoft Azure, y compris des intégrations de services IA.",
     "test-docs": "Utiliser des outils tels que Vitest et Storybook/Chromatic pour maintenir une haute qualité de code et des directives claires pour les développeurs.",
-    "frameworks-bio": "Avec un ensemble de compétences aussi diversifié et une approche proactive de l’apprentissage, Bruno s’assure que chaque projet bénéficie des dernières innovations en technologie web."
+    "frameworks-bio": "Fort d’une expérience concrète dans la livraison de produits IA en environnement juridique de production, Bruno fait le lien entre les capacités de modèles de pointe et les frontends robustes et scalables qui les rendent utilisables."
   },
   "contact": {
     "contact-title": "Guide d'Installation : Contactez Bruno Silva",
@@ -166,6 +168,10 @@
     "versatile-bio": "Avec un ensemble de compétences couvrant tout le spectre du développement web, depuis les frameworks front-end comme Vue et React jusqu'aux solutions full-stack et aux intégrations cloud, son approche adaptable répond aux besoins de tout projet."
   },
   "projects": {
+    "pubmates-desc": "pubmates est une application sociale pour les habitués des pubs — l'équivalent de Strava pour les amateurs de bière. Développée en solo en tant que projet full-stack, elle comprend une app iOS et un site de gestion pour les propriétaires de bars.",
+    "pubmates-desc-2": "L'application mobile (React Native / Expo SDK 54, Supabase) permet de découvrir des pubs à proximité sur une carte interactive, de s'y enregistrer, de voir ce qui est à la pression et les événements à venir, de suivre des amis et de partager des stories photo de 24 heures.",
+    "pubmates-desc-3": "Les tournées de bars sont une fonctionnalité clé : les utilisateurs peuvent créer des itinéraires, lancer des sessions en direct et inviter des amis en temps réel. Un fil d'actualité 'What's On' affiche les événements et tournées actives à proximité.",
+    "pubmates-desc-4": "Le site web complémentaire (Next.js, Tailwind CSS, Stripe) permet aux propriétaires de pubs de revendiquer leur établissement, gérer les fûts, événements et sports, acheter des boosts promotionnels et consulter les analytiques — le tout sur le même backend Supabase que l'application.",
     "heiko-cbd-desc": "Il s'agit d'un site Web de commerce électronique en direct conçu pour un client spécialisé dans les produits CBD haut de gamme pour le marché britannique de la santé et du style de vie.",
     "heiko-cbd-desc-2": "Le site présente un design moderne et réactif, ainsi qu'une interface utilisateur intuitive qui garantit une navigation fluide et un processus de paiement sécurisé. Il intègre des options avancées de gestion et de filtrage des produits pour offrir des expériences d'achat personnalisées. L'accent est mis sur l'optimisation des conversions.",
     "heiko-cbd-desc-3": "Le site Web augmente non seulement considérablement les ventes, mais renforce également l’engagement et la confiance envers la marque.",
