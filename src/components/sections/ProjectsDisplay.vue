@@ -164,17 +164,17 @@ const perProjects = projects.filter((p) => p.type === 'personal');
     <h1 class="text-4xl font-bold">{{ t("domain.projects") }}</h1>
 
     <!-- Tabs -->
-    <div class="tabs tabs-border">
+    <div class="join">
       <button
-        class="tab text-base"
-        :class="{ 'tab-active': activeTab === 'professional' }"
+        class="btn btn-soft btn-primary btn-sm sm:btn-md"
+        :class="{ 'btn-active': activeTab === 'professional' }"
         @click="activeTab = 'professional'"
       >
         {{ t("common.professional") }}
       </button>
       <button
-        class="tab text-base"
-        :class="{ 'tab-active': activeTab === 'personal' }"
+        class="btn btn-soft btn-primary btn-sm sm:btn-md"
+        :class="{ 'btn-active': activeTab === 'personal' }"
         @click="activeTab = 'personal'"
       >
         {{ t("common.personal") }}
