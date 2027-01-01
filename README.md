@@ -25,7 +25,7 @@ npm run format
 | `src/pages/`            | One file for each page, with its own words and layout           |
 | `src/layouts/`          | The shared page shell, and the top and bottom of a project page |
 | `src/components/demos/` | Interactive Vue pieces                                          |
-| `src/styles/global.css` | Type, spacing, buttons and page transitions                     |
+| `src/styles/global.css` | Type, spacing and page transitions                              |
 | `netlify.toml`          | Build settings, headers and redirects from the old addresses    |
 
 ## Add a project

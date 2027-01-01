@@ -10,34 +10,31 @@ const next = nextAfter(Astro.props.slug)
   href={next.href}
   style={`background: ${next.bg}; color: ${next.ink}; view-transition-name: panel-${next.slug}`}
 >
-  <span>
-    Next project{' '}
-    <span class="arr" aria-hidden="true">
-      →
-    </span>
-  </span>
-  <strong style={`view-transition-name: title-${next.slug}`}>{next.name}</strong>
+  <span>Next</span>
+  <strong class="sign" style={`view-transition-name: title-${next.slug}`}>
+    {next.name}
+  </strong>
 </a>
 
 <style>
   a {
-    display: block;
-    padding: clamp(40px, 5vw, 72px) var(--gutter);
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 4px 40px;
+    align-items: baseline;
+    padding: 26px var(--gutter) 30px;
+    border-top: 1px solid;
     text-decoration: none;
     outline-offset: -6px;
     view-transition-class: panel;
   }
-  a > span {
-    font-size: 20px;
-    font-weight: 600;
-  }
   strong {
-    display: block;
     width: fit-content;
-    margin-top: 14px;
-    font-size: clamp(52px, 11vw, 180px);
-    line-height: 0.92;
-    letter-spacing: -0.055em;
-    font-weight: 800;
+    font-size: clamp(40px, 5.4vw, 92px);
+  }
+  @media (max-width: 860px) {
+    a {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

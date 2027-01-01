@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets'
 import Project from '@/layouts/Project.astro'
-import Facts from '@/components/Facts.astro'
 import GooseCalendar from '@/components/demos/GooseCalendar.vue'
 import home from '@/assets/goose/goose-home-desktop.webp'
 import whatsOn from '@/assets/goose/goose-whats-on-desktop.webp'
@@ -12,145 +11,136 @@ import menusPhone from '@/assets/goose/goose-menus-mobile.webp'
 
 <Project
   slug="the-goose"
-  lead="A busy Fulham pub’s whole calendar, on a site that tidies up after itself."
-  description="A website for The Goose in Fulham, where past events remove themselves. Designed and built by Bruno Silva."
-  size="clamp(56px, 16.4vw, 276px)"
-  focus="#f0c987"
+  description="A website for The Goose in Fulham, where past events take themselves down. Designed and built by Bruno Silva."
+  facts={[
+    ['Client', 'The Goose, Fulham'],
+    ['Built with', 'Next.js, React, TypeScript, Tailwind CSS, Motion'],
+    ['Bookings', 'DesignMyNight'],
+    ['Hosted on', 'Netlify'],
+  ]}
+  links={[['goose-fulham.com', 'https://www.goose-fulham.com/']]}
 >
-  <a slot="links" class="pill visit" href="https://www.goose-fulham.com/">
-    Visit the site
-  </a>
+  <Fragment slot="lead">
+    <p>
+      The Goose has music, sport, karaoke and a big party most seasons. The site has to keep up with
+      that without anyone at the pub having to tidy it.
+    </p>
+  </Fragment>
 
-  <div class="frame">
-    <Image
-      src={home}
-      alt="Home page of The Goose website"
-      widths={[700, 1300, 2000]}
-      sizes="90vw"
-      loading="eager"
-    />
-  </div>
+  <Image
+    class="full"
+    src={home}
+    alt="Home page of The Goose website"
+    widths={[800, 1440, 2400]}
+    sizes="100vw"
+    loading="eager"
+  />
 
-  <section class="band cream">
-    <div class="intro">
-      <h2 class="h2">Past events remove themselves</h2>
-      <p class="text">
-        Line-ups, fixtures and seasonal pages drop off after their date, with no redeploy. Pick a
-        month to see it happen.
+  <section class="part">
+    <div class="prose">
+      <h2>Old events take themselves down</h2>
+      <p>
+        Line-ups, fixtures and seasonal pages each have an end date. Once it passes they stop
+        showing, with no redeploy. Drag the date to see.
       </p>
     </div>
-    <GooseCalendar client:visible />
-    <p class="small note">Illustration. These are real campaigns, with simplified dates.</p>
+    <div>
+      <GooseCalendar client:visible />
+      <p class="note">Real campaigns, simplified dates.</p>
+    </div>
   </section>
 
-  <section class="band shots">
+  <section class="wall">
     <figure>
       <Image
         src={whatsOn}
         alt="What’s on page with filters for music, sport and food"
-        widths={[600, 1000, 1400]}
-        sizes="(max-width: 900px) 92vw, 46vw"
+        widths={[700, 1200, 1800]}
+        sizes="(max-width: 860px) 100vw, 58vw"
       />
-      <figcaption>Visitors can filter what’s on by music, sport, food and more.</figcaption>
+      <figcaption>What’s on, filtered by music, sport, food and so on.</figcaption>
     </figure>
     <figure>
       <Image
-        src={gallery}
-        alt="Gallery page with photos from a Halloween party"
-        widths={[600, 1000, 1400]}
-        sizes="(max-width: 900px) 92vw, 46vw"
+        src={menusPhone}
+        alt="Menu page on a phone"
+        widths={[330, 660]}
+        sizes="(max-width: 860px) 50vw, 19vw"
       />
-      <figcaption>One command turns a folder of event photos into a fast gallery.</figcaption>
+      <figcaption>Menus on a phone.</figcaption>
+    </figure>
+    <figure>
+      <Image
+        src={homePhone}
+        alt="Home page on a phone"
+        widths={[330, 660]}
+        sizes="(max-width: 860px) 50vw, 19vw"
+      />
+      <figcaption>Every page leads to the right booking.</figcaption>
     </figure>
   </section>
 
-  <section class="band split white">
-    <div class="phones">
-      <Image src={homePhone} alt="Home page on a phone" widths={[330, 660]} sizes="320px" />
-      <Image src={menusPhone} alt="Menu page on a phone" widths={[330, 660]} sizes="320px" />
+  <section class="part gallery">
+    <div class="prose">
+      <h2>Party photos</h2>
+      <p>One command turns a folder of photos from the night into a gallery that loads quickly.</p>
+      <p>Structured data tells search engines about the venue and what’s coming up.</p>
     </div>
-    <div class="words">
-      <h2 class="h2">Booking is one tap away</h2>
-      <p class="text">
-        Every page leads to the right booking, from lunch to private hire. Structured data tells
-        search engines about the venue and its seasonal events.
-      </p>
-      <Facts
-        rows={[
-          ['Client', 'The Goose, Fulham'],
-          ['Built with', 'Next.js, React, TypeScript, Tailwind CSS, Motion'],
-          ['Connected to', 'DesignMyNight bookings'],
-          ['Hosted on', 'Netlify'],
-        ]}
-      />
-    </div>
+    <Image
+      src={gallery}
+      alt="Gallery page with photos from a Halloween party"
+      widths={[700, 1200, 1800]}
+      sizes="(max-width: 860px) 92vw, 62vw"
+    />
   </section>
 </Project>
 
 <style>
-  .visit {
-    --pill-bg: #f0c987;
-    --pill-ink: #1d1503;
-  }
-  .frame {
-    padding: clamp(20px, 5vw, 72px) max(var(--gutter), 5vw) 0;
-    background: #f0c987;
-  }
-  .frame img {
+  .full {
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 8.5;
     object-fit: cover;
     object-position: top;
-    border-radius: 14px 14px 0 0;
-  }
-  .cream {
-    background: #fff6e6;
-    color: #10222f;
-    --focus: #b3541e;
   }
   .note {
-    margin-top: 20px;
-  }
-  .shots {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-    gap: 32px;
-  }
-  .shots img {
-    width: 100%;
-    border-radius: 12px;
-  }
-  figcaption {
     padding-top: 14px;
   }
-  .white {
-    align-items: flex-start;
-    padding-bottom: 0;
-    background: #fff;
-    color: #10222f;
+  .wall {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 2fr) minmax(0, 2fr);
+    gap: clamp(14px, 1.6vw, 28px);
+    padding: 0 var(--gutter);
   }
-  .phones {
-    flex: 1.2 1 420px;
-    min-width: 0;
-    display: flex;
-    gap: clamp(12px, 2vw, 28px);
-    height: clamp(380px, 44vw, 680px);
-    overflow: hidden;
+  .wall img {
+    width: 100%;
+    height: clamp(300px, 41vw, 760px);
+    object-fit: cover;
+    object-position: top;
   }
-  .phones img {
-    flex: 1 1 0;
-    min-width: 0;
-    align-self: flex-start;
-    border-radius: 24px;
+  .gallery {
+    align-items: start;
   }
-  .phones img + img {
-    margin-top: 72px;
+  .wall + .part {
+    padding-top: clamp(44px, 5.4vw, 92px);
   }
-  .words {
-    flex: 1 1 380px;
-    padding-bottom: var(--band);
+  figcaption {
+    padding-top: 10px;
   }
-  .words .text {
-    margin-bottom: 36px;
+  @media (max-width: 860px) {
+    .full {
+      aspect-ratio: 4 / 3;
+    }
+    .wall {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wall figure:first-child {
+      grid-column: 1 / -1;
+    }
+    .wall img {
+      height: 84vw;
+    }
+    .wall figure:first-child img {
+      height: auto;
+    }
   }
 </style>

@@ -12,7 +12,7 @@ export const projects: Project[] = [
   {
     slug: 'pubmates',
     name: 'pubmates',
-    line: 'One app for the people in the pub, and the people who run it. Designed, built and run solo.',
+    line: 'An iPhone app for planning nights at the pub, and free tools for the pubs. I run the whole thing.',
     href: '/projects/pubmates/',
     bg: '#f49e0b',
     ink: '#1a1206',
@@ -20,7 +20,7 @@ export const projects: Project[] = [
   {
     slug: 'drinks-data',
     name: 'Drinks data',
-    line: 'The data engineering behind pubmates.',
+    line: 'How pubmates knows what’s on tap in about 2,800 places.',
     href: '/projects/drinks-data/',
     bg: '#5a1230',
     ink: '#ffe3da',
@@ -28,7 +28,7 @@ export const projects: Project[] = [
   {
     slug: 'the-goose',
     name: 'The Goose',
-    line: 'A busy pub’s whole calendar, on a site that tidies up after itself.',
+    line: 'The website for a busy Fulham pub, where old events take themselves down.',
     href: '/projects/the-goose/',
     bg: '#1d5f93',
     ink: '#fff6e6',
@@ -36,7 +36,7 @@ export const projects: Project[] = [
   {
     slug: 'whos-better',
     name: 'Who’s Better?',
-    line: 'A Marvel Rivals leaderboard that settles arguments between friends with real match data.',
+    line: 'A leaderboard for four friends who play Marvel Rivals and couldn’t agree.',
     href: '/projects/whos-better/',
     bg: '#101318',
     ink: '#ffffff',
@@ -44,7 +44,7 @@ export const projects: Project[] = [
   {
     slug: 'the-elm',
     name: 'The Elm',
-    line: 'A one-page site that turns visitors into enquiries.',
+    line: 'One page and one enquiry form, for a Fulham local.',
     href: '/projects/the-elm/',
     bg: '#1e3a2b',
     ink: '#f4ead4',
@@ -52,7 +52,7 @@ export const projects: Project[] = [
   {
     slug: 'heiko-education',
     name: 'Heiko Education',
-    line: 'A journal that gives a CBD brand room to explain itself.',
+    line: 'A journal for a CBD brand, where every article says who checked it.',
     href: '/projects/heiko-education/',
     bg: '#f6c9c2',
     ink: '#3a1210',
@@ -60,55 +60,53 @@ export const projects: Project[] = [
 ]
 
 export interface Work extends Project {
-  role: string
+  /** Bruno's part in it */
+  part: string
+  built: string
   when: string
-  /** Shorter name for links */
-  short: string
 }
 
-/** In the order they happened */
+const paper = { bg: '#dde3e5', ink: '#12181b' }
+
+/** Work at Simmons & Simmons, newest first */
 export const work: Work[] = [
   {
-    slug: 'percy',
-    name: 'Percy',
-    short: 'Percy',
-    role: 'Built in a team, mainly front end',
-    line: 'The firm’s AI assistant. Streaming answers, live citations and many documents in one table.',
-    when: 'January to July',
-    href: '/work/percy/',
-    bg: '#4a2fbd',
-    ink: '#efeaff',
+    slug: 'pitch-platform',
+    name: 'Pitch and proposal platform',
+    part: 'Leading it',
+    line: 'AI jobs that run for a long time and can pick up where they stopped.',
+    built: 'Python, FastAPI, Pydantic AI, Vue',
+    when: 'Since October',
+    href: '/work/pitch-platform/',
+    ...paper,
   },
   {
     slug: 'litigation-platform',
-    name: 'AI-supported litigation platform',
-    short: 'Litigation platform',
-    role: 'Built in a team, full stack',
-    line: 'Temporal workflows and two model providers. AI reads and drafts, and lawyers have the final say.',
-    when: 'From July',
+    name: 'Litigation platform',
+    part: 'Full stack, in a team',
+    line: 'Workflows that wait for a lawyer, and answers that open their source.',
+    built: 'Python, Temporal, Svelte',
+    when: 'Since July',
     href: '/work/litigation-platform/',
-    bg: '#0b4f4a',
-    ink: '#e2f6ec',
+    ...paper,
   },
   {
-    slug: 'pitch-platform',
-    name: 'AI pitch and proposal platform',
-    short: 'Pitch platform',
-    role: 'Led end to end, proof of concept',
-    line: 'Agents whose long jobs survive failure, and facts the model can’t invent.',
-    when: 'From October',
-    href: '/work/pitch-platform/',
-    bg: '#d3ec4b',
-    ink: '#171c02',
+    slug: 'percy',
+    name: 'Percy',
+    part: 'Mainly front end, in a team',
+    line: 'The firm’s AI assistant, and the table for questioning many documents at once.',
+    built: 'React, TypeScript, FastAPI',
+    when: 'January to July',
+    href: '/work/percy/',
+    ...paper,
   },
 ]
 
 /** The order "Next project" follows, looping back to the start */
-const order: (Project | Work)[] = [...projects, ...[...work].reverse()]
+const order: (Project | Work)[] = [...projects, ...work]
 
 export function nextAfter(slug: string) {
-  const next = order[(order.findIndex((p) => p.slug === slug) + 1) % order.length]
-  return { ...next, name: 'short' in next ? next.short : next.name }
+  return order[(order.findIndex((p) => p.slug === slug) + 1) % order.length]!
 }
 
 export function find(slug: string) {

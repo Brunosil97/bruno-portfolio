@@ -1,93 +1,80 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
-const kinds = [
-  { name: 'Christmas party', fields: ['Date in December', 'Number of guests', 'Food and drink'] },
-  { name: 'Daytime room hire', fields: ['Date and hours', 'What it’s for', 'Number of people'] },
-  { name: 'Private booking', fields: ['Date', 'Occasion', 'Number of guests'] },
-]
-const kind = ref(0)
+const kinds = {
+  'Christmas party': ['Date in December', 'Number of guests', 'Food and drink'],
+  'Daytime room hire': ['Date and hours', 'What it’s for', 'Number of people'],
+  'Private booking': ['Date', 'Occasion', 'Number of guests'],
+}
+const kind = ref<keyof typeof kinds>('Christmas party')
+const fields = computed(() => ['Your name', ...kinds[kind.value]])
+const pressed = ref(false)
 </script>
 
 <template>
-  <div class="words">
-    <slot />
-    <div class="kinds" role="group" aria-label="Type of enquiry">
-      <button
-        v-for="(k, i) in kinds"
-        :key="k.name"
-        type="button"
-        class="pill"
-        :aria-pressed="i === kind"
-        @click="kind = i"
-      >
-        {{ k.name }}
-      </button>
+  <form autocomplete="off" @submit.prevent="pressed = true">
+    <div>
+      <label for="kind">It’s about</label>
+      <select id="kind" v-model="kind">
+        <option v-for="(_, name) in kinds" :key="name">{{ name }}</option>
+      </select>
     </div>
-  </div>
-  <div class="form" aria-live="polite">
-    <strong>{{ kinds[kind]!.name }}</strong>
-    <div>Your name</div>
-    <div v-for="f in kinds[kind]!.fields" :key="f">{{ f }}</div>
+    <div v-for="(f, i) in fields" :key="f">
+      <label :for="`field-${i}`">{{ f }}</label>
+      <input :id="`field-${i}`" type="text" />
+    </div>
     <p>
-      <span>Send to the pub</span>
-      Illustration of the form, not a live one.
+      <button type="submit">Send to the pub</button>
+      <span role="status">{{ pressed ? 'This copy doesn’t send anything.' : '' }}</span>
     </p>
-  </div>
+  </form>
 </template>
 
 <style scoped>
-.words {
-  flex: 1 1 400px;
+form > div {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+  gap: 20px;
+  align-items: center;
+  border-top: 1px solid var(--rule);
 }
-.kinds {
+input,
+select {
+  width: 100%;
+  height: 54px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: clamp(18px, 1.6vw, 24px);
+}
+select {
+  margin-left: -4px;
+  padding-left: 10px;
+}
+select option {
+  color: #111;
+}
+input:focus-visible,
+select:focus-visible {
+  outline-offset: -2px;
+}
+p {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 28px;
+  gap: 10px 20px;
+  align-items: center;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
 }
-.pill {
-  --pill-line: #1e3a2b;
-  --pill-ink: #1e3a2b;
+button {
+  min-height: 46px;
+  padding: 0 20px;
+  border: 0;
+  background: #d9a441;
+  color: #17251c;
 }
-.pill[aria-pressed='true'] {
-  --pill-bg: #1e3a2b;
-  --pill-ink: #f4ead4;
-}
-.form {
-  flex: 1 1 420px;
-  display: flex;
-  flex-direction: column;
-  min-height: 400px;
-  padding: clamp(24px, 3vw, 40px);
-  border-radius: 20px;
-  background: #fff;
-}
-.form > strong {
-  margin-bottom: 8px;
-  font-size: 28px;
-  letter-spacing: -0.03em;
-}
-.form > div {
-  border-bottom: 2px solid #1e3a2b;
-  padding: 12px 0 10px;
-  color: #4c5c50;
-}
-.form p {
-  margin-top: auto;
-  padding-top: 24px;
-  font-size: 15px;
-  color: #4c5c50;
-}
-.form span {
-  display: block;
-  width: fit-content;
-  margin-bottom: 14px;
-  padding: 11px 22px;
-  border-radius: 999px;
-  background: #1e3a2b;
-  color: #f4ead4;
-  font-size: 18px;
-  font-weight: 700;
+button:hover {
+  background: #e7b85c;
 }
 </style>

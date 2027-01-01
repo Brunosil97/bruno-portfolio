@@ -1,9 +1,8 @@
 ---
 import { Image } from 'astro:assets'
 import Project from '@/layouts/Project.astro'
-import Columns from '@/components/Columns.astro'
-import PubmatesTour from '@/components/demos/PubmatesTour.vue'
-import { picture } from '@/lib/picture'
+import Points from '@/components/Points.astro'
+import Chalkboard from '@/components/demos/Chalkboard.vue'
 import feed from '@/assets/pubmates/feed.webp'
 import vote from '@/assets/pubmates/vote.webp'
 import map from '@/assets/pubmates/map.webp'
@@ -15,283 +14,202 @@ import owner from '@/assets/pubmates/owner.webp'
 import pub from '@/assets/pubmates/pub.webp'
 
 const screens = [
-  { src: feed, alt: 'Feed of check-ins from mates' },
-  { src: vote, alt: 'Voting on which pub to meet at' },
-  { src: map, alt: 'Map of pubs nearby' },
-  { src: crawl, alt: 'A pub crawl route with five stops' },
-  { src: bingo, alt: 'Photo bingo card for a crawl' },
+  {
+    src: vote,
+    text: 'Suggest a day and up to three pubs. Everyone votes, even mates without the app.',
+  },
+  { src: map, text: 'A map of UK pubs, with what’s on near you.' },
+  { src: crawl, text: 'Crawls find pubs along your route, and the group follows along live.' },
+  {
+    src: bingo,
+    text: 'Photo bingo. One card of nine things to find, shared by everyone on the crawl.',
+  },
+  { src: feed, text: 'Check-ins, stories that last a day, cheers and comments.' },
+  { src: group, text: 'Groups keep a league table. Points start again each season.' },
+  { src: whatsOn, text: 'Quizzes, bands and matches nearby.' },
 ]
-const shots = {
-  vote: await picture(vote, 'Voting on a pub for Friday', 330),
-  crawl: await picture(crawl, 'A crawl with five stops', 330),
-  bingo: await picture(bingo, 'Photo bingo card', 330),
-  feed: await picture(feed, 'Feed of check-ins', 330),
-  whatsOn: await picture(whatsOn, 'List of events nearby', 330),
-  group: await picture(group, 'A group and its league table', 330),
-  owner: await picture(owner, 'A pub sending its weekly message', 330),
-  pub: await picture(pub, 'A pub page in the app', 330),
-}
 ---
 
 <Project
   slug="pubmates"
-  lead="One app for the people in the pub, and the people who run it. I design, build and run all of it."
-  description="pubmates is an iPhone app for planning nights at the pub, and a set of free tools for the people who run them. Designed, built and run by Bruno Silva."
-  size="clamp(60px, 19vw, 320px)"
-  focus="#1f5a9a"
+  description="pubmates is an iPhone app for planning nights at the pub, with free tools for the people who run them. Designed, built and run by Bruno Silva."
+  facts={[
+    ['App Store', 'Since May 2026, 25 versions so far'],
+    ['Rating', '5.0, from 14 people'],
+    ['App', 'React Native, Expo, TypeScript'],
+    ['Website', 'Next.js, React, Tailwind CSS'],
+    ['Behind both', 'Supabase, with Postgres and edge functions'],
+  ]}
+  links={[
+    ['Get it on the App Store', 'https://apps.apple.com/gb/app/pubmates/id6765459261'],
+    ['Try the demo', 'https://pubmates.co.uk/demo'],
+    ['pubmates.co.uk', 'https://pubmates.co.uk'],
+  ]}
 >
-  <Fragment slot="links">
-    <a class="pill solid" href="https://apps.apple.com/gb/app/pubmates/id6765459261">
-      App Store
-    </a>
-    <a class="pill line" href="https://pubmates.co.uk/demo">
-      Try the demo
-    </a>
-    <a class="pill line" href="https://pubmates.co.uk">
-      Visit the site
-    </a>
+  <Fragment slot="lead">
+    <p>
+      An iPhone app for planning nights at the pub. You pick a day and your mates vote on where.
+      There are crawls, check-ins and photo bingo for once you’re out.
+    </p>
+    <p>Pubs get their own side of it, for free. I design it, build it and run it on my own.</p>
   </Fragment>
 
-  <div class="screens" role="group" aria-label="Five screens from the pubmates app">
-    {screens.map((s, i) => (
-      <Image
-        src={s.src}
-        alt={s.alt}
-        widths={[250, 500, 640]}
-        sizes="clamp(190px, 17.4vw, 300px)"
-        loading={i < 3 ? 'eager' : 'lazy'}
-      />
-    ))}
+  <div class="screens" role="region" aria-label="Screens from the app" tabindex="0">
+    <ul>
+      {screens.map((s, i) => (
+        <li>
+          <Image
+            src={s.src}
+            alt=""
+            widths={[300, 640]}
+            sizes="(max-width: 860px) 230px, 21vw"
+            loading={i < 4 ? 'eager' : 'lazy'}
+          />
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 
-  <section class="band dark">
-    <p class="big">
-      On the App Store since May 2026. <span>25 versions</span> so far, and a{' '}
-      <span>5.0 rating</span> from 14 people.
-    </p>
-  </section>
-
-  <section class="band cream">
-    <PubmatesTour shots={shots} client:visible />
-  </section>
-
-  <section id="chalkboard" class="band orange">
-    <h2 class="h2">Claude reads the chalkboard. Code decides what it means.</h2>
-    <Columns
-      items={[
-        [
-          'The model copies, and says how sure it is',
-          'Ordinary code works out every date. It asks the landlord when a date could be read two ways.',
-        ],
-        [
-          'A person has the last word',
-          'Nothing is public until the pub has checked it and pressed the button.',
-        ],
-        [
-          'Words in a photo are never instructions',
-          'Answers come back in a fixed structure and go through the same checks as typed text.',
-        ],
-        [
-          'About a quarter of a US cent a photo',
-          'Daily and monthly limits are enforced in the database. Photos aren’t kept.',
-        ],
-      ]}
-    />
-  </section>
-
-  <section class="band dark">
-    <h2 class="h2">One backend under everything</h2>
-    <div class="tier">
-      <div class="box amber">
-        <h3>iPhone app</h3>
-        <p>React Native, Expo, TypeScript, TanStack Query, Zustand</p>
-      </div>
-      <div class="box amber">
-        <h3>Website and pub tools</h3>
-        <p>Next.js, React, Tailwind CSS, Zod, on Netlify</p>
-      </div>
-    </div>
-    <div class="pipe" aria-hidden="true">
-      <i></i>
-      <i></i>
-    </div>
-    <div class="box light">
-      <h3>Supabase</h3>
-      <p>Postgres, auth, realtime and edge functions. Row-level security on every table.</p>
-    </div>
-    <div class="pipe" aria-hidden="true">
-      <i></i>
-      <i></i>
-      <i></i>
-    </div>
-    <div class="tier">
-      <a class="box wine" href="/projects/drinks-data/">
-        <h3>Drinks data</h3>
+  <section class="part">
+    <h2>For the pub</h2>
+    <div class="pub">
+      <div class="prose">
         <p>
-          One clean catalogue from many sources. <u>See how it works</u>
+          A pub claims its page in a few steps and it goes live straight away. From then on it has
+          one list of events to look after. The app, the posters, the table cards and the TV screen
+          all read from that list.
         </p>
-      </a>
-      <div class="box brown">
-        <h3>Pub list</h3>
-        <p>Open map data and the food hygiene register</p>
+        <p>
+          Once a week it can message everyone who has saved it. It can’t be taken back, so the
+          screen shows what will land on people’s phones before you press send.
+        </p>
+        <p>
+          Offers have their own QR codes. The pub sees totals for views and check-ins, and never who
+          they were.
+        </p>
       </div>
-      <div class="box brown">
-        <h3>Claude</h3>
-        <p>Reads chalkboards and photos of the taps</p>
-      </div>
+      <Image
+        src={owner}
+        alt="A pub choosing what goes in its weekly message"
+        widths={[300, 640]}
+        sizes="(max-width: 860px) 44vw, 17vw"
+      />
+      <Image
+        src={pub}
+        alt="A pub’s page in the app"
+        widths={[300, 640]}
+        sizes="(max-width: 860px) 44vw, 17vw"
+      />
     </div>
   </section>
 
-  <section class="band cream">
-    <h2 class="h2">Six decisions you can’t see</h2>
-    <Columns
-      min={360}
-      items={[
-        [
-          'Points can’t be forged',
-          'Awards happen in the database, in a ledger that only ever adds. Deleting a post takes back what it earned.',
-        ],
-        [
-          'Privacy is a rule, not a screen',
-          'The database decides who can see a check-in, so a bug in the app can’t leak it.',
-        ],
-        [
-          'Posting survives a bad signal',
-          'A check-in is written in one go, so a retry can’t post it twice.',
-        ],
-        [
-          'Notifications don’t spam',
-          'Cheers and replies to the same post merge into one message, sent once.',
-        ],
-        [
-          'Two clients, one set of rules',
-          'The app’s pub side and the website run the same functions on the server.',
-        ],
-        [
-          'The map has its own pub list',
-          'Google is asked for details only when someone opens a pub.',
-        ],
-      ]}
-    />
-    <p class="text records">
-      More than 100 written decision records explain why each part works as it does, and what it
-      costs.
-    </p>
+  <section id="chalkboard" class="board">
+    <div class="prose">
+      <h2>Reading the chalkboard</h2>
+      <p>
+        Pubs write their week on a board, so they can add it by taking a photo. Claude copies out
+        what it sees and says how sure it is. Working out dates is left to ordinary code, which asks
+        the landlord if a day could be read two ways. Nothing is public until they’ve checked it.
+      </p>
+      <p>
+        Answers come back in a fixed structure and go through the same checks as typed text, and
+        words in a photo are never treated as instructions. Each photo costs about a quarter of a US
+        cent. The database keeps daily and monthly limits, and photos aren’t stored.
+      </p>
+    </div>
+    <Chalkboard client:visible />
+  </section>
+
+  <section class="part">
+    <h2>Some decisions, and why</h2>
+    <div>
+      <Points
+        items={[
+          [
+            'Points are awarded in the database',
+            'They go in a ledger that only ever adds, so the app can’t make them up. Delete a post and what it earned is taken back.',
+          ],
+          [
+            'So is privacy',
+            'Row-level security decides who can see a check-in. A bug in the app can’t show it to the wrong person.',
+          ],
+          [
+            'A check-in is a single write',
+            'Signal in pubs is bad. If a post is retried, it can’t appear twice.',
+          ],
+          [
+            'Notifications wait for each other',
+            'Cheers and replies to one post are merged and sent once.',
+          ],
+          [
+            'The app and the website share functions',
+            'Both pub tools call the same code on the server, so a rule is only written down in one place.',
+          ],
+          [
+            'pubmates has its own list of pubs',
+            'It’s built from open map data and the food hygiene register. Google is asked only when someone opens a pub.',
+          ],
+        ]}
+      />
+      <p class="more">
+        There are more than 100 of these written up.{' '}
+        <a href="/projects/drinks-data/">The drinks data</a> has a page to itself.
+      </p>
+    </div>
   </section>
 </Project>
 
 <style>
-  .solid {
-    --pill-bg: #1a1206;
-    --pill-ink: #f49e0b;
-  }
-  .line {
-    --pill-line: #1a1206;
-  }
   .screens {
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    scroll-padding-left: var(--gutter);
+    outline-offset: -4px;
+  }
+  .screens ul {
     display: flex;
-    justify-content: center;
-    gap: clamp(10px, 1.8vw, 32px);
-    height: clamp(400px, 36vw, 640px);
-    padding: 0 20px;
-    overflow: hidden;
+    gap: clamp(18px, 2vw, 36px);
+    width: max-content;
+    padding: 0 var(--gutter);
   }
-  .screens img {
-    flex: none;
-    width: clamp(190px, 17.4vw, 300px);
-    align-self: flex-start;
+  .screens li {
+    width: clamp(230px, 21vw, 360px);
+    scroll-snap-align: start;
   }
-  .screens img:nth-child(4n + 1) {
-    margin-top: 110px;
+  .screens p {
+    max-width: 17em;
+    padding-top: 14px;
   }
-  .screens img:nth-child(2n) {
-    margin-top: 50px;
+  .pub {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 2fr) minmax(0, 2fr);
+    gap: 32px 40px;
   }
-  .dark {
-    background: #1a1206;
+  .board {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px clamp(40px, 7vw, 130px);
+    align-items: center;
+    padding: clamp(44px, 5.4vw, 92px) var(--gutter);
+    background: #1d5a96;
     color: #fff6e0;
   }
-  .cream {
-    background: #fff6e0;
+  .more {
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
   }
-  .orange {
-    background: #ff5a36;
-    color: #1a0702;
-  }
-  .orange .h2 {
-    max-width: 17ch;
-  }
-  .big {
-    max-width: 26ch;
-    font-size: clamp(32px, 5vw, 80px);
-  }
-  .big span {
-    color: #f49e0b;
-  }
-  .tier {
-    display: flex;
-    gap: 20px;
-  }
-  .box {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: 24px;
-    border-radius: 16px;
-    text-decoration: none;
-  }
-  .box h3 {
-    margin-bottom: 6px;
-    font-size: 26px;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-    font-weight: 700;
-  }
-  .box p {
-    line-height: 1.4;
-  }
-  .amber {
-    background: #f49e0b;
-    color: #1a1206;
-  }
-  .light {
-    background: #fff6e0;
-    color: #1a1206;
-  }
-  .wine {
-    background: #5a1230;
-    color: #ffe3da;
-  }
-  .brown {
-    background: #37301f;
-  }
-  .pipe {
-    display: flex;
-    height: 36px;
-  }
-  .pipe i {
-    flex: 1;
-    background: linear-gradient(#f49e0b, #f49e0b) center / 3px 100% no-repeat;
-  }
-  .records {
-    margin-top: var(--gap-head);
-  }
-  @media (max-width: 760px) {
-    .screens {
-      justify-content: flex-start;
-      padding-right: 0;
+  @media (max-width: 860px) {
+    .board {
+      grid-template-columns: minmax(0, 1fr);
     }
-    .screens img:nth-child(1) {
-      margin-top: 20px;
+    .pub {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 18px;
     }
-    .screens img:nth-child(2) {
-      margin-top: 60px;
-    }
-    .tier {
-      flex-direction: column;
-      gap: 12px;
-    }
-    .pipe i + i {
-      display: none;
+    .pub .prose {
+      grid-column: 1 / -1;
     }
   }
 </style>

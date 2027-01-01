@@ -1,38 +1,45 @@
 ---
 import Base from './Base.astro'
 import PageHeader from '@/components/PageHeader.astro'
+import Facts from '@/components/Facts.astro'
 import Next from '@/components/Next.astro'
 import { find } from '@/data/projects'
 
 interface Props {
   slug: string
+  /** Full name, where it's longer than the one used in lists */
+  name?: string
   description: string
-  lead: string
+  facts: [name: string, value: string][]
+  links?: [name: string, href: string][]
   /** Size of the title, as a clamp() */
   size?: string
-  focus?: string
 }
-const { slug, description, lead, size = 'clamp(56px, 14.6vw, 240px)', focus } = Astro.props
+const { slug, description, facts, links = [], size = 'clamp(68px, 17vw, 300px)' } = Astro.props
 const project = find(slug)
+const { name = project.name } = Astro.props
 ---
 
-<Base
-  title={`${project.name} | Bruno Silva`}
-  description={description}
-  bg={project.bg}
-  ink={project.ink}
-  focus={focus}
->
+<Base title={`${name} | Bruno Silva`} {description} bg={project.bg} ink={project.ink}>
   <main>
     <div class="top" style={`view-transition-name: panel-${slug}`}>
       <PageHeader />
-      <div id="main" class="hero" tabindex="-1">
-        <h1 style={`font-size: ${size}; view-transition-name: title-${slug}`}>{project.name}</h1>
-        <div class="row">
-          <p>{lead}</p>
-          <div class="links">
-            <slot name="links" />
-          </div>
+      <div id="main" class="head" tabindex="-1">
+        <h1 class="sign" style={`font-size: ${size}; view-transition-name: title-${slug}`}>
+          {name}
+        </h1>
+        <div class="lead">
+          <slot name="lead" />
+        </div>
+        <div>
+          <Facts rows={facts} />
+          {links.length > 0 && (
+            <p class="links">
+              {links.map(([text, href]) => (
+                <a href={href}>{text}</a>
+              ))}
+            </p>
+          )}
         </div>
       </div>
     </div>
@@ -46,35 +53,41 @@ const project = find(slug)
     background: var(--bg);
     view-transition-class: panel;
   }
-  .hero {
-    padding: clamp(32px, 5vw, 76px) var(--gutter) clamp(36px, 4vw, 56px);
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(24px, 3vw, 48px) 40px;
+    align-items: start;
+    padding: clamp(12px, 2vw, 32px) var(--gutter) clamp(36px, 4.4vw, 72px);
   }
   h1 {
+    grid-column: 1 / -1;
     width: fit-content;
-    margin-bottom: clamp(24px, 3vw, 40px);
-    line-height: 0.9;
-    letter-spacing: -0.055em;
-    font-weight: 800;
+    margin-left: -0.03em;
     text-wrap: balance;
   }
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 28px 64px;
-    justify-content: space-between;
-    align-items: flex-end;
+  .lead {
+    max-width: 27em;
+    font-size: clamp(20px, 1.75vw, 28px);
+    line-height: 1.34;
+    letter-spacing: -0.006em;
   }
-  p {
-    flex: 1 1 340px;
-    max-width: 32ch;
-    font-size: clamp(22px, 2.5vw, 34px);
-    line-height: 1.22;
-    letter-spacing: -0.02em;
-    font-weight: 500;
+  .lead > :global(* + *) {
+    margin-top: 0.8em;
   }
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 4px 24px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+  .links a {
+    padding: 4px 0;
+  }
+  @media (max-width: 860px) {
+    .head {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

@@ -1,222 +1,168 @@
 ---
 import { Image } from 'astro:assets'
 import Project from '@/layouts/Project.astro'
-import Facts from '@/components/Facts.astro'
 import home from '@/assets/rivals/home.png'
 import rankings from '@/assets/rivals/rankings.png'
 import matches from '@/assets/rivals/matches.png'
 
-const measures = [
-  { name: 'Win rate', bg: '#0b4f8f', ink: '#ffffff' },
-  { name: 'KDA', bg: '#45a6ff', ink: '#06121f' },
-  { name: 'MVPs', bg: '#f5b82e', ink: '#1d1503' },
-  { name: 'SVPs', bg: '#ff5a36', ink: '#1a0702' },
-  { name: 'Rank', bg: '#101318', ink: '#ffffff' },
-]
+const measures = ['Win rate', 'KDA', 'MVPs', 'SVPs', 'Rank']
 const players = [
   { name: 'Hydroxiate', points: [4, 3, 3, 3, 3] },
   { name: 'R0bb777', points: [1, 2, 4, 4, 3] },
   { name: 'Malleyy', points: [3, 4, 2, 2, 3] },
   { name: 'ThunderShogun', points: [2, 1, 1, 1, 4] },
 ].map((p) => ({ ...p, total: p.points.reduce((a, b) => a + b, 0) }))
-const most = Math.max(...players.map((p) => p.total))
 ---
 
 <Project
   slug="whos-better"
-  lead="Four friends, one game and an argument that needed real data."
+  size="clamp(60px, 16.6vw, 306px)"
   description="A Marvel Rivals leaderboard by Bruno Silva that ranks four friends on five measures, using real match data."
-  size="clamp(60px, 14.6vw, 248px)"
-  focus="#45a6ff"
+  facts={[
+    ['My part', 'Design and build'],
+    ['Built with', 'Vue 3, TypeScript, Pinia, Vuetify'],
+    ['Data', 'Marvel Rivals API, IndexedDB'],
+  ]}
+  links={[
+    ['Open it', 'https://brunosil97.github.io/whos-better-at-rivals/'],
+    ['Code on GitHub', 'https://github.com/Brunosil97/whos-better-at-rivals'],
+  ]}
 >
-  <Fragment slot="links">
-    <a class="pill solid" href="https://brunosil97.github.io/whos-better-at-rivals/">
-      Open the live app
-    </a>
-    <a class="pill line" href="https://github.com/Brunosil97/whos-better-at-rivals">
-      Read the code
-    </a>
+  <Fragment slot="lead">
+    <p>
+      Four friends play Marvel Rivals, and everyone had a stat that proved they were the best one. I
+      made a leaderboard to settle it.
+    </p>
   </Fragment>
 
-  <div class="frame">
-    <Image
-      src={home}
-      alt="The leaderboard, with player cards ranked by points and a panel of stat leaders"
-      widths={[700, 1300, 1912]}
-      sizes="90vw"
-      loading="eager"
-    />
-  </div>
+  <Image
+    class="full"
+    src={home}
+    alt="The leaderboard, with player cards ranked by points and a panel of stat leaders"
+    widths={[800, 1400, 1912]}
+    sizes="100vw"
+    loading="eager"
+  />
 
-  <section class="band white">
-    <div class="split">
-      <div class="words">
-        <h2 class="h2">Everyone had a stat that proved they were best</h2>
-        <p class="text">
-          Win rate favours one player and kills favour another. So the app ranks everyone on five
-          measures, gives points for each placing and adds them up.
-        </p>
-        <p class="text">
-          Match data comes from the Marvel Rivals API. It’s stored in the browser for 12 hours, so
-          the board loads fast and stays inside the API’s limits.
-        </p>
-      </div>
-      <Facts
-        rows={[
-          ['My part', 'Design, build and launch'],
-          ['Built with', 'Vue 3, TypeScript, Pinia, Vuetify'],
-          ['Data', 'Marvel Rivals API, IndexedDB'],
-        ]}
-      />
+  <section class="part">
+    <div class="prose">
+      <h2>How it’s scored</h2>
+      <p>
+        Win rate flatters one player and kills flatter another, so the app ranks everyone on five
+        things. First place gets four points, last gets one, and ties share.
+      </p>
     </div>
-
-    <h2 class="h2 score">Two points settled it</h2>
-    <ul class="key" aria-hidden="true">
-      {measures.map((m) => (
-        <li>
-          <i style={`background: ${m.bg}`} />
-          {m.name}
-        </li>
-      ))}
-    </ul>
-    <ol>
-      {players.map((p) => (
-        <li>
-          <strong>{p.name}</strong>
-          <div
-            class="bar"
-            role="img"
-            aria-label={p.points.map((v, i) => `${measures[i].name} ${v}`).join(', ')}
-            style={`width: ${(p.total / most) * 100}%`}
-          >
-            {p.points.map((v, i) => (
-              <span
-                style={`flex: ${v} 1 0; background: ${measures[i].bg}; color: ${measures[i].ink}`}
-              >
-                {v}
-              </span>
+    <div class="scroll" role="region" aria-label="Scores" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <td></td>
+            {measures.map((m) => (
+              <th scope="col">{m}</th>
             ))}
-          </div>
-          <b>{p.total}</b>
-        </li>
-      ))}
-    </ol>
+            <th scope="col">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {players.map((p) => (
+            <tr>
+              <th scope="row">{p.name}</th>
+              {p.points.map((v) => (
+                <td class={v === 4 ? 'top' : undefined}>{v}</td>
+              ))}
+              <td class="total">{p.total}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   </section>
 
-  <section class="band">
-    <h2 class="h2">Then it goes deeper</h2>
-    <div class="shots">
-      <figure>
-        <Image
-          src={rankings}
-          alt="Four player cards with win rate, kills, assists and points"
-          widths={[600, 1249]}
-          sizes="(max-width: 900px) 92vw, 46vw"
-        />
-        <figcaption>Each card shows where a player’s points came from.</figcaption>
-      </figure>
-      <figure>
-        <Image
-          src={matches}
-          alt="Lists of recent matches, wins in green and losses in red"
-          widths={[600, 1270]}
-          sizes="(max-width: 900px) 92vw, 46vw"
-        />
-        <figcaption>Recent form, side by side, for when the overall score isn’t enough.</figcaption>
-      </figure>
+  <section class="pair">
+    <Image
+      src={rankings}
+      alt="Four player cards with win rate, kills, assists and points"
+      widths={[600, 1249]}
+      sizes="(max-width: 860px) 100vw, 50vw"
+    />
+    <Image
+      src={matches}
+      alt="Lists of recent matches, wins in green and losses in red"
+      widths={[600, 1270]}
+      sizes="(max-width: 860px) 100vw, 50vw"
+    />
+  </section>
+
+  <section class="part">
+    <h2>Staying inside the API’s limits</h2>
+    <div class="prose">
+      <p>
+        The Marvel Rivals API only allows so many requests. Results are kept in the browser for 12
+        hours, so the board opens quickly and only asks again when it needs to.
+      </p>
     </div>
   </section>
 </Project>
 
 <style>
-  .solid {
-    --pill-bg: #45a6ff;
-    --pill-ink: #06121f;
-  }
-  .line {
-    --pill-line: #fff;
-  }
-  .frame {
-    padding: clamp(20px, 5vw, 72px) max(var(--gutter), 5vw) 0;
-    background: #45a6ff;
-  }
-  .frame img {
+  .full {
     width: 100%;
-    border-radius: 14px 14px 0 0;
   }
-  .white {
-    background: #fff;
-    color: #141414;
+  .scroll {
+    overflow-x: auto;
   }
-  .words {
-    flex: 2 1 440px;
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
   }
-  .score {
-    margin: var(--band) 0 12px;
+  th,
+  td {
+    padding: 10px 12px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+    font-weight: 400;
   }
-  .key {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
-    margin-bottom: 28px;
-    font-size: 16px;
+  thead > tr > * {
+    border: 0;
   }
-  .key li {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+  th:first-child {
+    padding-left: 0;
+    text-align: left;
   }
-  .key i {
-    width: 16px;
-    height: 16px;
+  tbody td {
+    font-size: clamp(24px, 2.6vw, 42px);
+    line-height: 1.1;
   }
-  ol {
+  .top {
+    color: #6fbaff;
+  }
+  .total {
+    font-weight: 650;
+  }
+  .pair {
     display: grid;
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
   }
-  ol li {
-    display: grid;
-    grid-template-columns: 150px 1fr 48px;
-    gap: 4px 24px;
-    align-items: center;
-  }
-  .bar {
-    display: flex;
-    height: 56px;
-  }
-  .bar span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    font-weight: 700;
-  }
-  ol b {
-    font-size: 28px;
-    letter-spacing: -0.03em;
-  }
-  .shots {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-    gap: 32px;
-  }
-  .shots img {
+  .pair img {
     width: 100%;
     aspect-ratio: 8 / 5;
     object-fit: cover;
     object-position: top;
-    border-radius: 12px;
   }
-  figcaption {
-    padding-top: 14px;
+  .pair + .part {
+    padding-top: clamp(44px, 5.4vw, 92px);
   }
-  @media (max-width: 760px) {
-    ol li {
-      grid-template-columns: 1fr 40px;
-      gap: 4px 14px;
+  @media (max-width: 860px) {
+    .pair {
+      grid-template-columns: minmax(0, 1fr);
     }
-    ol strong {
-      grid-column: 1 / -1;
+    th,
+    td {
+      padding: 10px 4px;
+      font-size: 14px;
+      line-height: 1.2;
     }
   }
 </style>

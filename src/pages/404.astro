@@ -6,13 +6,12 @@ import PageHeader from '@/components/PageHeader.astro'
 <Base
   title="Page not found | Bruno Silva"
   description="This page isn’t here."
-  bg="#ff5a36"
-  ink="#1a0702"
-  focus="#1a0702"
+  bg="#f49e0b"
+  ink="#1a1206"
 >
   <PageHeader />
   <main id="main">
-    <h1>This page isn’t here</h1>
+    <h1 class="sign">This page isn’t here</h1>
     <p>It may have moved when the site was rebuilt.</p>
     <a class="pill" href="/">
       Go to the home page
@@ -22,21 +21,13 @@ import PageHeader from '@/components/PageHeader.astro'
 
 <style>
   main {
-    padding: clamp(32px, 6vw, 96px) var(--gutter) var(--band);
+    padding: clamp(12px, 2vw, 32px) var(--gutter) 80px;
   }
   h1 {
-    max-width: 10ch;
-    font-size: clamp(56px, 13vw, 220px);
-    line-height: 0.9;
-    letter-spacing: -0.055em;
-    font-weight: 800;
+    margin-bottom: 0.25em;
+    font-size: clamp(68px, 17vw, 300px);
   }
   p {
-    margin: 32px 0 24px;
-    font-size: 24px;
-  }
-  .pill {
-    --pill-bg: #1a0702;
-    --pill-ink: #fff;
+    font-size: clamp(20px, 1.75vw, 28px);
   }
 </style>

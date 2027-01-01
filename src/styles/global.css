@@ -1,11 +1,29 @@
-@import '@fontsource-variable/schibsted-grotesk/wght.css';
+@import '@fontsource-variable/special-gothic/wdth.css';
+
+/* Arial, sized to match, so nothing moves when the font arrives */
+@font-face {
+  font-family: 'Special Gothic Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  font-stretch: 100%;
+  size-adjust: 93.6%;
+  ascent-override: 107.4%;
+  descent-override: 31.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Special Gothic Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  font-stretch: 75%;
+  size-adjust: 72%;
+  ascent-override: 139.6%;
+  descent-override: 41%;
+  line-gap-override: 0%;
+}
 
 :root {
-  --gutter: max(clamp(20px, 3vw, 40px), calc((100vw - 1680px) / 2));
-  --band: clamp(56px, 7vw, 104px);
-  --gap-head: clamp(28px, 4vw, 56px);
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --focus: #ff5a36;
+  --gutter: max(clamp(18px, 2.2vw, 36px), calc((100vw - 1760px) / 2));
+  --ease: cubic-bezier(0.3, 0.7, 0.1, 1);
+  --rule: color-mix(in srgb, currentColor 28%, transparent);
 }
 
 *,
@@ -20,10 +38,10 @@ html {
 body {
   margin: 0;
   background: var(--bg, #fff);
-  color: var(--ink, #141414);
+  color: var(--ink, #111);
   font:
-    18px/1.5 'Schibsted Grotesk Variable',
-    'Helvetica Neue',
+    18px/1.48 'Special Gothic Variable',
+    'Special Gothic Fallback',
     Arial,
     sans-serif;
   overflow-x: clip;
@@ -38,11 +56,19 @@ img {
 }
 a {
   color: inherit;
-  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
-button {
+a:hover {
+  text-decoration-thickness: 2px;
+}
+button,
+input,
+select {
   font: inherit;
   color: inherit;
+}
+button {
   cursor: pointer;
 }
 h1,
@@ -62,113 +88,63 @@ ol {
   list-style: none;
 }
 :focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 ::selection {
-  background: #ff5a36;
-  color: #1a0702;
+  background: #f49e0b;
+  color: #111;
 }
 
-/* Type */
-.h2 {
-  font-size: clamp(34px, 4.6vw, 68px);
-  line-height: 1;
-  letter-spacing: -0.04em;
-  font-weight: 800;
+/* Names of projects, set narrow like a shop sign */
+.sign {
+  font-stretch: 75%;
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.012em;
+}
+h2 {
+  font-size: clamp(25px, 2.1vw, 34px);
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  font-weight: 560;
   text-wrap: balance;
 }
-.h3 {
-  font-size: 24px;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 700;
+h3 {
+  font-size: inherit;
+  font-weight: 650;
 }
-.big {
-  font-size: clamp(32px, 4.6vw, 68px);
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  font-weight: 700;
-}
-.text {
-  font-size: 20px;
-  max-width: 54ch;
-}
-.text + .text {
-  margin-top: 16px;
-}
-.small {
-  font-size: 16px;
+.note {
+  font-size: 15px;
 }
 
-/* Layout */
-.band {
-  padding: var(--band) var(--gutter);
+/* A heading in the margin, with its content beside it */
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 20px 40px;
+  padding: clamp(44px, 5.4vw, 92px) var(--gutter);
 }
-.band > .h2 {
-  margin-bottom: var(--gap-head);
+.part + .part {
+  padding-top: 0;
 }
-.split {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 48px 72px;
+.prose {
+  max-width: 37em;
 }
-.split .h2 {
-  margin-bottom: 20px;
-}
-.intro {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px 72px;
-  margin-bottom: var(--gap-head);
-}
-.intro .h2 {
-  flex: 1 1 440px;
-}
-.intro .text {
-  flex: 1 1 340px;
-  max-width: 46ch;
+.prose > * + * {
+  margin-top: 1em;
 }
 
-/* Controls */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 10px 22px;
-  border: 2px solid var(--pill-line, var(--pill-bg, transparent));
-  border-radius: 999px;
-  background: var(--pill-bg, transparent);
-  color: var(--pill-ink, inherit);
-  font-weight: 700;
-  line-height: 1.2;
-  text-decoration: none;
-}
-.arr {
-  display: inline-block;
+@media (max-width: 860px) {
+  body {
+    font-size: 17px;
+  }
+  .part {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .pill {
-    transition:
-      transform 0.16s ease-out,
-      background-color 0.2s,
-      color 0.2s;
-  }
-  .pill:hover {
-    transform: translateY(-2px);
-  }
-  .pill:active {
-    transform: scale(0.97);
-  }
-  .arr {
-    transition: transform 0.2s ease-out;
-  }
-  a:hover .arr {
-    transform: translateX(10px);
-  }
-
   /* Pages open out of the panel that links to them, and close back into it. */
   @view-transition {
     navigation: auto;
@@ -194,11 +170,17 @@ ol {
   left: 12px;
   top: -80px;
   z-index: 10;
-  background: #141414;
+  background: #111;
   color: #fff;
   padding: 12px 18px;
-  border-radius: 8px;
 }
 .skip:focus {
   top: 12px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }

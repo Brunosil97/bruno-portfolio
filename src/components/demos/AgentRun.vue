@@ -23,7 +23,7 @@ function run(from: number, to: number) {
       if (done.value === to) return finish()
       done.value++
       tick()
-    }, 650)
+    }, 750)
   }
   tick()
 }
@@ -33,112 +33,121 @@ function press() {
   else run(0, FAILS_AT)
 }
 
+/** Times each step has started. Only the one that failed runs twice. */
 const shown = computed(() =>
   steps.map((name, i) => {
-    if (i < done.value) return { name, state: 'saved', text: 'Saved' }
-    if (i === done.value && mode.value === 'running') return { name, state: 'now', text: 'Working' }
+    const resumed = mode.value === 'done' || (mode.value === 'running' && done.value >= FAILS_AT)
+    const retried = i === FAILS_AT && resumed && started.value
+    if (i < done.value) return { name, state: 'saved', text: 'Saved', runs: retried ? 2 : 1 }
+    if (i === done.value && mode.value === 'running')
+      return { name, state: 'now', text: 'Working', runs: retried ? 2 : 1 }
     if (i === done.value && mode.value === 'failed')
-      return { name, state: 'failed', text: 'Stopped here' }
-    return { name, state: 'waiting', text: 'Waiting' }
+      return { name, state: 'failed', text: 'Failed', runs: 1 }
+    return { name, state: 'waiting', text: '', runs: 0 }
   }),
 )
+const started = computed(() => mode.value !== 'idle')
 const label = computed(
-  () =>
-    ({ idle: 'Run it', running: 'Running', failed: 'Resume from step 4', done: 'Run it again' })[
-      mode.value
-    ],
+  () => ({ idle: 'Run', running: 'Running', failed: 'Resume', done: 'Run again' })[mode.value],
 )
 const status = computed(
   () =>
     ({
-      idle: 'Five steps, none started.',
-      running: 'Each step is saved as it finishes.',
-      failed: 'Step 4 failed. The first three are safe.',
-      done: 'Finished. The first three steps never ran twice.',
+      idle: '',
+      running: '',
+      failed: 'Step 4 failed. Steps 1 to 3 are saved.',
+      done: 'Finished. Only step 4 had to run twice.',
     })[mode.value],
 )
 </script>
 
 <template>
-  <ol aria-label="Steps in the run">
-    <li v-for="s in shown" :key="s.name" :class="s.state">
-      <strong>{{ s.name }}</strong>
-      <span>{{ s.text }}</span>
-    </li>
-  </ol>
-  <div class="controls">
-    <button type="button" class="pill" :aria-disabled="mode === 'running'" @click="press">
-      {{ label }}
-    </button>
-    <span role="status">{{ status }}</span>
+  <div>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Step</th>
+          <th scope="col">State</th>
+          <th scope="col">Runs</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="(s, i) in shown" :key="s.name" :class="s.state">
+          <th scope="row">{{ i + 1 }}. {{ s.name }}</th>
+          <td>{{ s.text }}</td>
+          <td>{{ s.runs }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      <button type="button" :aria-disabled="mode === 'running'" @click="press">{{ label }}</button>
+      <span role="status">{{ status }}</span>
+    </p>
+    <p class="note">A general example made for this page, not the firm’s own steps.</p>
   </div>
 </template>
 
 <style scoped>
-ol {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
 }
-li {
-  min-height: 160px;
-  padding: 22px 20px;
-  border: 2px solid;
-  border-radius: 14px;
-  transition:
-    background-color 0.28s,
-    color 0.28s;
+th,
+td {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  font-weight: 400;
 }
-li strong {
-  display: block;
-  font-size: 24px;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+th:first-child {
+  width: 50%;
 }
-li span {
-  display: block;
-  margin-top: 8px;
+td:last-child,
+th:last-child {
+  text-align: right;
 }
-.saved,
-.now,
-.failed {
-  color: #171c02;
+tbody > tr > * {
+  font-size: clamp(22px, 2.2vw, 36px);
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+}
+tbody tr {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 3px no-repeat;
 }
 .saved {
-  background: #d3ec4b;
-  border-color: #d3ec4b;
-}
-.now {
-  background: #f3f8d8;
-  border-color: #f3f8d8;
+  background-size: 100% 3px;
 }
 .failed {
-  background: #ff5a36;
-  border-color: #ff5a36;
+  color: #b3200b;
 }
 .waiting {
-  border: 2px dashed #7d8550;
+  color: #58656b;
 }
-.controls {
+p {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px 24px;
+  gap: 8px 20px;
   align-items: center;
-  margin-top: 24px;
-  font-size: 20px;
+  padding-top: 18px;
 }
-.pill {
-  --pill-bg: #d3ec4b;
-  --pill-ink: #171c02;
-  font-size: 18px;
+button {
+  min-width: 7.5em;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 0;
+  background: #12181b;
+  color: #fff;
 }
-@media (max-width: 900px) {
-  ol {
-    grid-template-columns: 1fr;
+button:hover {
+  background: #37444a;
+}
+@media (prefers-reduced-motion: no-preference) {
+  tbody tr {
+    transition: background-size 0.7s linear;
   }
-  li {
-    min-height: 0;
-    padding: 16px 20px;
+  .now {
+    background-size: 100% 3px;
   }
 }
 </style>

@@ -37,33 +37,24 @@ async function pick(i: number) {
       @pointerenter="hover(i, $event)"
       @pointerleave="cancel"
     >
-      <button v-if="i !== open" type="button" aria-expanded="false" @click="pick(i)">
-        <span class="sr-prefix">Show </span>{{ p.name }}
+      <button v-if="i !== open" type="button" aria-expanded="false" class="sign" @click="pick(i)">
+        <span class="sr">Show </span>{{ p.name }}
       </button>
       <div v-else class="open">
-        <div class="head">
-          <div class="words">
-            <h2 :style="{ viewTransitionName: `title-${p.slug}` }">{{ p.name }}</h2>
-            <p>{{ p.line }}</p>
-          </div>
-          <a class="pill" :href="p.href" :style="{ '--pill-bg': p.ink, '--pill-ink': p.bg }"
-            >See the project<span class="sr-prefix">: {{ p.name }}</span></a
-          >
-        </div>
+        <h2 class="sign" :style="{ viewTransitionName: `title-${p.slug}` }">
+          <a :href="p.href">{{ p.name }}</a>
+        </h2>
+        <p class="line">{{ p.line }}</p>
         <div v-if="p.slug === 'pubmates'" class="phones">
           <img v-for="s in shots[p.slug]" :key="s.src" v-bind="s" />
         </div>
-        <img v-else-if="shots[p.slug]" class="shot" v-bind="shots[p.slug][0]" />
-        <p v-else-if="p.slug === 'drinks-data'" class="number">
-          99.4%<span>of drinks matched to one catalogue, across about 2,800 venues</span>
-        </p>
-        <div v-else class="shot page" aria-hidden="true">
-          <strong>A long read, with names on it</strong>
-          <div>
-            <span>Written by<br /><b>The author</b></span>
-            <span>Medically reviewed by<br /><b>A named reviewer</b></span>
-          </div>
-        </div>
+        <img v-else-if="shots[p.slug]" class="shot" v-bind="shots[p.slug]![0]" />
+        <ul v-else-if="p.slug === 'drinks-data'" class="names" aria-hidden="true">
+          <li>GUINNESS DRGHT PT</li>
+          <li>Guinness 568ml</li>
+          <li>Pint of Guinness</li>
+          <li>Guinness (draught)</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -72,7 +63,7 @@ async function pick(i: number) {
 <style scoped>
 .panels {
   display: flex;
-  height: clamp(560px, 42vw, 720px);
+  height: clamp(480px, 64vh, 780px);
 }
 .panel {
   position: relative;
@@ -82,133 +73,92 @@ async function pick(i: number) {
   view-transition-class: panel;
 }
 .panel.on {
-  flex-grow: 7;
+  flex-grow: 9;
 }
 .panel > button {
   position: absolute;
   inset: 0;
   width: 100%;
   border: 0;
-  padding: 32px 0;
+  padding: 18px 0;
   background: none;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
   writing-mode: vertical-rl;
   text-orientation: sideways;
-  transform: rotate(180deg);
-  font-size: clamp(22px, 2.1vw, 34px);
+  font-size: clamp(30px, 3.5vw, 60px);
   line-height: 1;
-  font-weight: 800;
-  letter-spacing: -0.02em;
   white-space: nowrap;
   outline-offset: -6px;
-}
-.sr-prefix {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
 }
 .open {
   position: absolute;
   inset: 0;
-  padding: 32px var(--gutter);
-}
-.head {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 40px;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-.words {
-  flex: 1 1 300px;
-  max-width: 560px;
+  padding: 16px var(--gutter);
 }
 h2 {
   width: fit-content;
-  margin-bottom: 10px;
-  font-size: clamp(40px, 4.6vw, 72px);
-  line-height: 1;
-  letter-spacing: -0.04em;
-  font-weight: 800;
+  font-size: clamp(64px, 7.9vw, 140px);
+  text-wrap: nowrap;
 }
-.words p {
-  line-height: 1.4;
+h2 a {
+  text-decoration: none;
 }
-.head .pill {
-  flex: none;
+/* The whole open panel is the link */
+h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+h2 a:focus-visible {
+  outline: none;
+}
+h2 a:focus-visible::after {
+  outline: 2px solid;
+  outline-offset: -8px;
+}
+.line {
+  max-width: 17.5em;
+  margin-top: 12px;
 }
 .phones {
   position: absolute;
-  top: 190px;
-  left: var(--gutter);
+  right: var(--gutter);
+  top: 20px;
   display: flex;
-  gap: clamp(16px, 1.4vw, 28px);
+  gap: clamp(10px, 1.1vw, 20px);
 }
 .phones img {
-  flex: none;
-  width: clamp(250px, 20.8vw, 360px);
+  width: clamp(150px, 15.5vw, 280px);
   align-self: flex-start;
 }
 .phones img:nth-child(2) {
-  margin-top: 40px;
+  margin-top: 56px;
 }
 .shot {
   position: absolute;
-  left: var(--gutter);
-  top: 220px;
-  width: max(880px, 62vw);
+  left: 30%;
+  top: 46%;
+  width: 62vw;
   max-width: none;
-  border-radius: 12px 0 0 0;
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.22),
-    0 24px 60px rgb(0 0 0 / 0.28);
 }
-.page {
-  height: 520px;
-  padding: 44px 48px;
-  background: #fff;
-  box-shadow: none;
-}
-.page strong {
-  display: block;
-  max-width: 15ch;
-  font-size: 46px;
-  line-height: 1.04;
-  letter-spacing: -0.035em;
-  font-weight: 800;
-}
-.page div {
-  display: flex;
-  gap: 40px;
-  margin-top: 26px;
-  padding-top: 16px;
-  border-top: 2px solid;
-}
-.number {
+.names {
   position: absolute;
   left: var(--gutter);
-  bottom: 36px;
-  font-size: clamp(150px, 16.6vw, 290px);
-  line-height: 0.8;
-  letter-spacing: -0.07em;
-  font-weight: 800;
-  white-space: nowrap;
+  bottom: 20px;
+  font-size: clamp(28px, 3.7vw, 62px);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
 }
-.number span {
-  display: block;
-  margin-top: 28px;
-  max-width: 26ch;
-  font-size: 22px;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  font-weight: 600;
-  white-space: normal;
+.names li:nth-child(2) {
+  margin-left: 2.5em;
+}
+.names li:nth-child(3) {
+  margin-left: 5em;
+}
+.names li:nth-child(4) {
+  margin-left: 7.5em;
 }
 
 @media (max-width: 760px) {
@@ -218,62 +168,77 @@ h2 {
   }
   .panel {
     flex: none;
-    height: 72px;
+    height: 60px;
   }
   .panel.on {
-    height: 540px;
+    height: 470px;
   }
   .panel > button {
     writing-mode: horizontal-tb;
-    transform: none;
-    padding: 0 20px;
-    font-size: 30px;
+    padding: 0 18px;
+    font-size: 36px;
   }
   .open {
-    padding: 24px 20px;
+    padding: 12px 18px;
+  }
+  h2 {
+    font-size: 72px;
+  }
+  .heiko-education h2 {
+    font-size: 60px;
+  }
+  .line {
+    margin-top: 8px;
   }
   .phones {
-    top: 262px;
-    gap: 0;
+    left: 18px;
+    right: auto;
+    top: 168px;
   }
   .phones img {
-    width: 300px;
+    width: 210px;
   }
   .phones img:nth-child(2) {
-    margin: 38px 0 0 -80px;
-  }
-  .phones img:nth-child(3) {
-    display: none;
+    margin-top: 28px;
   }
   .shot {
-    top: 262px;
+    left: 18px;
+    top: 176px;
     width: 560px;
   }
-  .page {
-    padding: 28px;
+  .names {
+    font-size: 27px;
   }
-  .page strong {
-    font-size: 32px;
-  }
-  .page div {
-    gap: 24px;
-  }
-  .number {
-    font-size: 118px;
+  .names li:nth-child(n + 2) {
+    margin-left: 0;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   .panel {
     transition:
-      flex-grow 0.55s var(--ease),
-      height 0.45s var(--ease);
+      flex-grow 0.6s var(--ease),
+      height 0.5s var(--ease);
   }
   .open {
-    animation: arrive 0.35s 0.08s backwards;
+    animation: arrive 0.3s 0.06s backwards;
+  }
+  .phones img {
+    animation: lift 0.7s var(--ease) backwards;
+  }
+  .phones img:nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .shot {
+    animation: lift 0.6s var(--ease) backwards;
   }
   @keyframes arrive {
     from {
       opacity: 0;
+    }
+  }
+  @keyframes lift {
+    from {
+      translate: 0 80px;
     }
   }
 }

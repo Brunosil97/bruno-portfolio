@@ -35,91 +35,100 @@ const at = ref({ row: 0, col: 0 })
 const source = computed(() => {
   const { row, col } = at.value
   const doc = documents[row]!
-  return { where: `${doc.name}, page ${row + col + 2}:`, quote: doc.quotes[col] }
+  return { where: `${doc.name}, page ${row + col + 2}`, quote: doc.quotes[col] }
 })
 </script>
 
 <template>
-  <div class="rows" role="group" aria-label="Example table of answers">
-    <div v-for="(d, row) in documents" :key="d.name" class="row">
-      <strong>{{ d.name }}</strong>
-      <button
-        v-for="(a, col) in d.answers"
-        :key="col"
-        type="button"
-        :aria-pressed="at.row === row && at.col === col"
-        @click="at = { row, col }"
-      >
-        <span>{{ questions[col] }}</span>
-        <b>{{ a }}</b>
-      </button>
+  <div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <td></td>
+            <th v-for="q in questions" :key="q" scope="col">{{ q }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="(d, row) in documents" :key="d.name">
+            <th scope="row">{{ d.name }}</th>
+            <td v-for="(a, col) in d.answers" :key="col">
+              <button
+                type="button"
+                :aria-pressed="at.row === row && at.col === col"
+                @click="at = { row, col }"
+              >
+                {{ a }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
+    <p class="source" role="status">
+      <span>{{ source.quote }}</span>
+      <span class="note">{{ source.where }}</span>
+    </p>
+    <p class="note">A general example with made-up documents, not the firm’s own screens.</p>
   </div>
-  <p role="status">
-    <strong>{{ source.where }}</strong> {{ source.quote }}
-  </p>
 </template>
 
 <style scoped>
-.rows {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.scroll {
+  overflow-x: auto;
 }
-.row {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr 1fr 1fr;
-  gap: 10px;
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
 }
-.row > strong {
-  display: flex;
-  align-items: center;
-  font-size: 22px;
-  letter-spacing: -0.02em;
+th,
+td {
+  padding: 0;
+  border: 1px solid #c3ccd0;
+  text-align: left;
+  font-weight: 400;
+}
+th,
+button {
+  padding: 13px 14px;
+}
+thead th {
+  color: #4a575d;
 }
 button {
-  min-width: 0;
-  padding: 16px 18px;
-  border: 2px solid #4a2fbd;
-  border-radius: 12px;
-  background: #fff;
+  display: block;
+  width: 100%;
+  border: 0;
+  background: none;
   text-align: left;
-  transition:
-    background-color 0.2s,
-    color 0.2s;
+}
+button:hover {
+  background: #f1f4f5;
+}
+button:focus-visible {
+  outline-offset: -3px;
 }
 button[aria-pressed='true'] {
-  background: #4a2fbd;
-  color: #fff;
+  background: #ffe04d;
 }
-button span {
-  display: block;
-  font-size: 16px;
+.source {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  align-items: baseline;
+  justify-content: space-between;
+  min-height: 3.6em;
+  padding: 18px 0;
+  font-size: clamp(20px, 1.9vw, 30px);
+  line-height: 1.3;
 }
-button b {
-  display: block;
-  font-size: 22px;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-p {
-  margin-top: 16px;
-  padding: 20px 24px;
-  border-radius: 14px;
-  background: #1b0f52;
-  color: #efeaff;
-  font-size: 20px;
-}
-@media (max-width: 760px) {
-  .row {
-    grid-template-columns: 1fr 1fr;
-    padding-bottom: 14px;
-  }
-  .row > strong {
-    grid-column: 1 / -1;
-  }
+@media (max-width: 860px) {
+  th,
   button {
-    padding: 12px 14px;
+    padding: 11px 8px;
+    font-size: 15px;
+    line-height: 1.3;
   }
 }
 </style>

@@ -22,8 +22,8 @@ async function main() {
       document.body.innerHTML = `
         <div style="display:grid;grid-template-columns:1fr 440px;height:630px;background:#f49e0b;color:#1a1206">
           <div style="display:flex;flex-direction:column;justify-content:space-between;padding:56px">
-            <div style="font-size:150px;line-height:.88;letter-spacing:-.055em;font-weight:800">Bruno<br>Silva</div>
-            <div style="font-size:38px;line-height:1.15;letter-spacing:-.025em;font-weight:700">Senior software engineer.<br>I build whole products.</div>
+            <div style="font-size:200px;line-height:.86;letter-spacing:-.012em;font-weight:600;font-stretch:75%">Bruno<br>Silva</div>
+            <div style="font-size:36px;line-height:1.2">Senior software engineer, London</div>
           </div>
           <img src="${photo}" style="width:440px;height:630px;object-fit:cover;object-position:center 20%">
         </div>`

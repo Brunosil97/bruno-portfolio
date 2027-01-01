@@ -2,270 +2,117 @@
 import { Image } from 'astro:assets'
 import Base from '@/layouts/Base.astro'
 import PageHeader from '@/components/PageHeader.astro'
-import Columns from '@/components/Columns.astro'
-import { contact } from '@/data/site'
+import Footer from '@/components/Footer.astro'
+import Facts from '@/components/Facts.astro'
+import { posts } from '@/data/site'
 import bruno from '@/assets/bruno.jpg'
 
-const story = [
-  [
-    '2019',
-    'A degree in drama',
-    'Drama and Theatre Studies at Royal Holloway, University of London.',
-  ],
-  [
-    '2020',
-    'A new trade',
-    'I trained in software engineering at Flatiron School, then joined Sparta Global as a consultant.',
-  ],
-  [
-    '2022',
-    'Into law',
-    'I moved to legal technology at Herbert Smith Freehills, first as a consultant and then as a product engineer.',
-  ],
-  [
-    '2025',
-    'Senior',
-    'Promoted to Senior Software Engineer, after leading work on AI platforms and front-end architecture.',
-  ],
-  [
-    '2026',
-    'AI, full time',
-    'Senior Software Engineer at Simmons & Simmons since January. In May I put pubmates on the App Store.',
-  ],
-]
+const move = posts.at(-1)!
 ---
 
 <Base
   title="About Bruno Silva"
-  description="Bruno Silva went from a drama degree to senior software engineer. Now building AI products for lawyers, and an app for people in pubs."
-  bg="#c9e6f5"
-  ink="#0e2733"
-  focus="#b8321a"
+  description="Bruno Silva studied drama, retrained as a software engineer in 2020, and now builds AI tools for lawyers and an app for people in pubs."
 >
   <PageHeader />
   <main id="main">
     <section class="me">
-      <div>
-        <h1>I came to code from the theatre</h1>
-        <p>
-          I’m Bruno, a senior software engineer in London. I build AI products for lawyers at
-          Simmons &amp; Simmons, and my own app for people in pubs.
-        </p>
-      </div>
       <Image
         src={bruno}
         alt="Bruno Silva"
         widths={[480, 800, 1122]}
-        sizes="(max-width: 760px) 100vw, 45vw"
+        sizes="(max-width: 860px) 100vw, 40vw"
         loading="eager"
         fetchpriority="high"
       />
-    </section>
-
-    <section class="band white">
-      <h2 class="h2">From drama degree to senior engineer</h2>
-      <ol>
-        {story.map(([year, title, text]) => (
-          <li>
-            <strong>{year}</strong>
-            <div>
-              <h3 class="h3">{title}</h3>
-              <p>{text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </section>
-
-    <section class="band orange">
-      <h2 class="h2">Before this, at Herbert Smith Freehills</h2>
-      <ul>
-        <li>
-          <strong>£750k</strong>
-          <p>
-            a year saved in licences, by a scheduling tool I led that replaced outside software.
-          </p>
-        </li>
-        <li>
-          <strong>400+</strong>
-          <p>
-            applications made searchable in plain language, in an AI search tool I built from
-            database to screen.
-          </p>
-        </li>
-        <li>
-          <strong>FT award</strong>
-          <p>in 2024 for Genesis Arbitration, a data product I built interface components for.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section id="skills" class="band white">
-      <h2 class="h2">What I work with</h2>
-      <Columns
-        items={[
-          [
-            'AI',
-            'Claude and OpenAI models, agents, structured extraction, citations, embeddings, evaluation, Claude Code',
-          ],
-          ['Back end', 'Python, FastAPI, PostgreSQL, Temporal, Supabase, Node.js'],
-          ['Front end and mobile', 'TypeScript, React, React Native, Vue, Svelte, Tailwind CSS'],
-          ['Cloud and quality', 'Azure, Docker, Terraform, GitHub Actions, Playwright, Vitest'],
-        ]}
-      />
-      <a class="pill" href="/cv/">
-        See my CV
-      </a>
-    </section>
-
-    <section class="band split navy">
-      <div class="mentor">
-        <h2 class="h2">I help other people make the same move</h2>
-        <p class="text">
-          I volunteer as a mentor for people changing career into tech, especially people teaching
-          themselves. One of them went on to a junior developer job at giffgaff.
+      <div class="prose">
+        <h1>I came to code from the theatre.</h1>
+        <p>
+          I studied drama at Royal Holloway and graduated in 2019. A year later I’d done a software
+          engineering course at Flatiron School and started at Sparta Global, who sent me to Raymond
+          James and then to Herbert Smith Freehills. I wrote about the move at the time, in{' '}
+          <a href={move.href}>{move.title}</a>.
         </p>
-      </div>
-      <div class="cook">
-        <h2 class="h2">Then I cook</h2>
-        <p class="text">
-          Away from work I try new dishes and new cuisines, usually with friends round the table.
+        <p>
+          Herbert Smith Freehills hired me, and I stayed until the start of 2026. I led a scheduling
+          tool that replaced bought-in software and saves the firm £750k a year in licences. I built
+          an AI search tool from the database to the screen, and parts of the interface for Genesis
+          Arbitration, which won a Financial Times Innovative Lawyers award in 2024.
+        </p>
+        <p>
+          Now I’m at Simmons &amp; Simmons, building <a href="/#career">AI tools</a>. Outside work
+          there’s <a href="/projects/pubmates/">pubmates</a>.
+        </p>
+        <p>
+          I mentor people who are changing career into tech, mostly people teaching themselves. One
+          of them went on to a junior developer job at giffgaff. Away from a screen I like cooking
+          things I haven’t tried before, usually with friends round.
         </p>
       </div>
     </section>
-    <a class="hello" href={contact.href}>
-      <span>
-        {contact.label}{' '}
-        <span class="arr" aria-hidden="true">
-          →
-        </span>
-      </span>
-      <strong>Say hello.</strong>
-    </a>
+
+    <section id="skills" class="part">
+      <h2>What I work with</h2>
+      <div>
+        <Facts
+          rows={[
+            [
+              'AI',
+              'Claude and OpenAI models, agents, structured extraction, citations, embeddings, evaluation',
+            ],
+            ['Back end', 'Python, FastAPI, PostgreSQL, Temporal, Supabase, Node.js'],
+            ['Front end', 'TypeScript, React, Vue, Svelte, Tailwind CSS'],
+            ['Mobile', 'React Native, Expo'],
+            ['Cloud', 'Azure, Docker, Terraform, GitHub Actions'],
+            ['Testing', 'Playwright, Vitest'],
+          ]}
+        />
+        <p class="cv">
+          <a href="/cv/">My CV</a> has the dates and the detail.
+        </p>
+      </div>
+    </section>
   </main>
+  <Footer />
 </Base>
 
 <style>
   .me {
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
-  }
-  .me > div {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 36px;
-    padding: clamp(32px, 5vw, 76px) var(--gutter) clamp(40px, 5vw, 76px);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px clamp(32px, 5vw, 96px);
+    align-items: start;
+    padding-right: var(--gutter);
   }
   .me img {
     width: 100%;
-    height: 100%;
-    max-height: 820px;
-    object-fit: cover;
-    object-position: center 20%;
   }
   h1 {
-    font-size: clamp(50px, 8.2vw, 140px);
-    line-height: 0.92;
-    letter-spacing: -0.055em;
-    font-weight: 800;
+    margin-bottom: 0.7em;
+    font-size: clamp(34px, 4.1vw, 70px);
+    line-height: 1.04;
+    letter-spacing: -0.022em;
+    font-weight: 450;
     text-wrap: balance;
   }
   .me p {
-    max-width: 34ch;
-    font-size: clamp(22px, 2.2vw, 32px);
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-    font-weight: 500;
+    font-size: clamp(18px, 1.35vw, 22px);
   }
-  .white {
-    background: #fff;
+  .cv {
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
   }
-  .orange {
-    background: #ff5a36;
-    color: #1a0702;
-  }
-  .navy {
-    background: #0e2733;
-    color: #c9e6f5;
-  }
-  ol li {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    gap: 8px 48px;
-    align-items: center;
-    padding: 22px 0;
-    border-top: 2px solid;
-  }
-  ol strong {
-    font-size: clamp(56px, 8.4vw, 140px);
-    line-height: 0.9;
-    letter-spacing: -0.055em;
-    font-weight: 800;
-  }
-  ol .h3 {
-    margin-bottom: 10px;
-  }
-  ol p {
-    max-width: 46ch;
-  }
-  ul {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px 48px;
-  }
-  ul strong {
-    font-size: clamp(56px, 6.4vw, 112px);
-    line-height: 0.95;
-    letter-spacing: -0.055em;
-    font-weight: 800;
-    white-space: nowrap;
-  }
-  ul p {
-    margin-top: 14px;
-    max-width: 32ch;
-    font-size: 20px;
-  }
-  #skills .pill {
-    --pill-bg: #0e2733;
-    --pill-ink: #fff;
-    margin-top: 36px;
-  }
-  .mentor {
-    flex: 1.3 1 440px;
-  }
-  .cook {
-    flex: 1 1 340px;
-  }
-  .hello {
-    display: block;
-    padding: clamp(40px, 5vw, 72px) var(--gutter);
-    background: #f5b82e;
-    color: #1d1503;
-    text-decoration: none;
-    outline-offset: -6px;
-  }
-  .hello > span {
-    font-size: 20px;
-    font-weight: 600;
-    overflow-wrap: anywhere;
-  }
-  .hello strong {
-    display: block;
-    margin-top: 14px;
-    font-size: clamp(52px, 11vw, 180px);
-    line-height: 0.92;
-    letter-spacing: -0.055em;
-    font-weight: 800;
-  }
-  @media (max-width: 760px) {
-    .me,
-    ol li,
-    ul {
-      grid-template-columns: 1fr;
+  @media (max-width: 860px) {
+    .me {
+      grid-template-columns: minmax(0, 1fr);
+      padding-right: 0;
+    }
+    .me .prose {
+      padding: 0 var(--gutter);
     }
     .me img {
       aspect-ratio: 1;
+      object-fit: cover;
       object-position: center 12%;
     }
   }

@@ -1,15 +1,14 @@
 ---
 import '@/styles/global.css'
-import font from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url'
+import font from '@fontsource-variable/special-gothic/files/special-gothic-latin-wdth-normal.woff2?url'
 
 interface Props {
   title: string
   description: string
   bg?: string
   ink?: string
-  focus?: string
 }
-const { title, description, bg = '#ffffff', ink = '#141414', focus = '#ff5a36' } = Astro.props
+const { title, description, bg = '#ffffff', ink = '#111111' } = Astro.props
 const url = new URL(Astro.url.pathname, Astro.site)
 const image = new URL('/og.png', Astro.site)
 ---
@@ -39,7 +38,7 @@ const image = new URL('/og.png', Astro.site)
     <link rel="preload" as="font" type="font/woff2" href={font} crossorigin />
     <slot name="head" />
   </head>
-  <body style={`--bg: ${bg}; --ink: ${ink}; --focus: ${focus}`}>
+  <body style={`--bg: ${bg}; --ink: ${ink}`}>
     <a class="skip" href="#main">
       Skip to content
     </a>

@@ -8,62 +8,6 @@ export const links = [
   { name: 'Medium', href: 'https://brunosilvinosilva.medium.com/' },
 ]
 
-/** Career bars run from November 2020 to the month the site was built. */
-const START = { year: 2020, month: 11 }
-const since = (year: number, month: number) => (year - START.year) * 12 + (month - START.month)
-
-interface Role {
-  firm: string
-  role: string
-  from: [year: number, month: number]
-  to?: [year: number, month: number]
-  when: string
-  colour: string
-}
-
-const roles: Role[] = [
-  {
-    firm: 'Simmons & Simmons',
-    role: 'Senior Software Engineer',
-    from: [2026, 1],
-    when: 'Jan 2026 to now',
-    colour: '#ff5a36',
-  },
-  {
-    firm: 'Herbert Smith Freehills Kramer',
-    role: 'Product Engineer, then Senior Software Engineer',
-    from: [2023, 4],
-    to: [2026, 1],
-    when: 'Apr 2023 to Jan 2026',
-    colour: '#4a55c9',
-  },
-  {
-    firm: 'Herbert Smith Freehills Kramer',
-    role: 'Consultant, via Sparta Global',
-    from: [2022, 4],
-    to: [2023, 4],
-    when: 'Apr 2022 to Apr 2023',
-    colour: '#8fc6e0',
-  },
-  {
-    firm: 'Raymond James',
-    role: 'Consultant, via Sparta Global',
-    from: [2020, 11],
-    to: [2022, 4],
-    when: 'Nov 2020 to Apr 2022',
-    colour: '#f5b82e',
-  },
-]
-
-export function career(today = new Date()) {
-  const total = since(today.getFullYear(), today.getMonth() + 1) + 1
-  return roles.map((r) => {
-    const start = since(...r.from)
-    const end = r.to ? since(...r.to) : total
-    return { ...r, left: (start / total) * 100, width: ((end - start) / total) * 100 }
-  })
-}
-
 const medium = 'https://medium.com/brunosilvinosilva/'
 export const posts = [
   {
