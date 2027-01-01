@@ -90,7 +90,6 @@
     "v3-2-0-point-4": "Fungiert als Fachexperte für Third-Line-Support und betreut Teammitglieder beim Aufbau technischer Fähigkeiten.",
     "v3-2-0-point-5": "Arbeitet mit KI- und Innovationsteams zusammen, um KI-Lösungen zu prototypisieren und in Produktion zu bringen.",
     "v3-2-0-point-6": "Treibt Programmplanung, Roadmap-Umsetzung voran und fördert moderne Engineering-Prinzipien wie DevOps, Automatisierung und IaC.",
-
     "v3-1-0": "v3.1.0 – April 2024",
     "v3-1-0-status": "Permanenter Übergang",
     "v3-1-0-description": "Brunos fortlaufende Rolle als Product Engineer bei Herbert Smith Freehills Kramer.",
@@ -168,10 +167,10 @@
     "versatile-bio": "Mit einem Kompetenzspektrum, das den gesamten Bereich der Webentwicklung abdeckt – von Frontend-Frameworks wie Vue und React bis hin zu Full-Stack-Lösungen und Cloud-Integrationen – erfüllt seine anpassungsfähige Herangehensweise die Anforderungen jedes Projekts."
   },
   "projects": {
-    "pubmates-desc": "pubmates ist eine soziale App für Kneipenbesucher – vergleichbar mit Strava für Trinker. Als Solo-Fullstack-Projekt entwickelt, umfasst es eine iOS-App und eine Verwaltungswebsite für Gastronomen.",
-    "pubmates-desc-2": "Die mobile App (React Native / Expo SDK 54, Supabase) ermöglicht es Nutzern, Kneipen auf einer interaktiven Karte zu entdecken, einzuchecken, zu sehen was gerade gezapft wird und welche Events anstehen, Freunden zu folgen und 24-Stunden-Fotostorys zu teilen.",
-    "pubmates-desc-3": "Kneipenbummel sind ein zentrales Feature: Nutzer können Routen planen, Live-Sessions starten und Freunde in Echtzeit einladen. Ein 'What's On'-Feed zeigt Events, Sport und aktive Bummel in der Nähe.",
-    "pubmates-desc-4": "Die begleitende Website (Next.js, Tailwind CSS, Stripe) ermöglicht Gastwirten, ihr Lokal zu beanspruchen, Zapfhähne, Events und Sportangebote zu verwalten, Werbe-Boosts zu kaufen und Analysen einzusehen – alles auf demselben Supabase-Backend wie die App.",
+    "pubmates-desc": "pubmates bringt deine Freunde in den Pub. Es ist eine soziale App, um gemeinsame Abende zu planen, und eine kostenlose Plattform für die Pubs, in denen sie landen. Bruno gestaltet, entwickelt und betreibt alles selbst: die iPhone-App, die Website, die Datenbank und die Daten dahinter.",
+    "pubmates-desc-2": "Für Pub-Besucher: einen Tag und bis zu drei Pubs auswählen und alle abstimmen lassen, eine Live-Kneipentour mit Fußweg starten, unterwegs Foto-Bingo spielen und sehen, wo die Freunde gerade einchecken. Wer die App nicht hat, stimmt über einen Link ab. Dazu kommen Gruppen, 24-Stunden-Storys, Ranglisten, eine Karte britischer Pubs und eine Übersicht, was in der Nähe los ist.",
+    "pubmates-desc-3": "Für Pub-Betreiber: die eigene Seite kostenlos übernehmen und die Kreidetafel fotografieren. Eine KI schreibt daraus die Events und Getränke der Woche, die vor der Veröffentlichung geprüft werden. Pubs können außerdem Beiträge schreiben, ihren Stammgästen einmal pro Woche eine Nachricht senden, Angebote mit QR-Codes erstellen, Plakate drucken, ihr Team einladen und sehen, wie viele Menschen sich für sie interessieren.",
+    "pubmates-desc-4": "Entwickelt mit React Native und Expo SDK 58, einer Next.js-16-Website und einem gemeinsamen Supabase-Backend, dessen Zugriffsregeln in der Datenbank durchgesetzt werden. Claude liest die Kreidetafeln, normaler Code ermittelt die Termine, und ein eigener TypeScript-Dienst ordnet Getränke und Preise aus rund 2.800 Lokalen einem einzigen Katalog zu.",
     "heiko-cbd-desc": "HeikoCBD ist eine E-Commerce-Website, die für einen Kunden entwickelt wurde, der sich auf CBD-Produkte spezialisiert hat.",
     "heiko-cbd-desc-2": "Die Website bietet eine benutzerfreundliche Oberfläche, die es den Nutzern ermöglicht, Produkte zu durchsuchen, zu vergleichen und zu kaufen.",
     "heiko-cbd-desc-3": "Die Website bietet eine benutzerfreundliche Oberfläche, die es den Nutzern ermöglicht, Produkte zu durchsuchen, zu vergleichen und zu kaufen.",

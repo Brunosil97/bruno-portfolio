@@ -90,7 +90,6 @@
     "v3-2-0-point-4": "Actúa como experto en soporte de tercera línea y capacita a los miembros del equipo para desarrollar capacidades técnicas.",
     "v3-2-0-point-5": "Se asocia con equipos de IA e Innovación para crear prototipos y poner en producción soluciones de IA.",
     "v3-2-0-point-6": "Impulsa la planificación de programas, la ejecución de hojas de ruta y promueve principios de ingeniería modernos incluyendo DevOps, automatización e IaC.",
-
     "v3-1-0": "v3.1.0 – Abril 2024",
     "v3-1-0-status": "Transición Permanente",
     "v3-1-0-description": "El rol continuo de Bruno como Product Engineer en Herbert Smith Freehills Kramer.",
@@ -99,49 +98,40 @@
     "v3-1-0-point-3": "Utiliza Microsoft Azure y Terraform para la infraestructura en la nube y despliegues seguros.",
     "v3-1-0-point-4": "Coordina equipos multifuncionales y consultores externos para ofrecer aplicaciones que incrementan los ingresos.",
     "v3-1-0-point-5": "Realiza demostraciones técnicas y presentaciones, traduciendo tecnología compleja en ideas accionables.",
-    
     "v3-0-0": "v3.0.0 – Abril 2023",
     "v3-0-0-status": "Contrato FTC",
     "v3-0-0-description": "Bruno trabajó como Product Engineer en Herbert Smith Freehills Kramer bajo un contrato a plazo fijo.",
     "v3-0-0-point-1": "Gestionó todo el ciclo de vida del producto, entregando aplicaciones web de alto rendimiento.",
     "v3-0-0-point-2": "Implementó diseños modernos de interfaz de usuario con Vue.js y las mejores prácticas de calidad de código.",
     "v3-0-0-point-3": "Aprovechó servicios en la nube y herramientas de infraestructura para garantizar la escalabilidad y la seguridad.",
-    
     "v2-0-0": "v2.0.0 – Abril 2022",
     "v2-0-0-status": "Consultor Sénior de Software",
     "v2-0-0-description": "Durante su paso por Sparta Global, Bruno contribuyó a Herbert Smith Freehills Kramer (Contrato).",
     "v2-0-0-point-1": "Lideró el desarrollo de aplicaciones de una sola página utilizando Vue.js.",
     "v2-0-0-point-2": "Realizó revisiones de código y gestionó merge requests para garantizar la calidad del código.",
     "v2-0-0-point-3": "Implementó pipelines de CI/CD, integró pruebas unitarias y utilizó SonarCloud.",
-    
     "v1-0-0": "v1.0.0 – Noviembre 2020",
     "v1-0-0-status": "Consultor Sénior de Software",
     "v1-0-0-description": "El debut profesional de Bruno en Sparta Global, entregando proyectos para Raymond James (Contrato).",
     "v1-0-0-point-1": "Trabajó como desarrollador Full Stack en un entorno LAMP.",
     "v1-0-0-point-2": "Desarrolló y mantuvo aplicaciones orientadas al cliente utilizando PHP, HTML, CSS, JavaScript, jQuery y Ajax.",
     "v1-0-0-point-3": "Mejoró las interfaces de usuario y la funcionalidad del backend; implementó una solución de compartición de archivos en línea para aumentar la eficiencia.",
-    
     "v0-5-1": "v0.5.1 – Octubre 2020",
     "v0-5-1-status": "Mejora de Competencias",
     "v0-5-1-description": "Adquirió competencia en la programación en PHP.",
-    
     "v0-5-0": "v0.5.0 – Junio 2020",
     "v0-5-0-status": "Hito de Formación",
     "v0-5-0-description": "Completó el programa de formación de Sparta Global.",
-    
     "v0-4-0": "v0.4.0 – Abril 2020",
     "v0-4-0-status": "Inicio de Formación",
     "v0-4-0-description": "Inició el programa de formación de Sparta Global enfocado en el desarrollo full-stack con C#, incluyendo OOP, Entity marco, Azure, MVC y desarrollo de API.",
-    
     "v0-3-0": "v0.3.0 – Marzo 2020",
     "v0-3-0-status": "Bootcamp Completado",
     "v0-3-0-description": "Finalizó el Bootcamp de Desarrollo Web de Flatiron.",
     "v0-3-0-point-1": "Aprendió desarrollo full-stack incluyendo OOP con Ruby, JavaScript, HTML/CSS, Ruby on Rails y React.",
-    
     "v0-2-0": "v0.2.0 – Diciembre 2019",
     "v0-2-0-status": "Hito Educativo",
     "v0-2-0-description": "Se matriculó en el curso de Desarrollo Web de Flatiron.",
-    
     "v0-1-0": "v0.1.0 – Junio 2019",
     "v0-1-0-status": "Inicios Autodidactas",
     "v0-1-0-description": "Comenzó a aprender JavaScript puro de manera autodidacta."
@@ -177,10 +167,10 @@
     "versatile-bio": "Con un conjunto de habilidades que abarca todo el espectro del desarrollo web, desde marcos de frontend como Vue y React hasta soluciones full-stack e integraciones en la nube, su enfoque adaptable satisface las necesidades de cualquier proyecto."
   },
   "projects": {
-    "pubmates-desc": "pubmates es una aplicación social para aficionados a los pubs, como Strava para los bebedores. Desarrollada en solitario como proyecto full-stack, incluye una app iOS y un sitio web de gestión para propietarios de locales.",
-    "pubmates-desc-2": "La app móvil (React Native / Expo SDK 54, Supabase) permite descubrir pubs cercanos en un mapa interactivo, hacer check-in, ver qué hay de grifo y próximos eventos, seguir amigos y compartir historias fotográficas de 24 horas.",
-    "pubmates-desc-3": "Las rutas de bares son una función principal: los usuarios pueden crear plantillas, planificar rutas con puntuación de accesibilidad a pie, iniciar sesiones en vivo e invitar a amigos en tiempo real.",
-    "pubmates-desc-4": "El sitio web complementario (Next.js, Tailwind CSS, Stripe) permite a los dueños de pubs reclamar su local, gestionar grifos, eventos y deportes, comprar boosts promocionales y consultar analíticas, todo compartiendo el mismo backend Supabase que la app.",
+    "pubmates-desc": "pubmates lleva a tus amigos al pub. Es una app social para planear salidas y una plataforma gratuita para los pubs donde acaban. Bruno diseña, desarrolla y gestiona todo: la app para iPhone, el sitio web, la base de datos y los datos que hay detrás.",
+    "pubmates-desc-2": "Para quienes van al pub: elige un día y hasta tres pubs y deja que todos voten, haz una ruta de pubs en directo con el recorrido a pie, juega al bingo de fotos por el camino y mira dónde están tus amigos. Quien no tenga la app puede votar desde un enlace. También hay grupos, historias de 24 horas, clasificaciones, un mapa de pubs del Reino Unido y una guía de lo que pasa cerca.",
+    "pubmates-desc-3": "Para quienes llevan un pub: reclama tu página gratis, haz una foto de la pizarra y la IA redacta los eventos y bebidas de la semana, listos para revisar antes de publicarlos. Los pubs también pueden escribir publicaciones, enviar un mensaje semanal a sus clientes habituales, crear ofertas con códigos QR, imprimir carteles, invitar a su equipo y ver cuánta gente los mira.",
+    "pubmates-desc-4": "Creado con React Native y Expo SDK 58, un sitio web en Next.js 16 y un único backend Supabase compartido, con las reglas de acceso aplicadas en la base de datos. Claude lee las pizarras, código normal calcula las fechas y un servicio propio en TypeScript asocia bebidas y precios de unos 2.800 locales a un solo catálogo.",
     "heiko-cbd-desc": "Este es un sitio web de comercio electrónico en vivo creado para un cliente que se especializa en productos CBD premium para el mercado de salud y estilo de vida del Reino Unido.",
     "heiko-cbd-desc-2": "El sitio web presenta un diseño moderno y adaptable, y una interfaz de usuario intuitiva que garantiza una navegación fluida y un proceso de pago seguro. Integra opciones avanzadas de gestión de productos y filtros para ofrecer experiencias de compra personalizadas. Se centra en la optimización de la conversión.",
     "heiko-cbd-desc-3": "El sitio web no solo aumenta significativamente las ventas, sino que también fortalece el compromiso y la confianza con la marca.",

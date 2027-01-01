@@ -34,7 +34,7 @@
   },
   "domain": {
     "video-not-supported": "Votre navigateur ne prend pas en charge la balise vidéo",
-    "pdf-not-supported": "Impossible de prévisualiser le CV au format PDF sur mobile, n'hésitez pas à le télécharger à la place.", 
+    "pdf-not-supported": "Impossible de prévisualiser le CV au format PDF sur mobile, n'hésitez pas à le télécharger à la place.",
     "contact": "Contact",
     "work-experience": "Expérience Professionnelle",
     "skills": "Compétences",
@@ -90,7 +90,6 @@
     "v3-2-0-point-4": "Agit en tant qu'expert en matière pour le support de troisième ligne et encadre les membres de l'équipe pour développer leurs compétences techniques.",
     "v3-2-0-point-5": "S'associe aux équipes IA et Innovation pour prototyper et mettre en production des solutions d'IA.",
     "v3-2-0-point-6": "Pilote la planification des programmes, l'exécution de la feuille de route et promeut les principes d'ingénierie modernes, notamment DevOps, automatisation et IaC.",
-
     "v3-1-0": "v3.1.0 – Avril 2024",
     "v3-1-0-status": "Transition Permanente",
     "v3-1-0-description": "Le rôle actuel de Bruno en tant que Product Engineer chez Herbert Smith Freehills Kramer.",
@@ -168,10 +167,10 @@
     "versatile-bio": "Avec un ensemble de compétences couvrant tout le spectre du développement web, depuis les frameworks front-end comme Vue et React jusqu'aux solutions full-stack et aux intégrations cloud, son approche adaptable répond aux besoins de tout projet."
   },
   "projects": {
-    "pubmates-desc": "pubmates est une application sociale pour les habitués des pubs — l'équivalent de Strava pour les amateurs de bière. Développée en solo en tant que projet full-stack, elle comprend une app iOS et un site de gestion pour les propriétaires de bars.",
-    "pubmates-desc-2": "L'application mobile (React Native / Expo SDK 54, Supabase) permet de découvrir des pubs à proximité sur une carte interactive, de s'y enregistrer, de voir ce qui est à la pression et les événements à venir, de suivre des amis et de partager des stories photo de 24 heures.",
-    "pubmates-desc-3": "Les tournées de bars sont une fonctionnalité clé : les utilisateurs peuvent créer des itinéraires, lancer des sessions en direct et inviter des amis en temps réel. Un fil d'actualité 'What's On' affiche les événements et tournées actives à proximité.",
-    "pubmates-desc-4": "Le site web complémentaire (Next.js, Tailwind CSS, Stripe) permet aux propriétaires de pubs de revendiquer leur établissement, gérer les fûts, événements et sports, acheter des boosts promotionnels et consulter les analytiques — le tout sur le même backend Supabase que l'application.",
+    "pubmates-desc": "pubmates emmène vos amis au pub. C'est une application sociale pour organiser des soirées, et une plateforme gratuite pour les pubs où elles se terminent. Bruno conçoit, développe et gère l'ensemble : l'application iPhone, le site web, la base de données et les données qui les alimentent.",
+    "pubmates-desc-2": "Pour ceux qui vont au pub : choisissez un jour et jusqu'à trois pubs et laissez tout le monde voter, lancez une tournée des pubs en direct avec l'itinéraire à pied, jouez au bingo photo en chemin et voyez où sont vos amis. Ceux qui n'ont pas l'application peuvent voter depuis un lien. Il y a aussi des groupes, des stories de 24 heures, des classements, une carte des pubs britanniques et un guide des événements à proximité.",
+    "pubmates-desc-3": "Pour ceux qui tiennent un pub : revendiquez votre page gratuitement, photographiez l'ardoise, et l'IA rédige les événements et boissons de la semaine, à vérifier avant toute publication. Les pubs peuvent aussi publier des actualités, écrire à leurs habitués une fois par semaine, créer des offres avec QR codes, imprimer des affiches, inviter leur équipe et voir combien de personnes les consultent.",
+    "pubmates-desc-4": "Développé avec React Native et Expo SDK 58, un site Next.js 16 et un seul backend Supabase partagé, dont les règles d'accès sont appliquées dans la base de données. Claude lit les ardoises, du code classique calcule les dates, et un service TypeScript dédié rattache les boissons et les prix d'environ 2 800 établissements à un catalogue unique.",
     "heiko-cbd-desc": "Il s'agit d'un site Web de commerce électronique en direct conçu pour un client spécialisé dans les produits CBD haut de gamme pour le marché britannique de la santé et du style de vie.",
     "heiko-cbd-desc-2": "Le site présente un design moderne et réactif, ainsi qu'une interface utilisateur intuitive qui garantit une navigation fluide et un processus de paiement sécurisé. Il intègre des options avancées de gestion et de filtrage des produits pour offrir des expériences d'achat personnalisées. L'accent est mis sur l'optimisation des conversions.",
     "heiko-cbd-desc-3": "Le site Web augmente non seulement considérablement les ventes, mais renforce également l’engagement et la confiance envers la marque.",

@@ -36,7 +36,7 @@ const projects: Project[] = [
       'projects.pubmates-desc-3',
       'projects.pubmates-desc-4',
     ],
-    tags: ['React Native', 'Expo SDK 54', 'Supabase', 'Next.js', 'Stripe', 'TypeScript'],
+    tags: ['React Native', 'Expo SDK 58', 'Supabase', 'Next.js 16', 'Claude API', 'TypeScript'],
     type: 'professional',
   },
   {
@@ -44,8 +44,25 @@ const projects: Project[] = [
     title: 'The Goose Fulham',
     imgSrc: 'https://og-image.vercel.app/goose-fulham.com.png',
     summaryKey: 'projects.goose-fulham-summary',
-    descriptionKeys: ['projects.goose-fulham-summary'],
-    tags: ['Next.js', 'Tailwind CSS', 'DesignMyNight'],
+    descriptionKeys: [
+      'projects.goose-fulham-desc',
+      'projects.goose-fulham-desc-2',
+      'projects.goose-fulham-desc-3',
+    ],
+    tags: ['Next.js 16', 'TypeScript', 'Tailwind CSS', 'DesignMyNight'],
+    type: 'professional',
+  },
+  {
+    url: 'https://elmfulham.com/',
+    title: 'The Elm Fulham',
+    imgSrc: 'https://og-image.vercel.app/elmfulham.com.png',
+    summaryKey: 'projects.the-elm-summary',
+    descriptionKeys: [
+      'projects.the-elm-desc',
+      'projects.the-elm-desc-2',
+      'projects.the-elm-desc-3',
+    ],
+    tags: ['HTML', 'CSS', 'JavaScript', 'Netlify'],
     type: 'professional',
   },
   {
@@ -71,7 +88,7 @@ const projects: Project[] = [
       'projects.heiko-education-desc-2',
       'projects.heiko-education-desc-3',
     ],
-    tags: ['Vue.js', 'Tailwind CSS', 'Content Platform'],
+    tags: ['Vue 3', 'Vuetify 3', 'Vite'],
     type: 'professional',
   },
   {
