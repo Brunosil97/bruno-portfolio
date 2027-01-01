@@ -1,0 +1,146 @@
+---
+import { Image } from 'astro:assets'
+import Project from '@/layouts/Project.astro'
+import GooseCalendar from '@/components/demos/GooseCalendar.vue'
+import home from '@/assets/goose/goose-home-desktop.webp'
+import whatsOn from '@/assets/goose/goose-whats-on-desktop.webp'
+import gallery from '@/assets/goose/goose-gallery-desktop.webp'
+import homePhone from '@/assets/goose/goose-home-mobile.webp'
+import menusPhone from '@/assets/goose/goose-menus-mobile.webp'
+---
+
+<Project
+  slug="the-goose"
+  description="A website for The Goose in Fulham, where past events take themselves down. Designed and built by Bruno Silva."
+  facts={[
+    ['Client', 'The Goose, Fulham'],
+    ['Built with', 'Next.js, React, TypeScript, Tailwind CSS, Motion'],
+    ['Bookings', 'DesignMyNight'],
+    ['Hosted on', 'Netlify'],
+  ]}
+  links={[['goose-fulham.com', 'https://www.goose-fulham.com/']]}
+>
+  <Fragment slot="lead">
+    <p>
+      The Goose has music, sport, karaoke and a big party most seasons. The site has to keep up with
+      that without anyone at the pub having to tidy it.
+    </p>
+  </Fragment>
+
+  <Image
+    class="full"
+    src={home}
+    alt="Home page of The Goose website"
+    widths={[800, 1440, 2400]}
+    sizes="100vw"
+    loading="eager"
+  />
+
+  <section class="part">
+    <div class="prose">
+      <h2>Old events take themselves down</h2>
+      <p>
+        Line-ups, fixtures and seasonal pages each have an end date. Once it passes they stop
+        showing, with no redeploy. Drag the date to see.
+      </p>
+    </div>
+    <div>
+      <GooseCalendar client:visible />
+      <p class="note">Real campaigns, simplified dates.</p>
+    </div>
+  </section>
+
+  <section class="wall">
+    <figure>
+      <Image
+        src={whatsOn}
+        alt="What’s on page with filters for music, sport and food"
+        widths={[700, 1200, 1800]}
+        sizes="(max-width: 860px) 100vw, 58vw"
+      />
+      <figcaption>What’s on, filtered by music, sport, food and so on.</figcaption>
+    </figure>
+    <figure>
+      <Image
+        src={menusPhone}
+        alt="Menu page on a phone"
+        widths={[330, 660]}
+        sizes="(max-width: 860px) 50vw, 19vw"
+      />
+      <figcaption>Menus on a phone.</figcaption>
+    </figure>
+    <figure>
+      <Image
+        src={homePhone}
+        alt="Home page on a phone"
+        widths={[330, 660]}
+        sizes="(max-width: 860px) 50vw, 19vw"
+      />
+      <figcaption>Every page leads to the right booking.</figcaption>
+    </figure>
+  </section>
+
+  <section class="part gallery">
+    <div class="prose">
+      <h2>Party photos</h2>
+      <p>One command turns a folder of photos from the night into a gallery that loads quickly.</p>
+      <p>Structured data tells search engines about the venue and what’s coming up.</p>
+    </div>
+    <Image
+      src={gallery}
+      alt="Gallery page with photos from a Halloween party"
+      widths={[700, 1200, 1800]}
+      sizes="(max-width: 860px) 92vw, 62vw"
+    />
+  </section>
+</Project>
+
+<style>
+  .full {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    object-fit: cover;
+    object-position: top;
+  }
+  .note {
+    padding-top: 14px;
+  }
+  .wall {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 2fr) minmax(0, 2fr);
+    gap: clamp(14px, 1.6vw, 28px);
+    padding: 0 var(--gutter);
+  }
+  .wall img {
+    width: 100%;
+    height: clamp(300px, 41vw, 760px);
+    object-fit: cover;
+    object-position: top;
+  }
+  .gallery {
+    align-items: start;
+  }
+  .wall + .part {
+    padding-top: clamp(44px, 5.4vw, 92px);
+  }
+  figcaption {
+    padding-top: 10px;
+  }
+  @media (max-width: 860px) {
+    .full {
+      aspect-ratio: 4 / 3;
+    }
+    .wall {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wall figure:first-child {
+      grid-column: 1 / -1;
+    }
+    .wall img {
+      height: 84vw;
+    }
+    .wall figure:first-child img {
+      height: auto;
+    }
+  }
+</style>

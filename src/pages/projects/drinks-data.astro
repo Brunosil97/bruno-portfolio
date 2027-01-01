@@ -1,0 +1,125 @@
+---
+import Project from '@/layouts/Project.astro'
+import Points from '@/components/Points.astro'
+---
+
+<Project
+  slug="drinks-data"
+  size="clamp(68px, 15.6vw, 290px)"
+  description="How Bruno Silva turned many messy sources into one clean drinks catalogue for pubmates, and made matching 37 times faster."
+  facts={[
+    ['Matched', '99.4% of drinks, in about 2,800 venues'],
+    ['Measured', 'Audit in September 2026'],
+    ['Built with', 'TypeScript, Node.js, Supabase Postgres, Zod'],
+    ['Tested with', 'Vitest'],
+  ]}
+  links={[['Back to pubmates', '/projects/pubmates/']]}
+>
+  <Fragment slot="lead">
+    <p>
+      pubmates can tell you what a pub serves, what it costs and what size it comes in. That data
+      arrives from a lot of places, and no two of them write a pint of Guinness the same way.
+    </p>
+  </Fragment>
+
+  <section class="names">
+    <ul>
+      <li>GUINNESS DRGHT PT</li>
+      <li>Guinness 568ml</li>
+      <li>Pint of Guinness</li>
+      <li>Guinness (draught)</li>
+    </ul>
+    <p class="one">Guinness, draught, 568 ml</p>
+    <p class="note">Example names, to show the problem.</p>
+  </section>
+
+  <section class="part">
+    <h2>How a drink gets matched</h2>
+    <div class="prose">
+      <p>
+        If the source gives a product ID that’s already known, that settles it. Otherwise the name
+        goes down six steps, from exact rules to fuzzy matching. Each step carries its own level of
+        confidence, and anything the code isn’t sure about goes into a queue for a person.
+      </p>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>From 7 minutes to 11 seconds</h2>
+    <div>
+      <div class="race" role="img" aria-label="Before, about 7 minutes. After, 11 seconds.">
+        <i style="width: 100%"></i>
+        <i style="width: 2.7%"></i>
+      </div>
+      <p class="prose">
+        A full run was rebuilding the catalogue index over and over. Now it’s built once at the
+        start, and matching is 37 times faster.
+      </p>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>What I’d want to know before changing it</h2>
+    <Points
+      items={[
+        [
+          'Originals are never overwritten',
+          'An early rule doubled the price of 8,719 spirits and wines. Because the source data was still there, every row could be put right.',
+        ],
+        ['New sources are adapters', 'Adding one doesn’t touch the matching engine.'],
+      ]}
+    />
+  </section>
+</Project>
+
+<style>
+  .names {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px 40px;
+    align-items: end;
+    padding: 20px var(--gutter);
+    background: #ffe3da;
+    color: #3d0a20;
+    font-size: clamp(25px, 3.6vw, 62px);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+  .one {
+    font-weight: 600;
+  }
+  .names .note {
+    grid-column: 1 / -1;
+    letter-spacing: 0;
+  }
+  .race {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+  .race i {
+    height: 56px;
+    background: currentColor;
+    transform-origin: left;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .race i {
+        animation: grow linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 42%;
+      }
+      @keyframes grow {
+        from {
+          transform: scaleX(0);
+        }
+      }
+    }
+  }
+  @media (max-width: 860px) {
+    .names {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+  }
+</style>

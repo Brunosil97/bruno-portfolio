@@ -1,0 +1,119 @@
+---
+import { Image } from 'astro:assets'
+import Base from '@/layouts/Base.astro'
+import PageHeader from '@/components/PageHeader.astro'
+import Footer from '@/components/Footer.astro'
+import Facts from '@/components/Facts.astro'
+import { posts } from '@/data/site'
+import bruno from '@/assets/bruno.jpg'
+
+const move = posts.at(-1)!
+---
+
+<Base
+  title="About Bruno Silva"
+  description="Bruno Silva studied drama, retrained as a software engineer in 2020, and now builds AI tools for lawyers and an app for people in pubs."
+>
+  <PageHeader />
+  <main id="main">
+    <section class="me">
+      <Image
+        src={bruno}
+        alt="Bruno Silva"
+        widths={[480, 800, 1122]}
+        sizes="(max-width: 860px) 100vw, 40vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="prose">
+        <h1>I came to code from the theatre.</h1>
+        <p>
+          I studied drama at Royal Holloway and graduated in 2019. A year later I’d done a software
+          engineering course at Flatiron School and started at Sparta Global, who sent me to Raymond
+          James and then to Herbert Smith Freehills. I wrote about the move at the time, in{' '}
+          <a href={move.href}>{move.title}</a>.
+        </p>
+        <p>
+          Herbert Smith Freehills hired me, and I stayed until the start of 2026. I led a scheduling
+          tool that replaced bought-in software and saves the firm £750k a year in licences. I built
+          an AI search tool from the database to the screen, and parts of the interface for Genesis
+          Arbitration, which won a Financial Times Innovative Lawyers award in 2024.
+        </p>
+        <p>
+          Now I’m at Simmons &amp; Simmons, building <a href="/#career">AI tools</a>. Outside work
+          there’s <a href="/projects/pubmates/">pubmates</a>.
+        </p>
+        <p>
+          I mentor people who are changing career into tech, mostly people teaching themselves. One
+          of them went on to a junior developer job at giffgaff. Away from a screen I like cooking
+          things I haven’t tried before, usually with friends round.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills" class="part">
+      <h2>What I work with</h2>
+      <div>
+        <Facts
+          rows={[
+            [
+              'AI',
+              'Claude and OpenAI models, agents, structured extraction, citations, embeddings, evaluation',
+            ],
+            ['Back end', 'Python, FastAPI, PostgreSQL, Temporal, Supabase, Node.js'],
+            ['Front end', 'TypeScript, React, Vue, Svelte, Tailwind CSS'],
+            ['Mobile', 'React Native, Expo'],
+            ['Cloud', 'Azure, Docker, Terraform, GitHub Actions'],
+            ['Testing', 'Playwright, Vitest'],
+          ]}
+        />
+        <p class="cv">
+          <a href="/cv/">My CV</a> has the dates and the detail.
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .me {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px clamp(32px, 5vw, 96px);
+    align-items: start;
+    padding-right: var(--gutter);
+  }
+  .me img {
+    width: 100%;
+  }
+  h1 {
+    margin-bottom: 0.7em;
+    font-size: clamp(34px, 4.1vw, 70px);
+    line-height: 1.04;
+    letter-spacing: -0.022em;
+    font-weight: 450;
+    text-wrap: balance;
+  }
+  .me p {
+    font-size: clamp(18px, 1.35vw, 22px);
+  }
+  .cv {
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+  }
+  @media (max-width: 860px) {
+    .me {
+      grid-template-columns: minmax(0, 1fr);
+      padding-right: 0;
+    }
+    .me .prose {
+      padding: 0 var(--gutter);
+    }
+    .me img {
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: center 12%;
+    }
+  }
+</style>

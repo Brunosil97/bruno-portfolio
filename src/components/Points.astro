@@ -1,0 +1,36 @@
+---
+/** Short explanations, each with its subject beside it. */
+interface Props {
+  items: [title: string, text: string][]
+}
+---
+
+<dl>
+  {Astro.props.items.map(([title, text]) => (
+    <div>
+      <dt>{title}</dt>
+      <dd>{text}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  div {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+    gap: 4px 40px;
+    padding: 16px 0 20px;
+    border-top: 1px solid var(--rule);
+  }
+  dt {
+    font-weight: 650;
+  }
+  dd {
+    max-width: 34em;
+  }
+  @media (max-width: 860px) {
+    div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

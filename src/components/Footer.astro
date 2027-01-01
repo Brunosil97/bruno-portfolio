@@ -1,0 +1,54 @@
+---
+import { contact, links } from '@/data/site'
+---
+
+<footer id="contact">
+  <p>
+    <a class="address" href={contact.href}>
+      {contact.label}
+    </a>
+  </p>
+  <ul>
+    {links.map((l) => (
+      <li>
+        <a href={l.href}>{l.name}</a>
+      </li>
+    ))}
+  </ul>
+  <p class="note">Made with Astro and Vue, and set in Special Gothic.</p>
+</footer>
+
+<style>
+  footer {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 28px 40px;
+    align-items: end;
+    padding: 40px var(--gutter) 28px;
+    border-top: 1px solid;
+  }
+  .address {
+    font-size: clamp(21px, 3.1vw, 52px);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+  }
+  li a {
+    display: block;
+    padding: 6px 0;
+  }
+  .note {
+    grid-column: 1 / -1;
+  }
+  @media (max-width: 860px) {
+    footer {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+  }
+</style>

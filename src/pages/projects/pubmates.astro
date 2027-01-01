@@ -1,0 +1,215 @@
+---
+import { Image } from 'astro:assets'
+import Project from '@/layouts/Project.astro'
+import Points from '@/components/Points.astro'
+import Chalkboard from '@/components/demos/Chalkboard.vue'
+import feed from '@/assets/pubmates/feed.webp'
+import vote from '@/assets/pubmates/vote.webp'
+import map from '@/assets/pubmates/map.webp'
+import crawl from '@/assets/pubmates/crawl.webp'
+import bingo from '@/assets/pubmates/bingo.webp'
+import whatsOn from '@/assets/pubmates/whats-on.webp'
+import group from '@/assets/pubmates/group.webp'
+import owner from '@/assets/pubmates/owner.webp'
+import pub from '@/assets/pubmates/pub.webp'
+
+const screens = [
+  {
+    src: vote,
+    text: 'Suggest a day and up to three pubs. Everyone votes, even mates without the app.',
+  },
+  { src: map, text: 'A map of UK pubs, with what’s on near you.' },
+  { src: crawl, text: 'Crawls find pubs along your route, and the group follows along live.' },
+  {
+    src: bingo,
+    text: 'Photo bingo. One card of nine things to find, shared by everyone on the crawl.',
+  },
+  { src: feed, text: 'Check-ins, stories that last a day, cheers and comments.' },
+  { src: group, text: 'Groups keep a league table. Points start again each season.' },
+  { src: whatsOn, text: 'Quizzes, bands and matches nearby.' },
+]
+---
+
+<Project
+  slug="pubmates"
+  description="pubmates is an iPhone app for planning nights at the pub, with free tools for the people who run them. Designed, built and run by Bruno Silva."
+  facts={[
+    ['App Store', 'Since May 2026, 25 versions so far'],
+    ['Rating', '5.0, from 14 people'],
+    ['App', 'React Native, Expo, TypeScript'],
+    ['Website', 'Next.js, React, Tailwind CSS'],
+    ['Behind both', 'Supabase, with Postgres and edge functions'],
+  ]}
+  links={[
+    ['Get it on the App Store', 'https://apps.apple.com/gb/app/pubmates/id6765459261'],
+    ['Try the demo', 'https://pubmates.co.uk/demo'],
+    ['pubmates.co.uk', 'https://pubmates.co.uk'],
+  ]}
+>
+  <Fragment slot="lead">
+    <p>
+      An iPhone app for planning nights at the pub. You pick a day and your mates vote on where.
+      There are crawls, check-ins and photo bingo for once you’re out.
+    </p>
+    <p>Pubs get their own side of it, for free. I design it, build it and run it on my own.</p>
+  </Fragment>
+
+  <div class="screens" role="region" aria-label="Screens from the app" tabindex="0">
+    <ul>
+      {screens.map((s, i) => (
+        <li>
+          <Image
+            src={s.src}
+            alt=""
+            widths={[300, 640]}
+            sizes="(max-width: 860px) 230px, 21vw"
+            loading={i < 4 ? 'eager' : 'lazy'}
+          />
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <section class="part">
+    <h2>For the pub</h2>
+    <div class="pub">
+      <div class="prose">
+        <p>
+          A pub claims its page in a few steps and it goes live straight away. From then on it has
+          one list of events to look after. The app, the posters, the table cards and the TV screen
+          all read from that list.
+        </p>
+        <p>
+          Once a week it can message everyone who has saved it. It can’t be taken back, so the
+          screen shows what will land on people’s phones before you press send.
+        </p>
+        <p>
+          Offers have their own QR codes. The pub sees totals for views and check-ins, and never who
+          they were.
+        </p>
+      </div>
+      <Image
+        src={owner}
+        alt="A pub choosing what goes in its weekly message"
+        widths={[300, 640]}
+        sizes="(max-width: 860px) 44vw, 17vw"
+      />
+      <Image
+        src={pub}
+        alt="A pub’s page in the app"
+        widths={[300, 640]}
+        sizes="(max-width: 860px) 44vw, 17vw"
+      />
+    </div>
+  </section>
+
+  <section id="chalkboard" class="board">
+    <div class="prose">
+      <h2>Reading the chalkboard</h2>
+      <p>
+        Pubs write their week on a board, so they can add it by taking a photo. Claude copies out
+        what it sees and says how sure it is. Working out dates is left to ordinary code, which asks
+        the landlord if a day could be read two ways. Nothing is public until they’ve checked it.
+      </p>
+      <p>
+        Answers come back in a fixed structure and go through the same checks as typed text, and
+        words in a photo are never treated as instructions. Each photo costs about a quarter of a US
+        cent. The database keeps daily and monthly limits, and photos aren’t stored.
+      </p>
+    </div>
+    <Chalkboard client:visible />
+  </section>
+
+  <section class="part">
+    <h2>Some decisions, and why</h2>
+    <div>
+      <Points
+        items={[
+          [
+            'Points are awarded in the database',
+            'They go in a ledger that only ever adds, so the app can’t make them up. Delete a post and what it earned is taken back.',
+          ],
+          [
+            'So is privacy',
+            'Row-level security decides who can see a check-in. A bug in the app can’t show it to the wrong person.',
+          ],
+          [
+            'A check-in is a single write',
+            'Signal in pubs is bad. If a post is retried, it can’t appear twice.',
+          ],
+          [
+            'Notifications wait for each other',
+            'Cheers and replies to one post are merged and sent once.',
+          ],
+          [
+            'The app and the website share functions',
+            'Both pub tools call the same code on the server, so a rule is only written down in one place.',
+          ],
+          [
+            'pubmates has its own list of pubs',
+            'It’s built from open map data and the food hygiene register. Google is asked only when someone opens a pub.',
+          ],
+        ]}
+      />
+      <p class="more">
+        There are more than 100 of these written up.{' '}
+        <a href="/projects/drinks-data/">The drinks data</a> has a page to itself.
+      </p>
+    </div>
+  </section>
+</Project>
+
+<style>
+  .screens {
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    scroll-padding-left: var(--gutter);
+    outline-offset: -4px;
+  }
+  .screens ul {
+    display: flex;
+    gap: clamp(18px, 2vw, 36px);
+    width: max-content;
+    padding: 0 var(--gutter);
+  }
+  .screens li {
+    width: clamp(230px, 21vw, 360px);
+    scroll-snap-align: start;
+  }
+  .screens p {
+    max-width: 17em;
+    padding-top: 14px;
+  }
+  .pub {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 2fr) minmax(0, 2fr);
+    gap: 32px 40px;
+  }
+  .board {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px clamp(40px, 7vw, 130px);
+    align-items: center;
+    padding: clamp(44px, 5.4vw, 92px) var(--gutter);
+    background: #1d5a96;
+    color: #fff6e0;
+  }
+  .more {
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+  }
+  @media (max-width: 860px) {
+    .board {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pub {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 18px;
+    }
+    .pub .prose {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

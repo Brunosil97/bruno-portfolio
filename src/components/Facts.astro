@@ -1,0 +1,25 @@
+---
+interface Props {
+  rows: [name: string, value: string][]
+}
+const { rows } = Astro.props
+---
+
+<dl>
+  {rows.map(([name, value]) => (
+    <div>
+      <dt>{name}</dt>
+      <dd>{value}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  div {
+    display: grid;
+    grid-template-columns: 7.2em minmax(0, 1fr);
+    gap: 16px;
+    padding: 9px 0;
+    border-top: 1px solid var(--rule);
+  }
+</style>

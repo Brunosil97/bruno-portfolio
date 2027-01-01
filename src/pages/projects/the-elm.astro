@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets'
+import Project from '@/layouts/Project.astro'
+import ElmForm from '@/components/demos/ElmForm.vue'
+import home from '@/assets/elm/elm-home-desktop.webp'
+import phone from '@/assets/elm/elm-home-mobile.webp'
+---
+
+<Project
+  slug="the-elm"
+  size="clamp(68px, 20vw, 360px)"
+  description="A one-page website for The Elm in Fulham, with one enquiry form that changes to suit the booking. Built by Bruno Silva."
+  facts={[
+    ['Client', 'The Elm, Fulham'],
+    ['Built with', 'HTML, CSS and JavaScript, from an existing theme'],
+    ['Enquiries', 'Web3Forms'],
+    ['Hosted on', 'Netlify'],
+  ]}
+  links={[['elmfulham.com', 'https://elmfulham.com/']]}
+>
+  <Fragment slot="lead">
+    <p>
+      The Elm is an independent local in Fulham. It needed one good page and a simple way for people
+      to ask about a table, a room or a party.
+    </p>
+  </Fragment>
+
+  <Image
+    class="full"
+    src={home}
+    alt="Home page of The Elm website, with the bar behind the welcome"
+    widths={[800, 1440, 2400]}
+    sizes="100vw"
+    loading="eager"
+  />
+
+  <section class="part">
+    <div class="prose">
+      <h2>One enquiry form</h2>
+      <p>
+        The questions change with what’s being booked, and the answers are emailed straight to the
+        pub. This is a copy you can try.
+      </p>
+    </div>
+    <ElmForm client:visible />
+  </section>
+
+  <section class="part christmas">
+    <Image
+      src={phone}
+      alt="The Elm website on a phone"
+      widths={[400, 800]}
+      sizes="(max-width: 860px) 70vw, 30vw"
+    />
+    <div class="prose">
+      <h2>Christmas ends on time</h2>
+      <p>
+        Over Christmas the page has a festive logo and the form starts on Christmas parties. On a
+        set date it all goes back to normal by itself.
+      </p>
+      <p>It’s a static site, so there’s nothing for the pub to maintain.</p>
+    </div>
+  </section>
+</Project>
+
+<style>
+  .full {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    object-fit: cover;
+    object-position: top;
+  }
+  .christmas img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top;
+  }
+  @media (max-width: 860px) {
+    .full {
+      aspect-ratio: 4 / 3;
+    }
+    .christmas img {
+      width: 70%;
+    }
+  }
+</style>

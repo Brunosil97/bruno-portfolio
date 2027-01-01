@@ -1,0 +1,186 @@
+@import '@fontsource-variable/special-gothic/wdth.css';
+
+/* Arial, sized to match, so nothing moves when the font arrives */
+@font-face {
+  font-family: 'Special Gothic Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  font-stretch: 100%;
+  size-adjust: 93.6%;
+  ascent-override: 107.4%;
+  descent-override: 31.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Special Gothic Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  font-stretch: 75%;
+  size-adjust: 72%;
+  ascent-override: 139.6%;
+  descent-override: 41%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --gutter: max(clamp(18px, 2.2vw, 36px), calc((100vw - 1760px) / 2));
+  --ease: cubic-bezier(0.3, 0.7, 0.1, 1);
+  --rule: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg, #fff);
+  color: var(--ink, #111);
+  font:
+    18px/1.48 'Special Gothic Variable',
+    'Special Gothic Fallback',
+    Arial,
+    sans-serif;
+  overflow-x: clip;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+::selection {
+  background: #f49e0b;
+  color: #111;
+}
+
+/* Names of projects, set narrow like a shop sign */
+.sign {
+  font-stretch: 75%;
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.012em;
+}
+h2 {
+  font-size: clamp(25px, 2.1vw, 34px);
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  font-weight: 560;
+  text-wrap: balance;
+}
+h3 {
+  font-size: inherit;
+  font-weight: 650;
+}
+.note {
+  font-size: 15px;
+}
+
+/* A heading in the margin, with its content beside it */
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 20px 40px;
+  padding: clamp(44px, 5.4vw, 92px) var(--gutter);
+}
+.part + .part {
+  padding-top: 0;
+}
+.prose {
+  max-width: 37em;
+}
+.prose > * + * {
+  margin-top: 1em;
+}
+
+@media (max-width: 860px) {
+  body {
+    font-size: 17px;
+  }
+  .part {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Pages open out of the panel that links to them, and close back into it. */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0.45s;
+    animation-timing-function: var(--ease);
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.25s;
+  }
+  ::view-transition-old(.panel),
+  ::view-transition-new(.panel) {
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+  }
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 10;
+  background: #111;
+  color: #fff;
+  padding: 12px 18px;
+}
+.skip:focus {
+  top: 12px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

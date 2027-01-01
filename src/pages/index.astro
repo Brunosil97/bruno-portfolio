@@ -1,0 +1,300 @@
+---
+import { Image } from 'astro:assets'
+import Base from '@/layouts/Base.astro'
+import PageHeader from '@/components/PageHeader.astro'
+import Footer from '@/components/Footer.astro'
+import ProjectPanels from '@/components/demos/ProjectPanels.vue'
+import Chalkboard from '@/components/demos/Chalkboard.vue'
+import { projects, work } from '@/data/projects'
+import { links, posts } from '@/data/site'
+import { picture } from '@/lib/picture'
+import bruno from '@/assets/bruno.jpg'
+import map from '@/assets/pubmates/map.webp'
+import vote from '@/assets/pubmates/vote.webp'
+import goose from '@/assets/goose/goose-home-desktop.webp'
+import rivals from '@/assets/rivals/home.png'
+import elm from '@/assets/elm/elm-home-desktop.webp'
+
+const phone = '(max-width: 760px) 240px, 20vw'
+const wide = '(max-width: 760px) 560px, 62vw'
+const shots = {
+  pubmates: await Promise.all([
+    picture(vote, 'Voting on a pub for Friday', 320, phone),
+    picture(map, 'Map of pubs in the pubmates app', 320, phone),
+  ]),
+  'the-goose': [await picture(goose, 'Home page of The Goose website', 900, wide)],
+  'whos-better': [await picture(rivals, 'Marvel Rivals leaderboard with player cards', 900, wide)],
+  'the-elm': [await picture(elm, 'Home page of The Elm website', 900, wide)],
+}
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Bruno Silva',
+  url: Astro.site,
+  jobTitle: 'Senior Software Engineer',
+  worksFor: { '@type': 'Organization', name: 'Simmons & Simmons' },
+  sameAs: links.map((l) => l.href),
+}
+---
+
+<Base
+  title="Bruno Silva, software engineer in London"
+  description="Bruno Silva is a senior software engineer in London. AI tools for lawyers at Simmons & Simmons, and pubmates, an iPhone app for getting your mates to the pub."
+>
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
+  <PageHeader />
+  <main id="main">
+    <section class="hello">
+      <h1>
+        I’m a senior software engineer in London. I build AI tools for lawyers at{' '}
+        <a href="#career">Simmons &amp; Simmons</a>, and outside work I make and run{' '}
+        <a href="/projects/pubmates/">pubmates</a>, an iPhone app for getting your mates to the pub.
+      </h1>
+      <a href="/about/" aria-label="About me">
+        <Image
+          src={bruno}
+          alt="Bruno Silva"
+          widths={[220, 440, 660]}
+          sizes="(max-width: 860px) 96px, 15vw"
+          loading="eager"
+        />
+      </a>
+    </section>
+
+    <section id="projects" aria-label="Projects">
+      <ProjectPanels projects={projects} shots={shots} client:load />
+      <noscript>
+        <ul class="plain">
+          {projects.map((p) => (
+            <li>
+              <a href={p.href}>{p.name}</a>
+            </li>
+          ))}
+        </ul>
+      </noscript>
+    </section>
+
+    <section id="career" class="part">
+      <h2>Work</h2>
+      <div class="jobs">
+        <article>
+          <header>
+            <h3>Simmons &amp; Simmons</h3>
+            <p>Senior Software Engineer, since January 2026</p>
+          </header>
+          <p>
+            I started on the interface of the firm’s AI assistant and moved on to back-end workflows
+            in July. Since October I’ve been leading a product from the start.
+          </p>
+          <ul>
+            {work.map((w) => (
+              <li>
+                <a href={w.href}>
+                  <strong class="sign" style={`view-transition-name: title-${w.slug}`}>
+                    {w.name}
+                  </strong>
+                  <span>{w.line}</span>
+                  <span class="note">
+                    {w.part}. {w.built}. {w.when}.
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </article>
+        <article>
+          <header>
+            <h3>Herbert Smith Freehills Kramer</h3>
+            <p>April 2022 to January 2026</p>
+          </header>
+          <p>
+            I joined as a consultant from Sparta Global, was hired as a product engineer a year
+            later and made senior in October 2025. I led a scheduling tool that replaced bought-in
+            software and saves the firm £750k a year in licences. I also built an AI search tool, so
+            lawyers can describe what they need and find it among more than 400 applications.
+          </p>
+        </article>
+        <article>
+          <header>
+            <h3>Raymond James</h3>
+            <p>November 2020 to April 2022</p>
+          </header>
+          <p>
+            My first placement, also through Sparta Global. Mostly PHP and MySQL. I built the
+            document sharing that let investors read their paperwork online instead of waiting for
+            the post.
+          </p>
+        </article>
+        <article>
+          <header>
+            <h3>Before that</h3>
+            <p>Until 2020</p>
+          </header>
+          <p>
+            A drama degree at Royal Holloway, then a course at Flatiron School.{' '}
+            <a href="/about/">There’s more about that here</a>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="ai">
+      <div class="words">
+        <h2>Working with AI</h2>
+        <p>
+          At Simmons I build what goes around the model: saving a long job’s progress so it can
+          carry on after a failure, showing which page an answer came from, and using ordinary code
+          wherever a rule will do.
+        </p>
+        <p>
+          pubmates has a small example. A landlord photographs the chalkboard and gets back a list
+          of events. The model reads the writing, then my code works out the dates. When “Fri” could
+          be this week or next, it asks.
+        </p>
+        <p>
+          I write code with agents too, often in several repositories at once. I give them a written
+          spec and the background they need, and I review everything before it’s merged.
+        </p>
+      </div>
+      <Chalkboard client:visible />
+    </section>
+
+    <section id="writing" class="part">
+      <h2>Writing</h2>
+      <ul>
+        {posts.map((p) => (
+          <li>
+            <a href={p.href}>{p.title}</a>
+            <span>{p.date}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .hello {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(150px, 15vw, 260px);
+    gap: 40px;
+    align-items: start;
+    justify-content: space-between;
+    padding: clamp(16px, 2.4vw, 40px) var(--gutter) clamp(28px, 3vw, 48px);
+  }
+  h1 {
+    max-width: 25em;
+    font-size: clamp(25px, 2.95vw, 50px);
+    line-height: 1.17;
+    letter-spacing: -0.016em;
+    font-weight: 450;
+    text-wrap: pretty;
+  }
+  .hello img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 15%;
+  }
+  .plain {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    padding: 20px var(--gutter);
+  }
+
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+    gap: 12px 40px;
+    padding: 18px 0 clamp(32px, 3.4vw, 56px);
+    border-top: 1px solid;
+  }
+  article:last-child {
+    padding-bottom: 0;
+  }
+  article > p {
+    max-width: 34em;
+  }
+  article ul {
+    grid-column: 1 / -1;
+    margin-top: 12px;
+  }
+  article li a {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+    gap: 2px 40px;
+    align-items: baseline;
+    padding: 12px 0 16px;
+    border-top: 1px solid var(--rule);
+    text-decoration: none;
+  }
+  article strong {
+    grid-row: span 2;
+    width: fit-content;
+    font-size: clamp(30px, 2.7vw, 44px);
+  }
+  article a:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+
+  #ai {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px clamp(40px, 7vw, 130px);
+    align-items: center;
+    padding: clamp(44px, 5.4vw, 92px) var(--gutter);
+    background: #1d5a96;
+    color: #fff6e0;
+  }
+  .words {
+    max-width: 34em;
+  }
+  .words p {
+    margin-top: 1em;
+  }
+
+  #writing li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7em;
+    gap: 20px;
+    padding: 12px 0;
+    border-top: 1px solid var(--rule);
+  }
+  #writing li:first-child {
+    border-top: 1px solid;
+  }
+  #writing a {
+    justify-self: start;
+    text-decoration: none;
+  }
+  #writing a:hover {
+    text-decoration: underline;
+  }
+  #writing span {
+    text-align: right;
+  }
+
+  @media (max-width: 860px) {
+    .hello {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+    .hello > a {
+      order: -1;
+      width: 96px;
+    }
+    article,
+    article li a,
+    #ai {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    article strong {
+      grid-row: auto;
+    }
+  }
+</style>

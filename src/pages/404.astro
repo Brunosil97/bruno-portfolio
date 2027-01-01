@@ -1,0 +1,33 @@
+---
+import Base from '@/layouts/Base.astro'
+import PageHeader from '@/components/PageHeader.astro'
+---
+
+<Base
+  title="Page not found | Bruno Silva"
+  description="This page isn’t here."
+  bg="#f49e0b"
+  ink="#1a1206"
+>
+  <PageHeader />
+  <main id="main">
+    <h1 class="sign">This page isn’t here</h1>
+    <p>It may have moved when the site was rebuilt.</p>
+    <a class="pill" href="/">
+      Go to the home page
+    </a>
+  </main>
+</Base>
+
+<style>
+  main {
+    padding: clamp(12px, 2vw, 32px) var(--gutter) 80px;
+  }
+  h1 {
+    margin-bottom: 0.25em;
+    font-size: clamp(68px, 17vw, 300px);
+  }
+  p {
+    font-size: clamp(20px, 1.75vw, 28px);
+  }
+</style>

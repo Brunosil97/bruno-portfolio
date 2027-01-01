@@ -1,0 +1,67 @@
+---
+import Project from '@/layouts/Project.astro'
+import Points from '@/components/Points.astro'
+import AnswerTable from '@/components/demos/AnswerTable.vue'
+---
+
+<Project
+  slug="percy"
+  size="clamp(90px, 25vw, 450px)"
+  description="Bruno Silva’s work on Percy, the AI assistant at Simmons & Simmons: streaming answers that recover, live citations and many documents in one table."
+  facts={[
+    ['For', 'Simmons & Simmons'],
+    ['My part', 'Mainly front end, in a team'],
+    ['When', 'January to July 2026'],
+    ['Built with', 'React, TypeScript, Fluent UI, Server-Sent Events'],
+    ['Also', 'Python, FastAPI'],
+    ['Tested with', 'Vitest, Playwright'],
+  ]}
+>
+  <Fragment slot="lead">
+    <p>
+      Percy is the firm’s AI assistant. I built the interface lawyers use to put the same questions
+      to a whole set of documents at once.
+    </p>
+    <p>
+      It was already well known when I arrived, with a 2024 FT Innovative Lawyers Europe award for
+      automation and AI tools. Colleagues built its document search.
+    </p>
+  </Fragment>
+
+  <section class="part">
+    <div class="prose">
+      <h2>A table of answers</h2>
+      <p>
+        Documents go down the side and questions go across the top. Every answer shows where it was
+        found. It’s been released across the firm.
+      </p>
+      <p>Pick one.</p>
+    </div>
+    <AnswerTable client:visible />
+  </section>
+
+  <section class="part">
+    <h2>If the connection drops</h2>
+    <div class="prose">
+      <p>
+        Answers arrive a word at a time, and connections drop. When one does, the chat reconnects
+        and carries on with the same answer. People can also retry it or cancel it.
+      </p>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>Also</h2>
+    <Points
+      items={[
+        ['Citations', 'They show up while the answer is still being written.'],
+        ['Choosing a model', 'A new chat input and model picker, released across the firm.'],
+        ['Rolling it out', 'Feature flags, telemetry, accessibility fixes and Playwright tests.'],
+        [
+          'On the back end',
+          'API endpoints, retries with backoff, and document conversion with OCR.',
+        ],
+      ]}
+    />
+  </section>
+</Project>

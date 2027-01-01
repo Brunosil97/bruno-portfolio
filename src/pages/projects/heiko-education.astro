@@ -1,0 +1,36 @@
+---
+import Project from '@/layouts/Project.astro'
+---
+
+<Project
+  slug="heiko-education"
+  size="clamp(68px, 14.2vw, 262px)"
+  description="A journal for the CBD brand Heiko, where every article names its author and medical reviewer. Built by Bruno Silva."
+  facts={[
+    ['Client', 'Heiko, a UK CBD brand'],
+    ['Built with', 'Vue 3, Vuetify 3, Vue Router, Vite'],
+    ['Hosted on', 'Netlify'],
+  ]}
+  links={[['Read the journal', 'https://heikoeducation.com/journals']]}
+>
+  <Fragment slot="lead">
+    <p>
+      Heiko sells CBD, and had more to explain than fits on a product page. This is the journal that
+      sits beside the shop.
+    </p>
+  </Fragment>
+
+  <section class="part">
+    <h2>Who wrote it, and who checked it</h2>
+    <div class="prose">
+      <p>
+        These are long articles about health, so each one names its author and the person who
+        reviewed it medically.
+      </p>
+      <p>
+        Phones and desktops get separate layouts. Every article has its own page, with a way through
+        to the shop and back.
+      </p>
+    </div>
+  </section>
+</Project>

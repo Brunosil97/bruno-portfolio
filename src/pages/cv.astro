@@ -1,0 +1,278 @@
+---
+import Base from '@/layouts/Base.astro'
+import PageHeader from '@/components/PageHeader.astro'
+import { contact } from '@/data/site'
+
+const jobs = [
+  {
+    title: 'Senior Software Engineer',
+    firm: 'Simmons & Simmons',
+    when: 'January 2026 to now',
+    points: [
+      'Led an AI pitch and proposal platform end to end, from loose requirements to a working proof of concept. It has more than 30 decision records and 400 automated tests.',
+      'Built a run engine that saves each step of a long AI job, so a failed run resumes from the last finished step.',
+      'Built Temporal workflows in Python for an AI-supported litigation platform, in a team. Worked on a single service for Claude and OpenAI, and citations that open their source.',
+      'Built the Percy interface for asking the same questions across many documents. It was released across the firm.',
+      'Added streaming chat that reconnects after a dropped connection, and citations that appear while an answer is being written.',
+    ],
+  },
+  {
+    title: 'Product Engineer, then Senior Software Engineer',
+    firm: 'Herbert Smith Freehills Kramer',
+    when: 'April 2023 to January 2026',
+    points: [
+      'Promoted to Senior Software Engineer in October 2025.',
+      'Led a global scheduling tool that replaced outside software and saved £750k a year in licences.',
+      'Built an AI search tool from database to screen, so lawyers could find more than 400 applications in plain language.',
+      'Led the front end of an internal generative AI platform.',
+      'Built interface components for Genesis Arbitration, which won a Financial Times Innovative Lawyers Europe award in 2024.',
+      'Mentored trainee solicitors in GitHub and automation.',
+    ],
+  },
+  {
+    title: 'Senior Software Consultant, Sparta Global',
+    firm: 'Herbert Smith Freehills',
+    when: 'April 2022 to April 2023',
+    points: [
+      'Led the development of single-page applications in Vue.',
+      'Reviewed code and managed merges for the interface team.',
+    ],
+  },
+  {
+    title: 'Senior Software Consultant, Sparta Global',
+    firm: 'Raymond James Investment Services',
+    when: 'November 2020 to April 2022',
+    points: [
+      'Worked across the whole stack on customer-facing applications in PHP, MySQL and JavaScript.',
+      'Built online document sharing for investors, which cut the need for post.',
+    ],
+  },
+]
+const skills = [
+  [
+    'AI',
+    'Claude and OpenAI models, agents, structured extraction, citations, embeddings, evaluation, Claude Code',
+  ],
+  ['Back end', 'Python, FastAPI, PostgreSQL, Temporal, Supabase, Node.js'],
+  ['Front end and mobile', 'TypeScript, React, React Native, Vue, Svelte, Tailwind CSS'],
+  ['Cloud and quality', 'Azure, Docker, Terraform, GitHub Actions, Playwright, Vitest'],
+]
+---
+
+<Base
+  title="CV | Bruno Silva"
+  description="The CV of Bruno Silva, senior software engineer in London. AI products, full-stack engineering and pubmates."
+>
+  <div class="screen">
+    <PageHeader />
+  </div>
+  <main id="main">
+    <div class="top">
+      <div>
+        <h1>Bruno Silva</h1>
+        <p class="lead">Senior software engineer, London</p>
+      </div>
+      <a class="pill screen" href="/bruno-silva-cv.pdf" download>
+        Download as PDF
+      </a>
+    </div>
+    <p class="contact">
+      <a href={contact.href}>{contact.label}</a>
+      <a href="https://www.linkedin.com/in/bruno-silvino-silva/">
+        linkedin.com/in/bruno-silvino-silva
+      </a>
+      <a href="https://github.com/Brunosil97">github.com/Brunosil97</a>
+      <a href="https://brunosilvinosilva.co.uk">brunosilvinosilva.co.uk</a>
+    </p>
+    <p class="about">
+      I build AI tools for lawyers at a global law firm, where I lead one product and have worked
+      across the stack on two more. I also design, build and run pubmates, my own iPhone app.
+    </p>
+
+    <h2>Experience</h2>
+    {jobs.map((j) => (
+      <section>
+        <div class="side">
+          <strong>{j.firm}</strong>
+          <span>{j.when}</span>
+        </div>
+        <div>
+          <h3>{j.title}</h3>
+          <ul>
+            {j.points.map((p) => (
+              <li>{p}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))}
+
+    <h2>My own product</h2>
+    <section>
+      <div class="side">
+        <strong>pubmates</strong>
+        <span>App Store since May 2026</span>
+      </div>
+      <div>
+        <h3>Designer, engineer and owner</h3>
+        <ul>
+          <li>
+            An iPhone app for planning nights at the pub, with free tools for the people who run
+            them. 25 App Store versions so far.
+          </li>
+          <li>Claude reads a photo of a pub’s chalkboard and turns it into a list of events.</li>
+          <li>
+            React Native and Next.js on a Supabase backend, with a pipeline that matches 99.4% of
+            drinks to one catalogue.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <h2>Skills</h2>
+    {skills.map(([name, text]) => (
+      <section class="short">
+        <strong class="side">{name}</strong>
+        <p>{text}</p>
+      </section>
+    ))}
+
+    <h2>Education</h2>
+    <section class="short">
+      <strong class="side">2020</strong>
+      <p>Software Engineering, Flatiron School, London</p>
+    </section>
+    <section class="short">
+      <strong class="side">2019</strong>
+      <p>BA Drama and Theatre Studies, Royal Holloway, University of London</p>
+    </section>
+
+    <h2>Volunteering</h2>
+    <section class="short">
+      <strong class="side">Mentor</strong>
+      <p>I help people change career into tech. One became a junior developer at giffgaff.</p>
+    </section>
+  </main>
+</Base>
+
+<style>
+  main {
+    max-width: 1080px;
+    padding: clamp(24px, 4vw, 56px) var(--gutter) var(--band);
+    margin: 0 auto;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 48px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  h1 {
+    font-size: clamp(44px, 5.4vw, 84px);
+    line-height: 1;
+    letter-spacing: -0.022em;
+    font-weight: 450;
+  }
+  .lead {
+    margin-top: 8px;
+    font-size: 22px;
+  }
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    margin: 20px 0 28px;
+  }
+  .about {
+    max-width: 60ch;
+    font-size: 20px;
+  }
+  h2 {
+    margin: 56px 0 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid;
+    font-size: 26px;
+  }
+  section {
+    display: grid;
+    grid-template-columns: 1fr 2.4fr;
+    gap: 6px 40px;
+    padding: 22px 0;
+    border-bottom: 1px solid #cfcfcf;
+  }
+  .short {
+    padding: 14px 0;
+  }
+  .side span {
+    display: block;
+    color: #555;
+  }
+  h3 {
+    margin-bottom: 8px;
+    font-size: 21px;
+    line-height: 1.25;
+  }
+  section ul {
+    padding-left: 20px;
+    list-style: disc;
+  }
+  li + li {
+    margin-top: 6px;
+  }
+  @media (max-width: 700px) {
+    section {
+      grid-template-columns: 1fr;
+    }
+  }
+  @page {
+    size: A4;
+    margin: 14mm 15mm;
+  }
+  @media print {
+    .screen {
+      display: none !important;
+    }
+    main {
+      max-width: none;
+      padding: 0;
+      font-size: 9.6pt;
+      line-height: 1.4;
+    }
+    h1 {
+      font-size: 34pt;
+    }
+    .lead {
+      margin-top: 6pt;
+      font-size: 13pt;
+    }
+    .contact {
+      margin: 8pt 0 10pt;
+    }
+    .about {
+      max-width: none;
+      font-size: 10.5pt;
+    }
+    h2 {
+      margin-top: 15pt;
+      padding-bottom: 4pt;
+      font-size: 15pt;
+      break-after: avoid;
+    }
+    section {
+      padding: 7pt 0;
+      gap: 0 18pt;
+      break-inside: avoid;
+    }
+    .short {
+      padding: 4pt 0;
+    }
+    h3 {
+      margin-bottom: 3pt;
+      font-size: 11pt;
+    }
+    li + li {
+      margin-top: 2pt;
+    }
+  }
+</style>

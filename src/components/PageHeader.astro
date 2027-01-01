@@ -1,0 +1,46 @@
+---
+const at = Astro.url.pathname
+const pages = [
+  ['Projects', '/#projects'],
+  ['Work', '/#career'],
+  ['About', '/about/'],
+  ['CV', '/cv/'],
+]
+---
+
+<header>
+  <a href="/" class="name">
+    Bruno Silva
+  </a>
+  <nav aria-label="Main">
+    {pages.map(([name, href]) => (
+      <a href={href} aria-current={href === at ? 'page' : undefined}>
+        {name}
+      </a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px var(--gutter);
+  }
+  a {
+    padding: 8px 0;
+    text-decoration: none;
+  }
+  a:hover,
+  [aria-current] {
+    text-decoration: underline;
+  }
+  .name {
+    font-weight: 650;
+  }
+  nav {
+    display: flex;
+    gap: clamp(16px, 2vw, 30px);
+  }
+</style>

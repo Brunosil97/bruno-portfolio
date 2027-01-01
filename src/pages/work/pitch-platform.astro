@@ -1,0 +1,73 @@
+---
+import Project from '@/layouts/Project.astro'
+import Points from '@/components/Points.astro'
+import AgentRun from '@/components/demos/AgentRun.vue'
+---
+
+<Project
+  slug="pitch-platform"
+  name="AI pitch and proposal platform"
+  size="clamp(50px, 9.4vw, 172px)"
+  description="Bruno Silva led an AI pitch and proposal platform at Simmons & Simmons: long AI jobs that survive a failure, and facts the model can’t invent."
+  facts={[
+    ['For', 'Simmons & Simmons'],
+    ['My part', 'Led it, from requirements to working application'],
+    ['When', 'Since October 2026, now a proof of concept'],
+    ['Back end', 'Python, FastAPI, PostgreSQL'],
+    ['AI', 'Pydantic AI, Azure OpenAI, pgvector'],
+    ['Front end', 'Vue 3, TypeScript, WebSockets'],
+  ]}
+>
+  <Fragment slot="lead">
+    <p>
+      A tool that helps lawyers put pitches and proposals together. It came to me as a loose set of
+      requirements. I turned those into a first version, then took it from an AI-assisted prototype
+      to a working application.
+    </p>
+  </Fragment>
+
+  <section class="part">
+    <div class="prose">
+      <h2>When step four fails</h2>
+      <p>
+        AI jobs can run for a long time, and things go wrong halfway. I built a run engine that
+        saves each short step to PostgreSQL, so a job that fails carries on from the last good one.
+      </p>
+      <p>Run it, then resume it.</p>
+    </div>
+    <AgentRun client:visible />
+  </section>
+
+  <section class="part">
+    <h2>Facts come from records</h2>
+    <div class="prose">
+      <p>
+        Names, numbers and dates have to be right, so the model never supplies them. They’re read
+        from records, and the model writes the sentences that join them up.
+      </p>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>Underneath</h2>
+    <Points
+      items={[
+        [
+          'Agents',
+          'They run as their own stateless service and know nothing about the engine. Either one can be replaced.',
+        ],
+        ['Progress', 'Events stream to the page over WebSockets. Refresh it and nothing is lost.'],
+        ['Search', 'By meaning, with embeddings and pgvector. Keywords are the fallback.'],
+        [
+          'Testing',
+          'More than 400 automated tests. There’s also a made-up request that runs through the real models, and code scores each stage.',
+        ],
+        ['Decisions', 'More than 30 are written down, with the reasons.'],
+        [
+          'Not me',
+          'Colleagues in Cloud Engineering did much of the later release, Kubernetes, tracing and logging work.',
+        ],
+      ]}
+    />
+  </section>
+</Project>

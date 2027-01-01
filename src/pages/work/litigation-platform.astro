@@ -1,0 +1,70 @@
+---
+import Project from '@/layouts/Project.astro'
+import Points from '@/components/Points.astro'
+import SourcedAnswers from '@/components/demos/SourcedAnswers.vue'
+---
+
+<Project
+  slug="litigation-platform"
+  name="AI-supported litigation platform"
+  size="clamp(50px, 9.4vw, 172px)"
+  description="Bruno Silva’s full-stack work on an AI-supported litigation platform at Simmons & Simmons: Temporal workflows, two model providers and answers you can check."
+  facts={[
+    ['For', 'Simmons & Simmons'],
+    ['My part', 'Full-stack engineer, in a team'],
+    ['When', 'Since July 2026'],
+    ['Back end', 'Python, FastAPI, Temporal, PostgreSQL, Redis'],
+    ['Front end', 'Svelte 5, TypeScript'],
+    ['Runs on', 'Docker and Azure, with OpenTelemetry'],
+  ]}
+>
+  <Fragment slot="lead">
+    <p>
+      Litigation goes on for a long time, and mistakes matter. On this platform models read and
+      draft, rules work out the dates, and a lawyer makes every decision.
+    </p>
+    <p>The original architecture was the team’s. I joined to build features across the stack.</p>
+  </Fragment>
+
+  <section class="part">
+    <div class="prose">
+      <h2>Showing where an answer came from</h2>
+      <p>
+        Each answer opens the document it came from, with the passage highlighted, even when the
+        document is a scan.
+      </p>
+      <p>Pick an answer.</p>
+    </div>
+    <SourcedAnswers client:visible />
+  </section>
+
+  <section class="part">
+    <h2>Waiting for a person</h2>
+    <div class="prose">
+      <p>
+        Some of this work can’t finish until someone has looked at it. I built Temporal workflows in
+        Python that wait for that, survive a restart, stop cleanly and can be repeated safely. A
+        model can suggest something and code can check it, but nothing important takes effect until
+        a person confirms it.
+      </p>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>Choices about AI</h2>
+    <Points
+      items={[
+        [
+          'Where not to use it',
+          'In some places AI extraction replaced text matching that kept breaking. In others, a strict rule was better.',
+        ],
+        [
+          'Two providers',
+          'Claude and OpenAI sit behind one service, which deals with the differences between them.',
+        ],
+        ['Fixed answers', 'Models fill in a set structure, so code can check what comes back.'],
+        ['Decision records', 'I introduced them to the product and wrote the first set.'],
+      ]}
+    />
+  </section>
+</Project>

@@ -1,0 +1,40 @@
+---
+import { nextAfter } from '@/data/projects'
+interface Props {
+  slug: string
+}
+const next = nextAfter(Astro.props.slug)
+---
+
+<a
+  href={next.href}
+  style={`background: ${next.bg}; color: ${next.ink}; view-transition-name: panel-${next.slug}`}
+>
+  <span>Next</span>
+  <strong class="sign" style={`view-transition-name: title-${next.slug}`}>
+    {next.name}
+  </strong>
+</a>
+
+<style>
+  a {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 4px 40px;
+    align-items: baseline;
+    padding: 26px var(--gutter) 30px;
+    border-top: 1px solid;
+    text-decoration: none;
+    outline-offset: -6px;
+    view-transition-class: panel;
+  }
+  strong {
+    width: fit-content;
+    font-size: clamp(40px, 5.4vw, 92px);
+  }
+  @media (max-width: 860px) {
+    a {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
