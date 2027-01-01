@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets'
+import Project from '@/layouts/Project.astro'
+import Facts from '@/components/Facts.astro'
+import ElmForm from '@/components/demos/ElmForm.vue'
+import home from '@/assets/elm/elm-home-desktop.webp'
+import phone from '@/assets/elm/elm-home-mobile.webp'
+---
+
+<Project
+  slug="the-elm"
+  lead="A one-page site that turns visitors into enquiries, for an independent Fulham local."
+  description="A one-page website for The Elm in Fulham, with one enquiry form that changes to suit the booking. Built by Bruno Silva."
+  size="clamp(60px, 19vw, 320px)"
+  focus="#d9a441"
+>
+  <a slot="links" class="pill visit" href="https://elmfulham.com/">
+    Visit the site
+  </a>
+
+  <Image
+    class="wide"
+    src={home}
+    alt="Home page of The Elm website, with the bar behind the welcome"
+    widths={[800, 1440, 2400]}
+    sizes="100vw"
+    loading="eager"
+  />
+
+  <section class="band split oat">
+    <ElmForm client:visible>
+      <h2 class="h2">One form for every enquiry</h2>
+      <p class="text">
+        It changes to suit what’s being booked, then emails the pub directly. Try one.
+      </p>
+    </ElmForm>
+  </section>
+
+  <section class="band split christmas">
+    <div class="words">
+      <h2 class="h2">Christmas switches itself off</h2>
+      <p class="text">
+        The campaign, the festive logo and the default enquiry all go back to normal on a set date.
+        The site is static, so there’s nothing to maintain.
+      </p>
+      <Facts
+        line="#4f6a5a"
+        dim="#b9c9ba"
+        rows={[
+          ['Client', 'The Elm, Fulham'],
+          ['Built with', 'HTML, CSS and JavaScript, adapted from an existing theme'],
+          ['Enquiries', 'Web3Forms'],
+          ['Hosted on', 'Netlify'],
+        ]}
+      />
+    </div>
+    <div class="phone">
+      <Image src={phone} alt="The Elm website on a phone" widths={[340, 680]} sizes="340px" />
+    </div>
+  </section>
+</Project>
+
+<style>
+  .visit {
+    --pill-bg: #d9a441;
+    --pill-ink: #1d1503;
+  }
+  .wide {
+    width: 100%;
+    aspect-ratio: 16 / 8.4;
+    object-fit: cover;
+    object-position: top;
+  }
+  .oat {
+    align-items: center;
+    background: #f4ead4;
+    color: #1e3a2b;
+    --focus: #a8432a;
+  }
+  .oat :global(astro-island),
+  .oat :global(astro-slot) {
+    display: contents;
+  }
+  .christmas {
+    align-items: flex-start;
+    padding-bottom: 0;
+  }
+  .words {
+    flex: 1.2 1 420px;
+    padding-bottom: var(--band);
+  }
+  .words .text {
+    margin-bottom: 36px;
+  }
+  .phone {
+    flex: 1 1 320px;
+    display: flex;
+    justify-content: center;
+  }
+  .phone img {
+    width: min(340px, 86%);
+    height: 640px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 0 0 1px rgb(244 234 212 / 0.35);
+  }
+</style>

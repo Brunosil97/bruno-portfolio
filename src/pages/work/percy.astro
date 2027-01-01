@@ -1,0 +1,137 @@
+---
+import Project from '@/layouts/Project.astro'
+import Columns from '@/components/Columns.astro'
+import Facts from '@/components/Facts.astro'
+import Tag from '@/components/Tag.astro'
+import AnswerTable from '@/components/demos/AnswerTable.vue'
+---
+
+<Project
+  slug="percy"
+  lead="The AI assistant at Simmons & Simmons. I built the interface lawyers use to question many documents at once."
+  description="Bruno Silva’s work on Percy, the AI assistant at Simmons & Simmons: streaming answers that recover, live citations and many documents in one table."
+  size="clamp(80px, 26vw, 440px)"
+>
+  <Tag slot="links">Built in a team, mainly front end</Tag>
+
+  <section class="band lilac">
+    <div class="intro">
+      <h2 class="h2">Same questions, many documents, one table</h2>
+      <p class="text">
+        Released across the firm, and every answer shows where it came from. Press one to see.
+      </p>
+    </div>
+    <AnswerTable client:visible />
+    <p class="small note">
+      A general example, drawn from scratch with made-up content. It isn’t how the firm’s product
+      works inside.
+    </p>
+  </section>
+
+  <section class="band split coral">
+    <div class="words">
+      <h2 class="h2">Lose the connection, keep the answer</h2>
+      <p class="text">
+        Answers stream in word by word. If the connection drops, the chat reconnects and carries on.
+        People can also retry or cancel.
+      </p>
+    </div>
+    <div
+      class="chat"
+      role="img"
+      aria-label="Drawing of an answer that stops when the connection drops, then carries on"
+    >
+      <p>All three agreements can be ended early. The first needs three months’ notice,</p>
+      <div>
+        <i></i>Connection lost, then restored<i></i>
+      </div>
+      <p>and the other two need six.</p>
+    </div>
+  </section>
+
+  <section class="band white">
+    <h2 class="h2">Building an interface for AI</h2>
+    <Columns
+      items={[
+        ['Citations as they arrive', 'Sources appear while the answer is still being written.'],
+        ['A choice of models', 'A new chat input and model picker, released across the firm.'],
+        ['Careful rollout', 'Feature flags, telemetry, accessibility fixes and Playwright tests.'],
+        [
+          'Beyond the front end',
+          'API endpoints, retries with backoff, and document conversion with OCR.',
+        ],
+      ]}
+    />
+  </section>
+
+  <section class="band split lilac">
+    <div class="award">
+      <h2 class="h2">An assistant with a head start</h2>
+      <p class="text">
+        Percy won “Innovation in Automation and AI Tools” at the 2024 FT Innovative Lawyers Europe
+        Awards, before I worked on it.
+      </p>
+      <p class="text">Colleagues built its document search. I worked on the product around it.</p>
+    </div>
+    <Facts
+      line="#c9bff0"
+      dim="#54479a"
+      rows={[
+        ['My role', 'Mainly front end, in a team'],
+        ['When', 'January to July 2026'],
+        ['Built with', 'React, TypeScript, Fluent UI, Server-Sent Events, Python, FastAPI'],
+        ['Tested with', 'Vitest and Playwright'],
+      ]}
+    />
+  </section>
+</Project>
+
+<style>
+  .lilac {
+    background: #efeaff;
+    color: #1b0f52;
+    --focus: #b8321a;
+  }
+  .white {
+    background: #fff;
+    color: #1b0f52;
+  }
+  .coral {
+    align-items: center;
+    background: #ffb3a1;
+    color: #3a0f06;
+  }
+  .note {
+    margin-top: 24px;
+  }
+  .words {
+    flex: 1 1 380px;
+  }
+  .chat {
+    flex: 1.2 1 440px;
+    min-width: 0;
+    padding: clamp(24px, 3vw, 40px);
+    border-radius: 20px;
+    background: #fff;
+    font-size: clamp(20px, 2vw, 26px);
+    line-height: 1.4;
+  }
+  .chat div {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 18px 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .chat i {
+    flex: 1;
+    border-top: 3px solid #c2371a;
+  }
+  .chat i:first-child {
+    border-top-style: dashed;
+  }
+  .award {
+    flex: 2 1 440px;
+  }
+</style>

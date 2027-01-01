@@ -1,0 +1,189 @@
+---
+import Project from '@/layouts/Project.astro'
+import Facts from '@/components/Facts.astro'
+---
+
+<Project
+  slug="heiko-education"
+  lead="A journal that gives a CBD brand room to explain itself."
+  description="A journal for the CBD brand Heiko, where every article names its author and medical reviewer. Built by Bruno Silva."
+  size="clamp(52px, 11.6vw, 196px)"
+  focus="#a8324a"
+>
+  <a slot="links" class="pill visit" href="https://heikoeducation.com/journals">
+    Read the journal
+  </a>
+
+  <div class="sheet" role="img" aria-label="Drawing of an article page on desktop and phone">
+    <div class="page">
+      <strong>A long read, with names on it</strong>
+      <div class="names">
+        <p>
+          <span>Written by</span>
+          <b>The author</b>
+        </p>
+        <p>
+          <span>Medically reviewed by</span>
+          <b>A named reviewer</b>
+        </p>
+      </div>
+      <div class="body">
+        <div>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i class="end"></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i class="end"></i>
+        </div>
+        <div class="aside"></div>
+      </div>
+    </div>
+    <div class="mini">
+      <strong>A long read, with names on it</strong>
+      <div class="names">
+        <p>
+          <span>Medically reviewed by</span>
+          <b>A named reviewer</b>
+        </p>
+      </div>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i class="end"></i>
+    </div>
+  </div>
+
+  <section class="band split white">
+    <div class="words">
+      <h2 class="h2">Health writing should say who checked it</h2>
+      <p class="text">
+        The journal sits beside the Heiko CBD shop. Each long-form article shows who wrote it and
+        who reviewed it medically.
+      </p>
+      <h3 class="h3">Made for reading</h3>
+      <p>Phone and desktop have separate layouts, and every article has its own page.</p>
+      <h3 class="h3">Connected to the shop</h3>
+      <p>Visitors can move between the journal, the shop and its social channels.</p>
+    </div>
+    <Facts
+      line="#e6cfcb"
+      dim="#7a4a45"
+      rows={[
+        ['Client', 'Heiko, a UK CBD brand'],
+        ['Built with', 'Vue 3, Vuetify 3, Vue Router, Vite'],
+        ['Hosted on', 'Netlify'],
+      ]}
+    />
+  </section>
+</Project>
+
+<style>
+  .visit {
+    --pill-bg: #3a1210;
+    --pill-ink: #f6c9c2;
+  }
+  .sheet {
+    display: flex;
+    gap: clamp(20px, 3vw, 48px);
+    align-items: flex-start;
+    justify-content: center;
+    height: clamp(480px, 46vw, 680px);
+    padding: 0 clamp(20px, 5vw, 72px);
+    overflow: hidden;
+  }
+  .page,
+  .mini {
+    background: #fff;
+  }
+  .page {
+    flex: 1 1 0;
+    max-width: 900px;
+    height: 800px;
+    padding: clamp(28px, 4vw, 56px);
+    border-radius: 16px 16px 0 0;
+  }
+  .mini {
+    flex: 0 0 280px;
+    height: 700px;
+    margin-top: 80px;
+    padding: 32px 24px;
+    border-radius: 26px 26px 0 0;
+  }
+  .sheet strong {
+    display: block;
+    max-width: 15ch;
+    font-size: clamp(30px, 4vw, 54px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+  }
+  .mini strong {
+    font-size: 27px;
+  }
+  .names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 40px;
+    margin: 28px 0 32px;
+    padding: 16px 0;
+    border-top: 2px solid;
+    border-bottom: 1px solid #dcbab4;
+  }
+  .mini .names {
+    margin: 18px 0;
+    padding: 12px 0;
+  }
+  .names span {
+    display: block;
+    font-size: 15px;
+    color: #7a4a45;
+  }
+  .body {
+    display: flex;
+    gap: 40px;
+  }
+  .body > div {
+    flex: 1.6;
+  }
+  .body > .aside {
+    flex: 1;
+    min-height: 220px;
+    border-radius: 8px;
+    background: #f6c9c2;
+  }
+  i {
+    display: block;
+    height: 12px;
+    margin-bottom: 14px;
+    border-radius: 3px;
+    background: #e6d3cf;
+  }
+  i.end {
+    width: 62%;
+    margin-bottom: 40px;
+  }
+  .white {
+    background: #fff;
+  }
+  .words {
+    flex: 2 1 440px;
+  }
+  .words .text {
+    margin-bottom: 36px;
+  }
+  .words .h3 {
+    margin-bottom: 10px;
+  }
+  .words p + .h3 {
+    margin-top: 24px;
+  }
+  @media (max-width: 760px) {
+    .mini,
+    .body > .aside {
+      display: none;
+    }
+  }
+</style>

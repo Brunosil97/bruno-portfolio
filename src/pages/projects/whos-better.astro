@@ -1,0 +1,222 @@
+---
+import { Image } from 'astro:assets'
+import Project from '@/layouts/Project.astro'
+import Facts from '@/components/Facts.astro'
+import home from '@/assets/rivals/home.png'
+import rankings from '@/assets/rivals/rankings.png'
+import matches from '@/assets/rivals/matches.png'
+
+const measures = [
+  { name: 'Win rate', bg: '#0b4f8f', ink: '#ffffff' },
+  { name: 'KDA', bg: '#45a6ff', ink: '#06121f' },
+  { name: 'MVPs', bg: '#f5b82e', ink: '#1d1503' },
+  { name: 'SVPs', bg: '#ff5a36', ink: '#1a0702' },
+  { name: 'Rank', bg: '#101318', ink: '#ffffff' },
+]
+const players = [
+  { name: 'Hydroxiate', points: [4, 3, 3, 3, 3] },
+  { name: 'R0bb777', points: [1, 2, 4, 4, 3] },
+  { name: 'Malleyy', points: [3, 4, 2, 2, 3] },
+  { name: 'ThunderShogun', points: [2, 1, 1, 1, 4] },
+].map((p) => ({ ...p, total: p.points.reduce((a, b) => a + b, 0) }))
+const most = Math.max(...players.map((p) => p.total))
+---
+
+<Project
+  slug="whos-better"
+  lead="Four friends, one game and an argument that needed real data."
+  description="A Marvel Rivals leaderboard by Bruno Silva that ranks four friends on five measures, using real match data."
+  size="clamp(60px, 14.6vw, 248px)"
+  focus="#45a6ff"
+>
+  <Fragment slot="links">
+    <a class="pill solid" href="https://brunosil97.github.io/whos-better-at-rivals/">
+      Open the live app
+    </a>
+    <a class="pill line" href="https://github.com/Brunosil97/whos-better-at-rivals">
+      Read the code
+    </a>
+  </Fragment>
+
+  <div class="frame">
+    <Image
+      src={home}
+      alt="The leaderboard, with player cards ranked by points and a panel of stat leaders"
+      widths={[700, 1300, 1912]}
+      sizes="90vw"
+      loading="eager"
+    />
+  </div>
+
+  <section class="band white">
+    <div class="split">
+      <div class="words">
+        <h2 class="h2">Everyone had a stat that proved they were best</h2>
+        <p class="text">
+          Win rate favours one player and kills favour another. So the app ranks everyone on five
+          measures, gives points for each placing and adds them up.
+        </p>
+        <p class="text">
+          Match data comes from the Marvel Rivals API. It’s stored in the browser for 12 hours, so
+          the board loads fast and stays inside the API’s limits.
+        </p>
+      </div>
+      <Facts
+        rows={[
+          ['My part', 'Design, build and launch'],
+          ['Built with', 'Vue 3, TypeScript, Pinia, Vuetify'],
+          ['Data', 'Marvel Rivals API, IndexedDB'],
+        ]}
+      />
+    </div>
+
+    <h2 class="h2 score">Two points settled it</h2>
+    <ul class="key" aria-hidden="true">
+      {measures.map((m) => (
+        <li>
+          <i style={`background: ${m.bg}`} />
+          {m.name}
+        </li>
+      ))}
+    </ul>
+    <ol>
+      {players.map((p) => (
+        <li>
+          <strong>{p.name}</strong>
+          <div
+            class="bar"
+            role="img"
+            aria-label={p.points.map((v, i) => `${measures[i].name} ${v}`).join(', ')}
+            style={`width: ${(p.total / most) * 100}%`}
+          >
+            {p.points.map((v, i) => (
+              <span
+                style={`flex: ${v} 1 0; background: ${measures[i].bg}; color: ${measures[i].ink}`}
+              >
+                {v}
+              </span>
+            ))}
+          </div>
+          <b>{p.total}</b>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="band">
+    <h2 class="h2">Then it goes deeper</h2>
+    <div class="shots">
+      <figure>
+        <Image
+          src={rankings}
+          alt="Four player cards with win rate, kills, assists and points"
+          widths={[600, 1249]}
+          sizes="(max-width: 900px) 92vw, 46vw"
+        />
+        <figcaption>Each card shows where a player’s points came from.</figcaption>
+      </figure>
+      <figure>
+        <Image
+          src={matches}
+          alt="Lists of recent matches, wins in green and losses in red"
+          widths={[600, 1270]}
+          sizes="(max-width: 900px) 92vw, 46vw"
+        />
+        <figcaption>Recent form, side by side, for when the overall score isn’t enough.</figcaption>
+      </figure>
+    </div>
+  </section>
+</Project>
+
+<style>
+  .solid {
+    --pill-bg: #45a6ff;
+    --pill-ink: #06121f;
+  }
+  .line {
+    --pill-line: #fff;
+  }
+  .frame {
+    padding: clamp(20px, 5vw, 72px) max(var(--gutter), 5vw) 0;
+    background: #45a6ff;
+  }
+  .frame img {
+    width: 100%;
+    border-radius: 14px 14px 0 0;
+  }
+  .white {
+    background: #fff;
+    color: #141414;
+  }
+  .words {
+    flex: 2 1 440px;
+  }
+  .score {
+    margin: var(--band) 0 12px;
+  }
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-bottom: 28px;
+    font-size: 16px;
+  }
+  .key li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .key i {
+    width: 16px;
+    height: 16px;
+  }
+  ol {
+    display: grid;
+    gap: 14px;
+  }
+  ol li {
+    display: grid;
+    grid-template-columns: 150px 1fr 48px;
+    gap: 4px 24px;
+    align-items: center;
+  }
+  .bar {
+    display: flex;
+    height: 56px;
+  }
+  .bar span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  ol b {
+    font-size: 28px;
+    letter-spacing: -0.03em;
+  }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 32px;
+  }
+  .shots img {
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 12px;
+  }
+  figcaption {
+    padding-top: 14px;
+  }
+  @media (max-width: 760px) {
+    ol li {
+      grid-template-columns: 1fr 40px;
+      gap: 4px 14px;
+    }
+    ol strong {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

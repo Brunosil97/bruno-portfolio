@@ -1,0 +1,240 @@
+---
+import Project from '@/layouts/Project.astro'
+import Columns from '@/components/Columns.astro'
+import Facts from '@/components/Facts.astro'
+import Tag from '@/components/Tag.astro'
+import AgentRun from '@/components/demos/AgentRun.vue'
+---
+
+<Project
+  slug="pitch-platform"
+  lead="An AI product led from loose requirements to a working application, with people in control throughout."
+  description="Bruno Silva led an AI pitch and proposal platform at Simmons & Simmons: AI jobs that survive failure, and facts the model can’t invent."
+  size="clamp(46px, 9.6vw, 164px)"
+  focus="#b8321a"
+>
+  <Fragment slot="links">
+    <Tag>Led end to end</Tag>
+    <Tag>Proof of concept</Tag>
+  </Fragment>
+
+  <section class="band dark">
+    <div class="intro">
+      <h2 class="h2">Long AI jobs that pick up where they stopped</h2>
+      <p class="text">
+        I built a run engine that saves every short step to PostgreSQL. Run this one, then resume it
+        when it fails.
+      </p>
+    </div>
+    <AgentRun client:visible />
+    <p class="small note">
+      A general example, drawn from scratch with made-up content. It isn’t how the firm’s product
+      works inside.
+    </p>
+  </section>
+
+  <section class="band split white">
+    <div class="words">
+      <h2 class="h2">Facts come from records. AI writes the words around them.</h2>
+      <p class="text">
+        The model never supplies the important facts, so it can’t invent them. It only writes the
+        prose that joins them up.
+      </p>
+      <p class="key">
+        <span>
+          <i></i>From records
+        </span>
+        <span>
+          <i class="ai"></i>Written by AI
+        </span>
+      </p>
+    </div>
+    <div
+      class="sheet"
+      role="img"
+      aria-label="Drawing of a page. Three facts come from records. The heading and summary around them are written by AI."
+    >
+      <div class="ai head">A heading, written by AI</div>
+      <div class="facts">
+        <div>Fact</div>
+        <div>Fact</div>
+        <div>Fact</div>
+      </div>
+      <div class="ai">A short summary that joins the facts together.</div>
+    </div>
+  </section>
+
+  <section class="band pale">
+    <h2 class="h2">The engineering behind the AI</h2>
+    <Columns
+      items={[
+        [
+          'Agents that can be moved',
+          'They run as a stateless service and don’t depend on the engine, so either can be replaced.',
+        ],
+        ['Live progress', 'Agent events stream over WebSockets, and a refresh loses nothing.'],
+        ['Search by meaning', 'Embeddings and pgvector, with keywords as a fallback.'],
+        [
+          'AI tested like software',
+          'A made-up request runs through real models, and code scores each stage.',
+        ],
+      ]}
+    />
+  </section>
+
+  <section class="band dark">
+    <h2 class="h2">Every layer of the stack</h2>
+    <div class="stack">
+      <div>
+        <h3>Interface</h3>
+        <p>Vue 3, TypeScript, WebSockets</p>
+      </div>
+      <div>
+        <h3>Backend</h3>
+        <p>Python, FastAPI, PostgreSQL</p>
+      </div>
+      <div>
+        <h3>AI</h3>
+        <p>Pydantic AI, Azure OpenAI, pgvector</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band split white">
+    <div class="result">
+      <p class="big">More than 30 decision records and 400 automated tests.</p>
+      <p class="text">
+        I turned loose requirements into a first version, then took it from an AI-assisted prototype
+        to a working application.
+      </p>
+      <p class="text">
+        Cloud Engineering colleagues did much of the later release, Kubernetes, tracing and logging
+        work.
+      </p>
+    </div>
+    <Facts
+      rows={[
+        ['My role', 'Led it end to end'],
+        ['When', 'From October 2026'],
+        ['Status', 'Proof of concept'],
+        ['Runs on', 'Docker and Azure'],
+      ]}
+    />
+  </section>
+</Project>
+
+<style>
+  .dark {
+    background: #171c02;
+    color: #f3f8d8;
+    --focus: #ff5a36;
+  }
+  .white {
+    background: #fff;
+  }
+  .pale {
+    background: #eef6c0;
+  }
+  .note {
+    margin-top: 24px;
+    color: #c3cb98;
+  }
+  .split {
+    align-items: center;
+  }
+  .words {
+    flex: 1 1 380px;
+  }
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin-top: 24px;
+    font-weight: 600;
+  }
+  .key span {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .key i {
+    width: 20px;
+    height: 20px;
+    background: #171c02;
+  }
+  .sheet {
+    flex: 1.2 1 440px;
+    min-width: 0;
+    display: grid;
+    gap: 14px;
+    padding: clamp(18px, 2.4vw, 32px);
+    border: 2px solid;
+  }
+  .ai,
+  .key i.ai {
+    background: #d3ec4b;
+  }
+  .sheet .ai {
+    padding: 18px 20px;
+  }
+  .sheet .head {
+    font-size: clamp(20px, 2.1vw, 28px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .facts div {
+    min-height: 130px;
+    padding: 16px;
+    background: #171c02;
+    color: #f3f8d8;
+    font-size: clamp(17px, 1.6vw, 22px);
+    font-weight: 700;
+  }
+  .stack {
+    display: flex;
+    gap: 20px;
+  }
+  .stack div {
+    flex: 1 1 0;
+    padding: 24px;
+    border-radius: 16px;
+    background: #3a4216;
+  }
+  .stack div:nth-child(1) {
+    background: #d3ec4b;
+    color: #171c02;
+  }
+  .stack div:nth-child(2) {
+    background: #f3f8d8;
+    color: #171c02;
+  }
+  .stack h3 {
+    margin-bottom: 6px;
+    font-size: 26px;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+  .stack p {
+    line-height: 1.4;
+  }
+  .result {
+    flex: 2 1 440px;
+  }
+  .big {
+    max-width: 20ch;
+    margin-bottom: 36px;
+  }
+  @media (max-width: 760px) {
+    .stack {
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+</style>

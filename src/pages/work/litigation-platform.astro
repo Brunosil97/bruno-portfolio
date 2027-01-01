@@ -1,0 +1,188 @@
+---
+import Project from '@/layouts/Project.astro'
+import Columns from '@/components/Columns.astro'
+import Facts from '@/components/Facts.astro'
+import Tag from '@/components/Tag.astro'
+import SourcedAnswers from '@/components/demos/SourcedAnswers.vue'
+---
+
+<Project
+  slug="litigation-platform"
+  lead="AI inside long-running legal work, where lawyers have the final say."
+  description="Bruno Silva’s full-stack work on an AI-supported litigation platform at Simmons & Simmons: Temporal workflows, two model providers and answers you can check."
+  size="clamp(44px, 9.6vw, 164px)"
+>
+  <Tag slot="links">Built in a team, full stack</Tag>
+
+  <section class="band yellow">
+    <p class="three">
+      <span>AI reads and drafts.</span>
+      <span>Rules set the dates.</span>
+      <span>Lawyers decide.</span>
+    </p>
+  </section>
+
+  <section class="band mint">
+    <div class="intro">
+      <h2 class="h2">Every answer opens its source</h2>
+      <p class="text">
+        Citations open the document and highlight the passage, even in a scan. Choose an answer to
+        see where it came from.
+      </p>
+    </div>
+    <SourcedAnswers client:visible />
+    <p class="small note">
+      A general example, drawn from scratch with made-up content. It isn’t how the firm’s product
+      works inside.
+    </p>
+  </section>
+
+  <section class="band dark">
+    <h2 class="h2">Workflows that wait for a person</h2>
+    <p class="text">
+      I built Temporal workflows in Python that run for a long time, stop cleanly and are safe to
+      repeat. Nothing important takes effect on a model’s word alone.
+    </p>
+    <ol>
+      <li>A model suggests</li>
+      <li>Code checks it</li>
+      <li class="person">A person confirms</li>
+      <li>The work carries on</li>
+    </ol>
+  </section>
+
+  <section class="band white">
+    <h2 class="h2">The AI choices that mattered</h2>
+    <Columns
+      min={340}
+      items={[
+        [
+          'Knowing when not to use a model',
+          'AI extraction replaced fragile text matching in some places. Strict rules did in others.',
+        ],
+        [
+          'Two model providers, one service',
+          'Claude and OpenAI sit behind a single layer that handles their differences.',
+        ],
+        [
+          'Answers in a fixed shape',
+          'Models fill in a set structure, so code can check what comes back.',
+        ],
+      ]}
+    />
+  </section>
+
+  <section class="band split mint">
+    <div class="words">
+      <h2 class="h2">Decisions, written down</h2>
+      <p class="text">
+        I introduced architecture decision records to the product and wrote the first set, so the
+        team can see why something was built the way it was.
+      </p>
+      <p class="text">The original architecture was the team’s work.</p>
+    </div>
+    <Facts
+      line="#b5d3c6"
+      dim="#3d615b"
+      rows={[
+        ['My role', 'Full-stack engineer in a team'],
+        ['When', 'From July 2026'],
+        ['Built with', 'Python, FastAPI, Temporal, PostgreSQL, Svelte 5, TypeScript'],
+        ['Also uses', 'Redis, OpenTelemetry, Docker, Azure'],
+      ]}
+    />
+  </section>
+</Project>
+
+<style>
+  .yellow {
+    background: #ffd166;
+    color: #06302d;
+  }
+  .mint {
+    background: #e2f6ec;
+    color: #06302d;
+    --focus: #b8321a;
+  }
+  .white {
+    background: #fff;
+    color: #06302d;
+  }
+  .dark {
+    background: #06302d;
+    color: #e2f6ec;
+  }
+  .three {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(38px, 7.4vw, 128px);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    font-weight: 800;
+  }
+  .three span:nth-child(2) {
+    margin-left: 7%;
+  }
+  .three span:nth-child(3) {
+    margin-left: 14%;
+  }
+  .note {
+    margin-top: 24px;
+  }
+  .dark > .h2 {
+    margin-bottom: 20px;
+  }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    margin-top: var(--gap-head);
+  }
+  li {
+    position: relative;
+    min-height: 130px;
+    padding: 24px 18px;
+    border-radius: 14px;
+    background: #0b4f4a;
+    font-size: clamp(18px, 1.6vw, 23px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  li + li::before {
+    content: '';
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    width: 28px;
+    height: 3px;
+    background: #e2f6ec;
+  }
+  .person {
+    background: #ffd166;
+    color: #06302d;
+  }
+  .words {
+    flex: 2 1 440px;
+  }
+  @media (max-width: 760px) {
+    .three span:nth-child(n) {
+      margin-left: 0;
+      padding-bottom: 12px;
+    }
+    ol {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    li {
+      min-height: 0;
+    }
+    li + li::before {
+      right: auto;
+      left: 50%;
+      top: -20px;
+      width: 3px;
+      height: 20px;
+    }
+  }
+</style>

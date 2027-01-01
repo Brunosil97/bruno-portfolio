@@ -1,0 +1,40 @@
+---
+interface Props {
+  rows: [name: string, value: string][]
+  line?: string
+  dim?: string
+}
+const { rows, line = '#cfcfcf', dim = '#5c5c5c' } = Astro.props
+---
+
+<dl style={`--line: ${line}; --dim: ${dim}`}>
+  {rows.map(([name, value]) => (
+    <div>
+      <dt>{name}</dt>
+      <dd>{value}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  dl {
+    flex: 1 1 280px;
+    align-self: flex-start;
+    border-bottom: 1px solid var(--line);
+  }
+  div {
+    border-top: 1px solid var(--line);
+    padding: 14px 0;
+  }
+  div:first-child {
+    border-top: 2px solid currentColor;
+  }
+  dt {
+    color: var(--dim);
+  }
+  dd {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.3;
+  }
+</style>

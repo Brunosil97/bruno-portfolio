@@ -1,0 +1,240 @@
+---
+import Project from '@/layouts/Project.astro'
+import Facts from '@/components/Facts.astro'
+---
+
+<Project
+  slug="drinks-data"
+  lead="The data engineering behind pubmates: what a pub serves, at what price and in what size."
+  description="How Bruno Silva turned many messy sources into one clean drinks catalogue for pubmates, and made matching 37 times faster."
+  size="clamp(56px, 15.6vw, 260px)"
+>
+  <a slot="links" class="pill back" href="/projects/pubmates/">
+    Back to pubmates
+  </a>
+
+  <section class="band pink">
+    <h2 class="h2">Every source names drinks its own way</h2>
+    <div class="flow">
+      <ul>
+        <li>GUINNESS DRGHT PT</li>
+        <li>Guinness 568ml</li>
+        <li>Pint of Guinness</li>
+        <li>Guinness (draught)</li>
+      </ul>
+      <svg viewBox="0 0 200 320" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d="M0 34C110 34 90 160 200 160M0 118C110 118 90 160 200 160M0 202C110 202 90 160 200 160M0 286C110 286 90 160 200 160"
+          fill="none"
+          stroke="#5a1230"
+          stroke-width="4"
+          vector-effect="non-scaling-stroke"
+        ></path>
+      </svg>
+      <div class="out">
+        <strong>Guinness</strong>Draught, 568 ml
+      </div>
+    </div>
+    <p class="small note">Example names, written to show the idea.</p>
+  </section>
+
+  <section class="band white split">
+    <div class="words">
+      <h2 class="h2">Exact rules first, people last</h2>
+      <p class="text">
+        Drinks go down a six-step ladder, and each step has its own confidence. Anything uncertain
+        goes to a person to review.
+      </p>
+    </div>
+    <ol>
+      <li>A known product ID</li>
+      <li>Six steps, down to fuzzy matching</li>
+      <li>A person reviews the rest</li>
+    </ol>
+  </section>
+
+  <section class="band orange">
+    <h2 class="h2">Matching got 37 times faster</h2>
+    <div class="race">
+      <p>Before: about 7 minutes</p>
+      <i style="width: 100%"></i>
+      <p>After: 11 seconds</p>
+      <i style="width: 2.7%"></i>
+    </div>
+    <p class="text">
+      The catalogue index used to be rebuilt over and over. Now it’s built once per run.
+    </p>
+  </section>
+
+  <section class="band pink split">
+    <div class="result">
+      <p class="big">99.4% of drinks matched to the catalogue, across about 2,800 venues.</p>
+      <h3 class="h3">Mistakes can be undone</h3>
+      <p>
+        Original data is never overwritten. An early rule doubled the price of 8,719 spirits and
+        wines. Every row was put right from the originals.
+      </p>
+      <h3 class="h3">New sources are small</h3>
+      <p>Each one is an adapter. Adding it doesn’t touch the engine.</p>
+    </div>
+    <Facts
+      line="#dfb3b3"
+      dim="#6b3a48"
+      rows={[
+        ['Built with', 'TypeScript, Node.js, Supabase Postgres, Zod'],
+        ['Tested with', 'Vitest'],
+        ['Measured', 'Audit in September 2026'],
+      ]}
+    />
+  </section>
+</Project>
+
+<style>
+  .back {
+    --pill-bg: #ffe3da;
+    --pill-ink: #5a1230;
+  }
+  .pink {
+    background: #ffe3da;
+    color: #2a0614;
+  }
+  .white {
+    background: #fff;
+    color: #2a0614;
+  }
+  .orange {
+    background: #ff5a36;
+    color: #1a0702;
+  }
+  .flow {
+    display: flex;
+  }
+  .flow ul {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 320px;
+  }
+  .flow li {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-radius: 10px;
+    background: #fff;
+    font-size: clamp(17px, 1.7vw, 22px);
+    font-weight: 600;
+  }
+  .flow svg {
+    flex: 0 0 14%;
+    height: 320px;
+  }
+  .out {
+    flex: 1 1 0;
+    align-self: center;
+    padding: 36px 32px;
+    border-radius: 16px;
+    background: #5a1230;
+    color: #ffe3da;
+    font-size: 20px;
+  }
+  .out strong {
+    display: block;
+    margin-bottom: 14px;
+    font-size: clamp(34px, 4vw, 60px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .note {
+    margin-top: 24px;
+  }
+  .words {
+    flex: 1 1 380px;
+  }
+  ol {
+    flex: 1.2 1 420px;
+    display: grid;
+    gap: 8px;
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  ol li {
+    padding: 24px;
+    border-radius: 12px;
+    background: #5a1230;
+    color: #ffe3da;
+  }
+  ol li:nth-child(2) {
+    margin-left: 8%;
+    background: #9e3f62;
+    color: #fff;
+  }
+  ol li:nth-child(3) {
+    margin-left: 16%;
+    background: #f3b8c4;
+    color: inherit;
+  }
+  .race {
+    margin-bottom: 28px;
+  }
+  .race p {
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .race i {
+    display: block;
+    height: 72px;
+    background: #1a0702;
+    transform-origin: left;
+  }
+  .race i + p {
+    margin-top: 20px;
+  }
+  .result {
+    flex: 2 1 440px;
+  }
+  .result .big {
+    max-width: 20ch;
+    margin-bottom: 36px;
+  }
+  .result .h3 {
+    margin-bottom: 10px;
+  }
+  .result p:not(.big) {
+    max-width: 54ch;
+  }
+  .result p + .h3:not(:nth-child(2)) {
+    margin-top: 24px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .race i {
+        animation: grow linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 45%;
+      }
+      @keyframes grow {
+        from {
+          transform: scaleX(0);
+        }
+      }
+    }
+  }
+  @media (max-width: 760px) {
+    .flow {
+      flex-direction: column;
+      gap: 14px;
+    }
+    .flow ul {
+      flex: none;
+    }
+    .flow svg {
+      display: none;
+    }
+    .out {
+      align-self: stretch;
+    }
+  }
+</style>

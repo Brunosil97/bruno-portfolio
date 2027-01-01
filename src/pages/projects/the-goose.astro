@@ -1,0 +1,156 @@
+---
+import { Image } from 'astro:assets'
+import Project from '@/layouts/Project.astro'
+import Facts from '@/components/Facts.astro'
+import GooseCalendar from '@/components/demos/GooseCalendar.vue'
+import home from '@/assets/goose/goose-home-desktop.webp'
+import whatsOn from '@/assets/goose/goose-whats-on-desktop.webp'
+import gallery from '@/assets/goose/goose-gallery-desktop.webp'
+import homePhone from '@/assets/goose/goose-home-mobile.webp'
+import menusPhone from '@/assets/goose/goose-menus-mobile.webp'
+---
+
+<Project
+  slug="the-goose"
+  lead="A busy Fulham pub’s whole calendar, on a site that tidies up after itself."
+  description="A website for The Goose in Fulham, where past events remove themselves. Designed and built by Bruno Silva."
+  size="clamp(56px, 16.4vw, 276px)"
+  focus="#f0c987"
+>
+  <a slot="links" class="pill visit" href="https://www.goose-fulham.com/">
+    Visit the site
+  </a>
+
+  <div class="frame">
+    <Image
+      src={home}
+      alt="Home page of The Goose website"
+      widths={[700, 1300, 2000]}
+      sizes="90vw"
+      loading="eager"
+    />
+  </div>
+
+  <section class="band cream">
+    <div class="intro">
+      <h2 class="h2">Past events remove themselves</h2>
+      <p class="text">
+        Line-ups, fixtures and seasonal pages drop off after their date, with no redeploy. Pick a
+        month to see it happen.
+      </p>
+    </div>
+    <GooseCalendar client:visible />
+    <p class="small note">Illustration. These are real campaigns, with simplified dates.</p>
+  </section>
+
+  <section class="band shots">
+    <figure>
+      <Image
+        src={whatsOn}
+        alt="What’s on page with filters for music, sport and food"
+        widths={[600, 1000, 1400]}
+        sizes="(max-width: 900px) 92vw, 46vw"
+      />
+      <figcaption>Visitors can filter what’s on by music, sport, food and more.</figcaption>
+    </figure>
+    <figure>
+      <Image
+        src={gallery}
+        alt="Gallery page with photos from a Halloween party"
+        widths={[600, 1000, 1400]}
+        sizes="(max-width: 900px) 92vw, 46vw"
+      />
+      <figcaption>One command turns a folder of event photos into a fast gallery.</figcaption>
+    </figure>
+  </section>
+
+  <section class="band split white">
+    <div class="phones">
+      <Image src={homePhone} alt="Home page on a phone" widths={[330, 660]} sizes="320px" />
+      <Image src={menusPhone} alt="Menu page on a phone" widths={[330, 660]} sizes="320px" />
+    </div>
+    <div class="words">
+      <h2 class="h2">Booking is one tap away</h2>
+      <p class="text">
+        Every page leads to the right booking, from lunch to private hire. Structured data tells
+        search engines about the venue and its seasonal events.
+      </p>
+      <Facts
+        rows={[
+          ['Client', 'The Goose, Fulham'],
+          ['Built with', 'Next.js, React, TypeScript, Tailwind CSS, Motion'],
+          ['Connected to', 'DesignMyNight bookings'],
+          ['Hosted on', 'Netlify'],
+        ]}
+      />
+    </div>
+  </section>
+</Project>
+
+<style>
+  .visit {
+    --pill-bg: #f0c987;
+    --pill-ink: #1d1503;
+  }
+  .frame {
+    padding: clamp(20px, 5vw, 72px) max(var(--gutter), 5vw) 0;
+    background: #f0c987;
+  }
+  .frame img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 14px 14px 0 0;
+  }
+  .cream {
+    background: #fff6e6;
+    color: #10222f;
+    --focus: #b3541e;
+  }
+  .note {
+    margin-top: 20px;
+  }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 32px;
+  }
+  .shots img {
+    width: 100%;
+    border-radius: 12px;
+  }
+  figcaption {
+    padding-top: 14px;
+  }
+  .white {
+    align-items: flex-start;
+    padding-bottom: 0;
+    background: #fff;
+    color: #10222f;
+  }
+  .phones {
+    flex: 1.2 1 420px;
+    min-width: 0;
+    display: flex;
+    gap: clamp(12px, 2vw, 28px);
+    height: clamp(380px, 44vw, 680px);
+    overflow: hidden;
+  }
+  .phones img {
+    flex: 1 1 0;
+    min-width: 0;
+    align-self: flex-start;
+    border-radius: 24px;
+  }
+  .phones img + img {
+    margin-top: 72px;
+  }
+  .words {
+    flex: 1 1 380px;
+    padding-bottom: var(--band);
+  }
+  .words .text {
+    margin-bottom: 36px;
+  }
+</style>
