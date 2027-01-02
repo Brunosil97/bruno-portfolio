@@ -1,0 +1,65 @@
+import type { Commits } from '../../src/data/commits'
+
+/**
+ * Weekly commit counts for the chart on the home page.
+ *
+ * Needs two environment variables in Netlify:
+ * - GITHUB_TOKEN: a fine-grained token with read-only "Metadata" access. It can't read code.
+ * - GITHUB_REPOS: which repositories make up each project, as JSON: {"slug": ["repo", "repo"]}
+ *
+ * Without them, or if GitHub fails, the page keeps the numbers it was built with.
+ */
+const owner = 'Brunosil97'
+
+async function weekly(repo: string, token: string): Promise<number[]> {
+  // GitHub answers 202 while it works the numbers out, so ask again shortly after
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/stats/participation`, {
+      headers: {
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${token}`,
+        'User-Agent': 'portfolio',
+      },
+      signal: AbortSignal.timeout(4000),
+    })
+    if (res.status === 200) {
+      const data = (await res.json()) as { owner?: number[] }
+      if (data.owner?.length === 52) return data.owner
+      throw new Error('Unexpected answer from GitHub')
+    }
+    if (res.status !== 202) throw new Error(`GitHub answered ${res.status}`)
+    await new Promise((resolve) => setTimeout(resolve, 1200))
+  }
+  throw new Error('GitHub is still counting')
+}
+
+export default async () => {
+  const { GITHUB_TOKEN: token, GITHUB_REPOS: repos } = process.env
+  if (!token || !repos) return new Response(null, { status: 204 })
+
+  try {
+    const projects = Object.entries(JSON.parse(repos) as Record<string, string[]>)
+    const weeks = await Promise.all(
+      projects.map(async ([slug, names]) => {
+        const counts = await Promise.all(names.map((name) => weekly(name, token)))
+        return [slug, counts[0]!.map((_, i) => counts.reduce((sum, c) => sum + c[i]!, 0))]
+      }),
+    )
+    const body: Commits = {
+      until: new Date().toISOString().slice(0, 10),
+      weeks: Object.fromEntries(weeks),
+    }
+    return Response.json(body, {
+      headers: {
+        'Cache-Control': 'public, max-age=0, must-revalidate',
+        'Netlify-CDN-Cache-Control':
+          'public, durable, max-age=21600, stale-while-revalidate=604800',
+      },
+    })
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : 'Could not read GitHub')
+    return new Response(null, { status: 503 })
+  }
+}
+
+export const config = { path: '/api/commits' }

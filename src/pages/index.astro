@@ -5,7 +5,9 @@ import PageHeader from '@/components/PageHeader.astro'
 import Footer from '@/components/Footer.astro'
 import ProjectPanels from '@/components/demos/ProjectPanels.vue'
 import Chalkboard from '@/components/demos/Chalkboard.vue'
-import { projects, work } from '@/data/projects'
+import CommitWeeks from '@/components/demos/CommitWeeks.vue'
+import commits from '@/data/commits.json'
+import { find, projects, work } from '@/data/projects'
 import { links, posts } from '@/data/site'
 import { picture } from '@/lib/picture'
 import bruno from '@/assets/bruno.jpg'
@@ -32,6 +34,16 @@ const shots = {
     picture(heikoArticle, 'An article with its author and medical reviewer', 320, phone),
   ]),
 }
+
+const rows = [
+  ...['pubmates', 'the-goose', 'drinks-data'].map(find).map((p) => ({
+    slug: p.slug,
+    name: p.name,
+    href: p.href,
+    color: p.bg,
+  })),
+  { slug: 'other', name: 'Other sites', color: '#1e3a2b' },
+]
 
 const person = {
   '@context': 'https://schema.org',
@@ -167,6 +179,11 @@ const person = {
         </p>
       </div>
       <Chalkboard client:visible />
+    </section>
+
+    <section id="commits" class="part">
+      <h2>Commits</h2>
+      <CommitWeeks rows={rows} built={commits} client:visible />
     </section>
 
     <section id="writing" class="part">
