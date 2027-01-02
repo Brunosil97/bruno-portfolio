@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { nextTick, ref, useTemplateRef } from 'vue'
+import { computed, nextTick, ref, useTemplateRef } from 'vue'
 import type { Project } from '@/data/projects'
 import type { Picture } from '@/lib/picture'
 
-defineProps<{ projects: Project[]; shots: Record<string, Picture[]> }>()
+const props = defineProps<{ projects: Project[]; shots: Record<string, Picture[]> }>()
 
 const open = ref(0)
+const shown = computed(() => props.projects[open.value]!)
 const panels = useTemplateRef('panels')
 let timer: ReturnType<typeof setTimeout> | undefined
 
@@ -39,12 +40,15 @@ async function pick(i: number) {
     >
       <button v-if="i !== open" type="button" aria-expanded="false" class="sign" @click="pick(i)">
         <span class="sr">Show </span>{{ p.name }}
+        <span class="plus" aria-hidden="true"></span>
       </button>
       <div v-else class="open">
         <h2 class="sign" :style="{ viewTransitionName: `title-${p.slug}` }">
           <a :href="p.href">{{ p.name }}</a>
         </h2>
         <p class="line">{{ p.line }}</p>
+        <!-- The heading's link covers the panel, so this only has to look like one -->
+        <span class="go" aria-hidden="true">View project</span>
         <div v-if="p.slug === 'pubmates'" class="phones">
           <img v-for="s in shots[p.slug]" :key="s.src" v-bind="s" />
         </div>
@@ -109,7 +113,13 @@ h2 a::after {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 1;
+}
+/* These paint above the link, so let clicks and taps through to it */
+.go,
+.phones,
+.shot,
+.names {
+  pointer-events: none;
 }
 h2 a:focus-visible {
   outline: none;
@@ -121,6 +131,31 @@ h2 a:focus-visible::after {
 .line {
   max-width: 17.5em;
   margin-top: 12px;
+}
+.go {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 11px 18px 12px;
+  background: v-bind('shown.ink');
+  color: v-bind('shown.bg');
+  font-weight: 600;
+}
+.open:hover .go {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+/* Says a closed panel opens */
+.plus {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  translate: -50% 0;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
 }
 .phones {
   position: absolute;
@@ -161,6 +196,12 @@ h2 a:focus-visible::after {
   margin-left: 7.5em;
 }
 
+/* Not enough room here for two phones and the words */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .phones img:first-child {
+    display: none;
+  }
+}
 @media (max-width: 760px) {
   .panels {
     flex-direction: column;
@@ -171,7 +212,7 @@ h2 a:focus-visible::after {
     height: 60px;
   }
   .panel.on {
-    height: 470px;
+    height: 510px;
   }
   .panel > button {
     writing-mode: horizontal-tb;
@@ -206,7 +247,23 @@ h2 a:focus-visible::after {
     top: 176px;
     width: 560px;
   }
+  /* A bar along the bottom, over the picture and under the thumb */
+  .go {
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 0;
+    margin: 0;
+    padding: 15px 18px 16px;
+  }
+  .plus {
+    top: 50%;
+    bottom: auto;
+    right: 18px;
+    left: auto;
+    translate: 0 -50%;
+  }
   .names {
+    bottom: 76px;
     font-size: 27px;
   }
   .names li:nth-child(n + 2) {

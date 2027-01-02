@@ -98,6 +98,9 @@ const person = {
                   <span class="note">
                     {w.part}. {w.built}. {w.when}.
                   </span>
+                  <span class="more" aria-hidden="true">
+                    View project
+                  </span>
                 </a>
               </li>
             ))}
@@ -231,8 +234,19 @@ const person = {
     border-top: 1px solid var(--rule);
     text-decoration: none;
   }
+  .more {
+    width: fit-content;
+    margin-top: 6px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  article a:hover .more {
+    text-decoration-thickness: 2px;
+  }
   article strong {
-    grid-row: span 2;
+    grid-row: span 3;
     width: fit-content;
     font-size: clamp(30px, 2.7vw, 44px);
   }
