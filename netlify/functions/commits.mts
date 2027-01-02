@@ -33,6 +33,29 @@ async function weekly(repo: string, token: string): Promise<number[]> {
   throw new Error(`GitHub is still counting ${repo}`)
 }
 
+/** For the log: what kind of token this is and how much it can see, never the token itself */
+async function describe(token: string): Promise<string> {
+  const kind = token.startsWith('github_pat_')
+    ? 'fine-grained'
+    : token.startsWith('ghp_')
+      ? 'classic'
+      : 'unrecognised'
+  try {
+    const res = await fetch(
+      'https://api.github.com/user/repos?visibility=private&affiliation=owner&per_page=100',
+      {
+        headers: { Authorization: `Bearer ${token}`, 'User-Agent': 'portfolio' },
+        signal: AbortSignal.timeout(3000),
+      },
+    )
+    const list = res.ok ? ((await res.json()) as unknown[]).length : 'unknown'
+    const expires = res.headers.get('github-authentication-token-expiration') ?? 'not given'
+    return `Token: ${kind}, private repositories it can see: ${list}, expires: ${expires}`
+  } catch {
+    return `Token: ${kind}`
+  }
+}
+
 /** Nothing to show, and nothing worth keeping */
 const empty = (status: number) =>
   new Response(null, { status, headers: { 'Cache-Control': 'no-store' } })
@@ -71,6 +94,7 @@ export default async () => {
     })
   } catch (error) {
     console.error(error instanceof Error ? error.message : 'Could not read GitHub')
+    console.error(await describe(token))
     return empty(503)
   }
 }
