@@ -3,57 +3,105 @@ import Base from '@/layouts/Base.astro'
 import PageHeader from '@/components/PageHeader.astro'
 import { contact } from '@/data/site'
 
-const jobs = [
+interface Group {
+  name?: string
+  points: string[]
+}
+interface Job {
+  title: string
+  firm: string
+  when: string
+  groups: Group[]
+}
+
+const jobs: Job[] = [
   {
     title: 'Senior Software Engineer',
     firm: 'Simmons & Simmons',
     when: 'January 2026 to now',
-    points: [
-      'Led an AI pitch and proposal platform end to end, from loose requirements to a working proof of concept. It has more than 30 decision records and 400 automated tests.',
-      'Built a run engine that saves each step of a long AI job, so a failed run resumes from the last finished step.',
-      'Built Temporal workflows in Python for an AI-supported litigation platform, in a team. Worked on a single service for Claude and OpenAI, and citations that open their source.',
-      'Built the Percy interface for asking the same questions across many documents. It was released across the firm.',
-      'Added streaming chat that reconnects after a dropped connection, and citations that appear while an answer is being written.',
+    groups: [
+      {
+        name: 'AI pitch and proposal platform: leading it since October 2026',
+        points: [
+          'Took the product from loose stakeholder requirements to a working proof of concept, choosing the scope and recording the design in more than 30 decision records.',
+          'Designed and built a run engine for long AI jobs in Python and PostgreSQL. Every step is saved, so a failed run resumes from the last finished step instead of starting again.',
+          'Built the AI agents as a separate, stateless service with Pydantic AI, and streamed their progress to a Vue front end over WebSockets.',
+          'Kept the model away from facts it could invent: they’re read from records, and it writes the prose around them.',
+          'Made AI quality testable. A made-up request runs through the real models and code scores each stage, alongside more than 400 automated tests.',
+          'Added semantic search with OpenAI embeddings and pgvector, with keywords as the fallback.',
+        ],
+      },
+      {
+        name: 'AI-supported litigation platform: full stack, in a team, since July 2026',
+        points: [
+          'Built Temporal workflows in Python for long-running work that can wait for a person’s approval, stop cleanly and be repeated safely.',
+          'Worked on the one service behind Claude and OpenAI, fixing the differences in how each returns structured output.',
+          'Replaced fragile text matching with schema-checked AI extraction, and used plain rules where a model wasn’t needed.',
+          'Built citations that open the source and highlight the passage, including in scanned documents.',
+          'Introduced architecture decision records to the product and wrote the first set.',
+        ],
+      },
+      {
+        name: 'Percy, the firm’s AI assistant: mainly front end, in a team, January to July 2026',
+        points: [
+          'Built the React and TypeScript interface for asking the same questions across many documents. It was released across the firm.',
+          'Built streaming chat that reconnects after a dropped connection, with citations that appear while the answer is being written.',
+          'Released features in stages with feature flags and telemetry, and added back-end endpoints, retries and OCR.',
+        ],
+      },
     ],
   },
   {
     title: 'Product Engineer, then Senior Software Engineer',
     firm: 'Herbert Smith Freehills Kramer',
     when: 'April 2023 to January 2026',
-    points: [
-      'Promoted to Senior Software Engineer in October 2025.',
-      'Led a global scheduling tool that replaced outside software and saved £750k a year in licences.',
-      'Built an AI search tool from database to screen, so lawyers could find more than 400 applications in plain language.',
-      'Led the front end of an internal generative AI platform.',
-      'Built interface components for Genesis Arbitration, which won a Financial Times Innovative Lawyers Europe award in 2024.',
-      'Mentored trainee solicitors in GitHub and automation.',
+    groups: [
+      {
+        points: [
+          'Promoted to Senior Software Engineer in October 2025 for technical leadership across AI, legal technology and front-end architecture.',
+          'Led a global scheduling tool, from gathering requirements to release, that replaced outside software and saved £750k a year in licences.',
+          'Designed and built an AI search tool from database to screen, so lawyers could find more than 400 applications in plain language.',
+          'Led the front end of an internal generative AI platform on Azure OpenAI, and a prompt library with reusable skills that feed into live chats.',
+          'Ran Azure web apps with Terraform, and coordinated outside consultants on back-end work.',
+          'Built interface components for Genesis Arbitration, which won a Financial Times Innovative Lawyers Europe award in 2024.',
+          'Mentored trainee solicitors in GitHub and automation.',
+        ],
+      },
     ],
   },
   {
     title: 'Senior Software Consultant, Sparta Global',
     firm: 'Herbert Smith Freehills',
     when: 'April 2022 to April 2023',
-    points: [
-      'Led the development of single-page applications in Vue.',
-      'Reviewed code and managed merges for the interface team.',
+    groups: [
+      {
+        points: [
+          'Led the development of single-page applications in Vue, and reviewed code for the interface team.',
+          'Set up releases with unit tests and SonarCloud checks, and wrote the onboarding guides for new developers.',
+        ],
+      },
     ],
   },
   {
     title: 'Senior Software Consultant, Sparta Global',
     firm: 'Raymond James Investment Services',
     when: 'November 2020 to April 2022',
-    points: [
-      'Worked across the whole stack on customer-facing applications in PHP, MySQL and JavaScript.',
-      'Built online document sharing for investors, which cut the need for post.',
+    groups: [
+      {
+        points: [
+          'Worked across the whole stack on customer-facing applications in PHP, MySQL and JavaScript.',
+          'Designed and launched online document sharing for investors, which cut paperwork and post.',
+        ],
+      },
     ],
   },
 ]
 const skills = [
   [
     'AI',
-    'Claude and OpenAI models, agents, structured extraction, citations, embeddings, evaluation, Claude Code',
+    'Claude and OpenAI models, agents with Pydantic AI, structured extraction, citations, embeddings and pgvector, evaluation, human review, Claude Code',
   ],
-  ['Back end', 'Python, FastAPI, PostgreSQL, Temporal, Supabase, Node.js'],
+  ['Back end', 'Python, FastAPI, PostgreSQL, Temporal, Redis, Supabase, Node.js'],
   ['Front end and mobile', 'TypeScript, React, React Native, Vue, Svelte, Tailwind CSS'],
   ['Cloud and quality', 'Azure, Docker, Terraform, GitHub Actions, Playwright, Vitest'],
 ]
@@ -70,7 +118,7 @@ const skills = [
     <div class="top">
       <div>
         <h1>Bruno Silva</h1>
-        <p class="lead">Senior software engineer, London</p>
+        <p class="lead">Senior software engineer building AI products, London</p>
       </div>
       <a class="pill screen" href="/bruno-silva-cv.pdf" download>
         Download as PDF
@@ -85,8 +133,10 @@ const skills = [
       <a href="https://brunosilvinosilva.co.uk">brunosilvinosilva.co.uk</a>
     </p>
     <p class="about">
-      I build AI tools for lawyers at a global law firm, where I lead one product and have worked
-      across the stack on two more. I also design, build and run pubmates, my own iPhone app.
+      I’m a full-stack engineer who builds AI products that people can check and rely on. At a
+      global law firm I lead one and have worked on two more, from the database and the agents to
+      the screen. I also design, build and run pubmates, my own iPhone app. I use Claude Code every
+      day, working from a written spec, with tests and human review before anything is merged.
     </p>
 
     <h2>Experience</h2>
@@ -98,11 +148,16 @@ const skills = [
         </div>
         <div>
           <h3>{j.title}</h3>
-          <ul>
-            {j.points.map((p) => (
-              <li>{p}</li>
-            ))}
-          </ul>
+          {j.groups.map((g) => (
+            <div class="group">
+              {g.name && <h4>{g.name}</h4>}
+              <ul>
+                {g.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
     ))}
@@ -117,13 +172,21 @@ const skills = [
         <h3>Designer, engineer and owner</h3>
         <ul>
           <li>
-            An iPhone app for planning nights at the pub, with free tools for the people who run
-            them. 25 App Store versions so far.
+            Designed, built and run alone: the iPhone app, the website, the database and the data
+            behind them. 25 App Store versions so far.
           </li>
-          <li>Claude reads a photo of a pub’s chalkboard and turns it into a list of events.</li>
           <li>
-            React Native and Next.js on a Supabase backend, with a pipeline that matches 99.4% of
-            drinks to one catalogue.
+            Built a chalkboard reader with Claude. It turns a pub’s photo into a list of events,
+            code works out the dates, and the pub approves it. It costs about a quarter of a US cent
+            a photo.
+          </li>
+          <li>
+            Put the access rules in PostgreSQL, so the React Native app and the Next.js website
+            share one set.
+          </li>
+          <li>
+            Built a TypeScript pipeline that matches 99.4% of drinks from about 2,800 venues to one
+            catalogue, then made the matching 37 times faster.
           </li>
         </ul>
       </div>
@@ -213,6 +276,14 @@ const skills = [
     font-size: 21px;
     line-height: 1.25;
   }
+  h4 {
+    margin: 0 0 6px;
+    font-size: inherit;
+    font-weight: 560;
+  }
+  .group + .group {
+    margin-top: 20px;
+  }
   section ul {
     padding-left: 20px;
     list-style: disc;
@@ -227,7 +298,7 @@ const skills = [
   }
   @page {
     size: A4;
-    margin: 14mm 15mm;
+    margin: 12mm 15mm;
   }
   @media print {
     .screen {
@@ -254,22 +325,36 @@ const skills = [
       font-size: 10.5pt;
     }
     h2 {
-      margin-top: 15pt;
+      margin-top: 12pt;
       padding-bottom: 4pt;
       font-size: 15pt;
       break-after: avoid;
     }
     section {
       padding: 7pt 0;
+      grid-template-columns: 1fr 3.3fr;
       gap: 0 18pt;
-      break-inside: avoid;
     }
     .short {
       padding: 4pt 0;
+      break-inside: avoid;
     }
     h3 {
       margin-bottom: 3pt;
       font-size: 11pt;
+    }
+    h4 {
+      margin-bottom: 2pt;
+      break-after: avoid;
+    }
+    li {
+      break-inside: avoid;
+    }
+    h3 {
+      break-after: avoid;
+    }
+    .group + .group {
+      margin-top: 7pt;
     }
     li + li {
       margin-top: 2pt;
