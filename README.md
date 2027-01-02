@@ -34,6 +34,15 @@ npm run format
 2. Put its images in `src/assets/`.
 3. Add a page in `src/pages/projects/` that uses `Project.astro`.
 
+## The commits chart
+
+`netlify/functions/commits.mts` asks GitHub for weekly commit counts and keeps the answer for six hours. It needs two environment variables in Netlify:
+
+- `GITHUB_TOKEN`: a fine-grained GitHub token. Choose “Only select repositories”, pick every repository in `GITHUB_REPOS`, and add one permission, Metadata (read-only). It can count commits but not read code. It expires, so replace it when it does. Never give it a `VITE_` or `PUBLIC_` name, which would put it in the page.
+- `GITHUB_REPOS`: the repositories behind each project, such as `{"pubmates": ["repo-one", "repo-two"]}`.
+
+Without them the chart shows `src/data/commits.json`.
+
 ## Update the CV
 
 Edit `src/pages/cv.astro`, run `npm run build`, then `npm run assets`. That remakes the PDF and the image shown when the site is shared. It needs Playwright, which isn't a dependency: `npm install --no-save playwright`.
