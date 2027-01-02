@@ -46,12 +46,18 @@ export default async () => {
 
   try {
     const projects = Object.entries(JSON.parse(repos) as Record<string, string[]>)
-    const weeks = await Promise.all(
-      projects.map(async ([slug, names]) => {
-        const counts = await Promise.all(names.map((name) => weekly(name, token)))
-        return [slug, counts[0]!.map((_, i) => counts.reduce((sum, c) => sum + c[i]!, 0))]
-      }),
+    const names = projects.flatMap(([, list]) => list)
+    const answers = await Promise.allSettled(names.map((name) => weekly(name, token)))
+    const failed = answers.flatMap((a) => (a.status === 'rejected' ? [String(a.reason)] : []))
+    if (failed.length) throw new Error(failed.join('. '))
+
+    const counts = new Map(
+      names.map((name, i) => [name, (answers[i] as PromiseFulfilledResult<number[]>).value]),
     )
+    const weeks = projects.map(([slug, list]) => [
+      slug,
+      Array.from({ length: 52 }, (_, i) => list.reduce((sum, n) => sum + counts.get(n)![i]!, 0)),
+    ])
     const body: Commits = {
       until: new Date().toISOString().slice(0, 10),
       weeks: Object.fromEntries(weeks),
