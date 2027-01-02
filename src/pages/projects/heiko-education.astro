@@ -1,13 +1,38 @@
 ---
+import { Image } from 'astro:assets'
 import Project from '@/layouts/Project.astro'
+import journal from '@/assets/heiko/journal.webp'
+import articles from '@/assets/heiko/articles.webp'
+import article from '@/assets/heiko/article.webp'
+import socials from '@/assets/heiko/socials.webp'
+
+const screens = [
+  { src: journal, alt: 'The top of the journal on a phone', text: 'The front page.' },
+  {
+    src: articles,
+    alt: 'An article in the list, marked as medically approved',
+    text: 'Nine articles, newest first.',
+  },
+  {
+    src: article,
+    alt: 'An article with its author and medical reviewer',
+    text: 'Who wrote it, and who checked it.',
+  },
+  {
+    src: socials,
+    alt: 'Menu with Instagram, Facebook and email',
+    text: 'The menu stays under your thumb.',
+  },
+]
 ---
 
 <Project
   slug="heiko-education"
   size="clamp(68px, 14.2vw, 262px)"
-  description="A journal for the CBD brand Heiko, where every article names its author and medical reviewer. Built by Bruno Silva."
+  description="A journal for the CBD brand Heiko, built so its Facebook ads have somewhere to send people. Built by Bruno Silva."
   facts={[
     ['Client', 'Heiko, a UK CBD brand'],
+    ['Made for', 'Facebook ads, read on a phone'],
     ['Built with', 'Vue 3, Vuetify 3, Vue Router, Vite'],
     ['Hosted on', 'Netlify'],
   ]}
@@ -15,22 +40,63 @@ import Project from '@/layouts/Project.astro'
 >
   <Fragment slot="lead">
     <p>
-      Heiko sells CBD, and had more to explain than fits on a product page. This is the journal that
-      sits beside the shop.
+      CBD advertising is regulated, so Heiko needed somewhere its Facebook ads could send people. I
+      built this journal for that. It has its own address, separate from the shop, and it’s there to
+      explain CBD.
     </p>
   </Fragment>
+
+  <ul class="screens">
+    {screens.map((s, i) => (
+      <li>
+        <Image
+          src={s.src}
+          alt={s.alt}
+          widths={[390, 780]}
+          sizes="(max-width: 860px) 46vw, 23vw"
+          loading={i < 2 ? 'eager' : 'lazy'}
+        />
+        <p>{s.text}</p>
+      </li>
+    ))}
+  </ul>
+
+  <section class="part">
+    <h2>Made for the phone</h2>
+    <div class="prose">
+      <p>
+        The ads are seen on phones, so that’s the view that matters most. It’s one column of
+        articles, with a menu fixed along the bottom for the journal, the shop and Heiko’s social
+        pages. Desktops get a layout of their own.
+      </p>
+    </div>
+  </section>
 
   <section class="part">
     <h2>Who wrote it, and who checked it</h2>
     <div class="prose">
       <p>
-        These are long articles about health, so each one names its author and the person who
-        reviewed it medically.
-      </p>
-      <p>
-        Phones and desktops get separate layouts. Every article has its own page, with a way through
-        to the shop and back.
+        These are articles about health, so each one names its author and the doctor who reviewed
+        it. At the end there are more articles and a link to the shop.
       </p>
     </div>
   </section>
 </Project>
+
+<style>
+  .screens {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(14px, 1.6vw, 28px);
+    padding: 0 var(--gutter);
+  }
+  .screens p {
+    padding-top: 12px;
+  }
+  @media (max-width: 860px) {
+    .screens {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 24px;
+    }
+  }
+</style>

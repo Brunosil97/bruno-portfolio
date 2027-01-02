@@ -13,6 +13,8 @@ import map from '@/assets/pubmates/map.webp'
 import vote from '@/assets/pubmates/vote.webp'
 import goose from '@/assets/goose/goose-home-desktop.webp'
 import rivals from '@/assets/rivals/home.png'
+import heiko from '@/assets/heiko/journal.webp'
+import heikoArticle from '@/assets/heiko/article.webp'
 import elm from '@/assets/elm/elm-home-desktop.webp'
 
 const phone = '(max-width: 760px) 240px, 20vw'
@@ -25,6 +27,10 @@ const shots = {
   'the-goose': [await picture(goose, 'Home page of The Goose website', 900, wide)],
   'whos-better': [await picture(rivals, 'Marvel Rivals leaderboard with player cards', 900, wide)],
   'the-elm': [await picture(elm, 'Home page of The Elm website', 900, wide)],
+  'heiko-education': await Promise.all([
+    picture(heiko, 'The Heiko journal on a phone', 320, phone),
+    picture(heikoArticle, 'An article with its author and medical reviewer', 320, phone),
+  ]),
 }
 
 const person = {

@@ -49,7 +49,7 @@ async function pick(i: number) {
         <p class="line">{{ p.line }}</p>
         <!-- The heading's link covers the panel, so this only has to look like one -->
         <span class="go" aria-hidden="true">View project</span>
-        <div v-if="p.slug === 'pubmates'" class="phones">
+        <div v-if="(shots[p.slug]?.length ?? 0) > 1" class="phones">
           <img v-for="s in shots[p.slug]" :key="s.src" v-bind="s" />
         </div>
         <img v-else-if="shots[p.slug]" class="shot" v-bind="shots[p.slug]![0]" />
@@ -171,6 +171,10 @@ h2 a:focus-visible::after {
 .phones img:nth-child(2) {
   margin-top: 56px;
 }
+/* A longer name, so its phones sit below it */
+.heiko-education .phones {
+  top: calc(40px + 7.9vw);
+}
 .shot {
   position: absolute;
   left: 30%;
@@ -234,6 +238,9 @@ h2 a:focus-visible::after {
   .phones {
     left: 18px;
     right: auto;
+    top: 168px;
+  }
+  .heiko-education .phones {
     top: 168px;
   }
   .phones img {
