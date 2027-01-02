@@ -52,7 +52,7 @@ export const projects: Project[] = [
   {
     slug: 'heiko-education',
     name: 'Heiko Education',
-    line: 'A journal for a CBD brand, where every article says who checked it.',
+    line: 'A journal for a CBD brand, and the place its Facebook ads send people.',
     href: '/projects/heiko-education/',
     bg: '#f6c9c2',
     ink: '#3a1210',
