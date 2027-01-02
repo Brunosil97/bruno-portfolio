@@ -33,9 +33,13 @@ async function weekly(repo: string, token: string): Promise<number[]> {
   throw new Error('GitHub is still counting')
 }
 
+/** Nothing to show, and nothing worth keeping */
+const empty = (status: number) =>
+  new Response(null, { status, headers: { 'Cache-Control': 'no-store' } })
+
 export default async () => {
   const { GITHUB_TOKEN: token, GITHUB_REPOS: repos } = process.env
-  if (!token || !repos) return new Response(null, { status: 204 })
+  if (!token || !repos) return empty(204)
 
   try {
     const projects = Object.entries(JSON.parse(repos) as Record<string, string[]>)
@@ -58,7 +62,7 @@ export default async () => {
     })
   } catch (error) {
     console.error(error instanceof Error ? error.message : 'Could not read GitHub')
-    return new Response(null, { status: 503 })
+    return empty(503)
   }
 }
 
