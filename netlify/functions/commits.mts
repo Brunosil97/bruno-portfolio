@@ -27,10 +27,10 @@ async function weekly(repo: string, token: string): Promise<number[]> {
       if (data.owner?.length === 52) return data.owner
       throw new Error('Unexpected answer from GitHub')
     }
-    if (res.status !== 202) throw new Error(`GitHub answered ${res.status}`)
+    if (res.status !== 202) throw new Error(`GitHub answered ${res.status} for ${repo}`)
     await new Promise((resolve) => setTimeout(resolve, 1200))
   }
-  throw new Error('GitHub is still counting')
+  throw new Error(`GitHub is still counting ${repo}`)
 }
 
 /** Nothing to show, and nothing worth keeping */
@@ -39,7 +39,10 @@ const empty = (status: number) =>
 
 export default async () => {
   const { GITHUB_TOKEN: token, GITHUB_REPOS: repos } = process.env
-  if (!token || !repos) return empty(204)
+  if (!token || !repos) {
+    console.warn(`${token ? 'GITHUB_REPOS' : 'GITHUB_TOKEN'} isn't set`)
+    return empty(204)
+  }
 
   try {
     const projects = Object.entries(JSON.parse(repos) as Record<string, string[]>)
